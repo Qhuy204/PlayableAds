@@ -1,0 +1,350 @@
+{
+ "_note": "Asset slots of the survivor preset; prompts in slots.md. 'placeholder' is read only by scripts/preset_placeholders.py. Everything is a still; the hero alone may use a prep_assets 'sheets' walk (rows dr and ur, see slots.md): add it to 'sheets' and set hero.sprite.sheet in config.json. Every image entry needs \"from\": the recording frame(s) or client file(s) it was made from, as paths in the project (e.g. \"analysis/frames/f_2.5.png\"); build.py refuses a network build without it, and refuses any placeholder not yet replaced (--draft for test builds only). An element no frame shows is not in the game: take it out of the level.",
+ "_preset": "survivor",
+ "images": [
+  {
+   "name": "bg",
+   "src": "assets/raw/plate.png",
+   "size": [
+    720,
+    1280
+   ],
+   "format": "webp",
+   "quality": 68,
+   "placeholder": {
+    "shape": "plate-arena",
+    "color": "#5f8f4e",
+    "floor": "#c9b48a",
+    "edge": "#8a7350"
+   }
+  },
+  {
+   "name": "hero",
+   "src": "assets/raw/hero.png",
+   "max": 230,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#3e7bff",
+    "front": true
+   }
+  },
+  {
+   "name": "critterA",
+   "src": "assets/raw/critterA.png",
+   "max": 120,
+   "quality": 82,
+   "placeholder": {
+    "shape": "blob",
+    "color": "#ff7a4d",
+    "legs": 0
+   }
+  },
+  {
+   "name": "critterB",
+   "src": "assets/raw/critterB.png",
+   "max": 120,
+   "quality": 82,
+   "placeholder": {
+    "shape": "blob",
+    "color": "#ff7a4d",
+    "legs": 1
+   }
+  },
+  {
+   "name": "spitter",
+   "src": "assets/raw/spitter.png",
+   "max": 130,
+   "quality": 82,
+   "placeholder": {
+    "shape": "blob",
+    "color": "#9b4dff",
+    "mood": "sad"
+   }
+  },
+  {
+   "name": "boss",
+   "src": "assets/raw/boss.png",
+   "max": 340,
+   "quality": 82,
+   "placeholder": {
+    "shape": "blob",
+    "color": "#d8323c",
+    "crown": true
+   }
+  },
+  {
+   "name": "gem",
+   "src": "assets/raw/gem.png",
+   "max": 64,
+   "quality": 85,
+   "placeholder": {
+    "shape": "gem",
+    "color": "#4aa8ff"
+   }
+  },
+  {
+   "name": "heart",
+   "src": "assets/raw/heart.png",
+   "max": 72,
+   "quality": 85,
+   "placeholder": {
+    "shape": "heart",
+    "color": "#ff5a7a"
+   }
+  },
+  {
+   "name": "magnet",
+   "src": "assets/raw/magnet.png",
+   "max": 72,
+   "quality": 85,
+   "placeholder": {
+    "shape": "icon",
+    "color": "#ff3b4f",
+    "text": "M"
+   }
+  },
+  {
+   "name": "iconBlaster",
+   "src": "assets/raw/iconBlaster.png",
+   "max": 112,
+   "quality": 85,
+   "placeholder": {
+    "shape": "icon",
+    "color": "#3ee8e0",
+    "text": "B"
+   }
+  },
+  {
+   "name": "iconSpread",
+   "src": "assets/raw/iconSpread.png",
+   "max": 112,
+   "quality": 85,
+   "placeholder": {
+    "shape": "icon",
+    "color": "#7fe3ff",
+    "text": "S"
+   }
+  },
+  {
+   "name": "iconOrbit",
+   "src": "assets/raw/iconOrbit.png",
+   "max": 112,
+   "quality": 85,
+   "placeholder": {
+    "shape": "icon",
+    "color": "#9bb7ff",
+    "text": "O"
+   }
+  },
+  {
+   "name": "iconRapid",
+   "src": "assets/raw/iconRapid.png",
+   "max": 112,
+   "quality": 85,
+   "placeholder": {
+    "shape": "icon",
+    "color": "#ffd23a",
+    "text": "R"
+   }
+  },
+  {
+   "name": "iconRocket",
+   "src": "assets/raw/iconRocket.png",
+   "max": 112,
+   "quality": 85,
+   "placeholder": {
+    "shape": "icon",
+    "color": "#ff8a1f",
+    "text": "K"
+   }
+  },
+  {
+   "name": "iconChain",
+   "src": "assets/raw/iconChain.png",
+   "max": 112,
+   "quality": 85,
+   "placeholder": {
+    "shape": "icon",
+    "color": "#bfe9ff",
+    "text": "C"
+   }
+  },
+  {
+   "name": "iconCone",
+   "src": "assets/raw/iconCone.png",
+   "max": 112,
+   "quality": 85,
+   "placeholder": {
+    "shape": "icon",
+    "color": "#ff6a3c",
+    "text": "F"
+   }
+  },
+  {
+   "name": "iconNova",
+   "src": "assets/raw/iconNova.png",
+   "max": 112,
+   "quality": 85,
+   "placeholder": {
+    "shape": "icon",
+    "color": "#c06bff",
+    "text": "N"
+   }
+  },
+  {
+   "name": "iconBoots",
+   "src": "assets/raw/iconBoots.png",
+   "max": 112,
+   "quality": 85,
+   "placeholder": {
+    "shape": "icon",
+    "color": "#7cff6b",
+    "text": "V"
+   }
+  },
+  {
+   "name": "iconHeart",
+   "src": "assets/raw/iconHeart.png",
+   "max": 112,
+   "quality": 85,
+   "placeholder": {
+    "shape": "icon",
+    "color": "#ff5a7a",
+    "text": "+"
+   }
+  },
+  {
+   "name": "logo",
+   "src": "intake/logo.png",
+   "key": true,
+   "key_tol": 48,
+   "max": 560,
+   "quality": 82,
+   "placeholder": {
+    "shape": "logo",
+    "color": "#0b5261",
+    "text": "GAME NAME"
+   }
+  }
+ ],
+ "sheets": [],
+ "audio": [
+  {
+   "name": "shot",
+   "src": "assets/raw/shot.wav",
+   "trim": true,
+   "max_s": 0.3,
+   "fade_s": 0.08,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "shot"
+   }
+  },
+  {
+   "name": "pop",
+   "src": "assets/raw/pop.wav",
+   "trim": true,
+   "max_s": 0.4,
+   "fade_s": 0.1,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "pop"
+   }
+  },
+  {
+   "name": "gem",
+   "src": "assets/raw/gem.wav",
+   "trim": true,
+   "max_s": 0.35,
+   "fade_s": 0.08,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "good"
+   }
+  },
+  {
+   "name": "levelup",
+   "src": "assets/raw/levelup.wav",
+   "trim": true,
+   "max_s": 1.6,
+   "fade_s": 0.2,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "chime"
+   }
+  },
+  {
+   "name": "nova",
+   "src": "assets/raw/nova.wav",
+   "trim": true,
+   "max_s": 2.4,
+   "fade_s": 0.4,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "clash"
+   }
+  },
+  {
+   "name": "roar",
+   "src": "assets/raw/roar.wav",
+   "trim": true,
+   "max_s": 1.8,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "stomp"
+   }
+  },
+  {
+   "name": "hit",
+   "src": "assets/raw/hit.wav",
+   "trim": true,
+   "max_s": 0.45,
+   "fade_s": 0.1,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "thud"
+   }
+  },
+  {
+   "name": "win",
+   "src": "assets/raw/win.wav",
+   "trim": true,
+   "max_s": 2.0,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "boost_db": 12,
+   "placeholder": {
+    "tone": "win"
+   }
+  },
+  {
+   "name": "close",
+   "src": "assets/raw/close.wav",
+   "trim": true,
+   "max_s": 1.5,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "fail"
+   }
+  },
+  {
+   "name": "music",
+   "src": "assets/raw/music.mp3",
+   "bitrate": "40k",
+   "placeholder": {
+    "tone": "music"
+   }
+  }
+ ],
+ "fonts": [
+  {
+   "name": "font",
+   "src": "assets/raw/hud-font.ttf",
+   "wght": 700,
+   "text": " !%'+,-./0123456789:?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+const canvas = document.createElement('canvas');
+canvas.width = 320;
+canvas.height = 480;
+document.body.appendChild(canvas);
+const ctx = canvas.getContext('2d');
+ctx.fillStyle = '#181820';
+ctx.fillRect(0, 0, 320, 480);
+ctx.fillStyle = '#ffffff';
+ctx.font = '24px sans-serif';
+ctx.fillText('hello', 20, 50);

@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "date": "2026-12-10T08:45:08.031Z",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    },
+    "gpu": true,
+    "uncapped": true,
+    "measureFrames": 40,
+    "distBytes": 1779069,
+    "node": "v24.18.0",
+    "note": "Wall frame time is real-time (no simspeed). GPU numbers use ANGLE/D3D11 unless GPU=0; GPU=0 is the SwiftShader worst-case software bound."
+  },
+  "results": [
+    {
+      "tier": "medium",
+      "scenario": "opening",
+      "boot": {
+        "firstRafMs": 2195.8,
+        "interactiveMs": 8760.5,
+        "navigation": {
+          "domContentLoaded": 2270.60000000149,
+          "load": 2271.199999999255,
+          "domInteractive": 2270.5,
+          "duration": 2271.199999999255
+        },
+        "wallSinceGotoMs": 8772,
+        "longTasks": [
+          {
+            "start": 31,
+            "duration": 2155
+          },
+          {
+            "start": 4220.3,
+            "duration": 2033
+          },
+          {
+            "start": 6262,
+            "duration": 2438
+          }
+        ],
+        "memoryMb": 35.57,
+        "stages": [
+          {
+            "name": "renderer",
+            "ms": 12.6,
+            "start": 89.6
+          },
+          {
+            "name": "lighting+pmrem",
+            "ms": 322.4,
+            "start": 102.2
+          },
+          {
+            "name": "environment",
+            "ms": 32.1,
+            "start": 424.6
+          },
+          {
+            "name": "pedestal",
+            "ms": 29,
+            "start": 456.7
+          },
+          {
+            "name": "egg",
+            "ms": 156.1,
+            "start": 485.7
+          },
+          {
+            "name": "fracture-build",
+            "ms": 56.2,
+            "start": 641.8
+          },
+          {
+            "name": "contact-puffs",
+            "ms": 0.2,
+            "start": 698
+          },
+          {
+            "name": "ice-fx",
+            "ms": 0,
+            "start": 698.2
+          },
+          {
+            "name": "vfx",
+            "ms": 8.7,
+            "start": 698.3
+          },
+          {
+            "name": "tools-build",
+            "ms": 35.3,
+            "start": 710.2
+          },
+          {
+            "name": "tool-icons",
+            "ms": 1120.9,
+            "start": 745.5
+          },
+          {
+            "name": "game-view",
+            "ms": 1.8,
+            "start": 1896.7
+          },
+          {
+            "name": "shader-compile-async",
+            "ms": 2233.4,
+            "start": 1986.6
+          },
+          {
+            "name": "first-frame-render",
+            "ms": 2027.1,
+            "start": 4224.3
+          },
+          {
+            "name": "first-frame-total",
+            "ms": 2030.2,
+            "start": 4221.2
+          }
+        ]
+      },
+      "measurement": {
+        "label": "opening",
+        "msPerFrame": 3.713,
+        "fps": 269.34,
+        "renderedFrames": 47,
+        "elapsedMs": 174.5,
+        "calls": 41,
+        "triangles": 112092,
+        "textures": 29,
+        "geometries": 70,
+        "tier": "medium",
+        "state": "INITIAL",
+        "heapUsedMb": 35.57,
+        "heapGrowthMb": 0,
+        "frameBreakdown": {
+          "frames": 71,
+          "avgMs": 31.757746478726325,
+          "p50Ms": 3.100000001490116,
+          "p95Ms": 5,
+          "maxMs": 2030.2000000029802,
+          "updateAvgMs": 0.2619718307970275,
+          "renderAvgMs": 31.4957746479293,
+          "renderP95Ms": 4.700000002980232,
+          "calls": 65,
+          "triangles": 142126,
+          "samples": 71
+        }
+      },
+      "errors": [],
+      "requests": [],
+      "scenarioWallMs": 253
+    },
+    {
+      "tier": "high",
+      "scenario": "opening",
+      "boot": {
+        "firstRafMs": 1254.2,
+        "interactiveMs": 2678.6,
+        "navigation": {
+          "domContentLoaded": 1264,
+          "load": 1264.7999999970198,
+          "domInteractive": 1263.8999999985099,
+          "duration": 1264.7999999970198
+        },
+        "wallSinceGotoMs": 2686,
+        "longTasks": [
+          {
+            "start": 41.9,
+            "duration": 1208
+          },
+          {
+            "start": 1859.7,
+            "duration": 420
+          },
+          {
+            "start": 2293.8,
+            "duration": 205
+          }
+        ],
+        "memoryMb": 33.47,
+        "stages": [
+          {
+            "name": "renderer",
+            "ms": 21.6,
+            "start": 98.2
+          },
+          {
+            "name": "lighting+pmrem",
+            "ms": 76.5,
+            "start": 119.8
+          },
+          {
+            "name": "environment",
+            "ms": 56.4,
+            "start": 196.3
+          },
+          {
+            "name": "pedestal",
+            "ms": 48.9,
+            "start": 252.7
+          },
+          {
+            "name": "egg",
+            "ms": 66.3,
+            "start": 301.6
+          },
+          {
+            "name": "fracture-build",
+            "ms": 97.1,
+            "start": 367.9
+          },
+          {
+            "name": "contact-puffs",
+            "ms": 0.2,
+            "start": 465.1
+          },
+          {
+            "name": "ice-fx",
+            "ms": 0.1,
+            "start": 465.3
+          },
+          {
+            "name": "vfx",
+            "ms": 9.2,
+            "start": 465.4
+          },
+          {
+            "name": "tools-build",
+            "ms": 49.5,
+            "start": 476.4
+          },
+          {
+            "name": "tool-icons",
+            "ms": 572,
+            "start": 525.9
+          },
+          {
+            "name": "game-view",
+            "ms": 1.3,
+            "start": 1100.1
+          },
+          {
+            "name": "shader-compile-async",
+            "ms": 670.4,
+            "start": 1188.6
+          },
+          {
+            "name": "first-frame-render",
+            "ms": 414.7,
+            "start": 1864.1
+          },
+          {
+            "name": "first-frame-total",
+            "ms": 418.8,
+            "start": 1860
+          }
+        ]
+      },
+      "measurement": {
+        "label": "opening",
+        "msPerFrame": 5.886,
+        "fps": 169.89,
+        "renderedFrames": 43,
+        "elapsedMs": 253.1,
+        "calls": 41,
+        "triangles": 112092,
+        "textures": 30,
+        "geometries": 70,
+        "tier": "high",
+        "state": "INITIAL",
+        "heapUsedMb": 33.47,
+        "heapGrowthMb": 0,
+        "frameBreakdown": {
+          "frames": 62,
+          "avgMs": 11.485483871051862,
+          "p50Ms": 4.5,
+          "p95Ms": 7.300000000745058,
+          "maxMs": 418.79999999701977,
+          "updateAvgMs": 0.38064516113410074,
+          "renderAvgMs": 11.104838709917761,
+          "renderP95Ms": 6.400000002235174,
+          "calls": 65,
+          "triangles": 142126,
+          "samples": 62
+        }
+      },
+      "errors": [],
+      "requests": [],
+      "scenarioWallMs": 399
+    }
+  ]
+}

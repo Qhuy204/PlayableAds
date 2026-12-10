@@ -1,0 +1,407 @@
+/**
+ * WebGL2 renderer with three passes per frame on the high and medium tiers:
+ *  1. Background (LAYER_BG: sky, arch, clouds, floor reflections) at a third of the resolution,
+ *     blurred twice: cheap depth of field, and the glossy-floor blur for free.
+ *  2. The sharp foreground over it, in HDR, with threshold bloom: the threshold sits above every
+ *     lit surface, so only emissive parts glow.
+ *  3. Output (tone mapping, sRGB) and a light grade: vignette and a touch of saturation.
+ * The low tier renders everything sharp in one plain pass. Tiers follow measured frame time.
+ */
+import {
+  ACESFilmicToneMapping, BufferGeometry, Camera, Float32BufferAttribute, HalfFloatType, Mesh, PCFShadowMap, PerspectiveCamera, PlaneGeometry, SRGBColorSpace,
+  Scene, ShaderMaterial, Vector2, WebGLRenderTarget, WebGLRenderer, type Object3D, type Texture,
+} from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { CONFIG, LAYER_BG, type QualityTier } from '../config/spec.ts';
+
+export function webglAvailable(): boolean {
+  try {
+    return !!document.createElement('canvas').getContext('webgl2');
+  } catch {
+    return false;
+  }
+}
+
+// Tone mapping, sRGB conversion and the final grade in one fullscreen pass. This is exactly
+// OutputPass followed by the old grade shader, fused so medium/high tiers pay one less pass.
+// The tone-mapping functions are embedded (rather than relying on three.js' auto-injected
+// chunks) because this pass must compile identically whether or not a render target is active.
+function makeFinishMaterial(): ShaderMaterial {
+  return new ShaderMaterial({
+    toneMapped: false,
+    depthTest: false,
+    depthWrite: false,
+    uniforms: {
+      tDiffuse: { value: null as Texture | null },
+      toneMappingExposure: { value: CONFIG.lighting.exposure },
+      uVig: { value: 0.42 },
+      uSat: { value: 1.08 },
+    },
+    vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D tDiffuse; uniform float toneMappingExposure; uniform float uVig; uniform float uSat;
+      varying vec2 vUv;
+      vec3 RRTAndODTFit(vec3 v) {
+        vec3 a = v * (v + 0.0245786) - 0.000090537;
+        vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081;
+        return a / b;
+      }
+      vec3 ACESFilmicToneMapping(vec3 color) {
+        const mat3 ACESInputMat = mat3(
+          vec3(0.59719, 0.07600, 0.02840),
+          vec3(0.35458, 0.90834, 0.13383),
+          vec3(0.04823, 0.01566, 0.83777)
+        );
+        const mat3 ACESOutputMat = mat3(
+          vec3(1.60475, -0.10208, -0.00327),
+          vec3(-0.53108, 1.10813, -0.07276),
+          vec3(-0.07367, -0.00605, 1.07602)
+        );
+        color *= toneMappingExposure / 0.6;
+        color = ACESInputMat * color;
+        color = RRTAndODTFit(color);
+        color = ACESOutputMat * color;
+        return clamp(color, 0.0, 1.0);
+      }
+      void main(){
+        vec4 c = texture2D(tDiffuse, vUv);
+        c.rgb = ACESFilmicToneMapping(c.rgb);
+        c = sRGBTransferOETF(c);
+        float l = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+        c.rgb = mix(vec3(l), c.rgb, uSat);
+        vec2 d = (vUv - 0.5) * vec2(1.0, 1.25);
+        float v = smoothstep(0.35, 0.95, length(d));
+        c.rgb *= mix(vec3(1.0), vec3(0.62, 0.5, 0.82), v * uVig);
+        gl_FragColor = c;
+      }`,
+  });
+}
+
+
+/**
+ * Run the UnrealBloomPass mip chain only as far as the configured weights need it. The stock
+ * pass always renders all five mips even when the last composite weight is zero. Because mip i
+ * only depends on mips below i, skipping trailing zero-weight mips is bit-for-bit equivalent.
+ */
+const BLUR_X = new Vector2(1, 0);
+const BLUR_Y = new Vector2(0, 1);
+
+/** Conservative first guess for adaptive quality. High-end devices can still upgrade after the
+ * hysteresis window; starting every phone in high merely guarantees a slow first minute. */
+function detectInitialTier(): QualityTier {
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const mobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(nav.userAgent);
+  if (!coarse && !mobileUa) return 'high';
+  const cores = nav.hardwareConcurrency || 4;
+  const memory = nav.deviceMemory || 4;
+  return cores <= 4 || memory <= 3 ? 'low' : 'medium';
+}
+
+function trimBloomMips(bloom: UnrealBloomPass, activeMips: number): void {
+  const pass = bloom as unknown as Record<string, any>;
+  pass.render = (renderer: WebGLRenderer, _writeBuffer: WebGLRenderTarget, readBuffer: WebGLRenderTarget, _deltaTime: number, maskActive: boolean): void => {
+    renderer.getClearColor(pass._oldClearColor);
+    pass._oldClearAlpha = renderer.getClearAlpha();
+    const oldAutoClear = renderer.autoClear;
+    renderer.autoClear = false;
+
+    renderer.setClearColor(pass.clearColor, 0);
+    if (maskActive) renderer.state.buffers.stencil.setTest(false);
+
+    if (pass.renderToScreen) {
+      pass._fsQuad.material = pass._basic;
+      pass._basic.map = readBuffer.texture;
+      renderer.setRenderTarget(null);
+      renderer.clear();
+      pass._fsQuad.render(renderer);
+    }
+
+    pass.highPassUniforms.tDiffuse.value = readBuffer.texture;
+    pass.highPassUniforms.luminosityThreshold.value = pass.threshold;
+    pass._fsQuad.material = pass.materialHighPassFilter;
+    renderer.setRenderTarget(pass.renderTargetBright);
+    renderer.clear();
+    pass._fsQuad.render(renderer);
+
+    let inputRenderTarget = pass.renderTargetBright as WebGLRenderTarget;
+    for (let i = 0; i < activeMips; i++) {
+      pass._fsQuad.material = pass.separableBlurMaterials[i];
+      pass.separableBlurMaterials[i].uniforms.colorTexture.value = inputRenderTarget.texture;
+      pass.separableBlurMaterials[i].uniforms.direction.value = BLUR_X;
+      renderer.setRenderTarget(pass.renderTargetsHorizontal[i]);
+      renderer.clear();
+      pass._fsQuad.render(renderer);
+
+      pass.separableBlurMaterials[i].uniforms.colorTexture.value = pass.renderTargetsHorizontal[i].texture;
+      pass.separableBlurMaterials[i].uniforms.direction.value = BLUR_Y;
+      renderer.setRenderTarget(pass.renderTargetsVertical[i]);
+      renderer.clear();
+      pass._fsQuad.render(renderer);
+      inputRenderTarget = pass.renderTargetsVertical[i];
+    }
+
+    pass._fsQuad.material = pass.compositeMaterial;
+    pass.compositeMaterial.uniforms.bloomStrength.value = pass.strength;
+    pass.compositeMaterial.uniforms.bloomRadius.value = pass.radius;
+    pass.compositeMaterial.uniforms.bloomTintColors.value = pass.bloomTintColors;
+    renderer.setRenderTarget(pass.renderTargetsHorizontal[0]);
+    renderer.clear();
+    pass._fsQuad.render(renderer);
+
+    pass._fsQuad.material = pass.blendMaterial;
+    pass.copyUniforms.tDiffuse.value = pass.renderTargetsHorizontal[0].texture;
+    if (maskActive) renderer.state.buffers.stencil.setTest(true);
+
+    if (pass.renderToScreen) {
+      renderer.setRenderTarget(null);
+      pass._fsQuad.render(renderer);
+    } else {
+      renderer.setRenderTarget(readBuffer);
+      pass._fsQuad.render(renderer);
+    }
+
+    renderer.setClearColor(pass._oldClearColor, pass._oldClearAlpha);
+    renderer.autoClear = oldAutoClear;
+  };
+}
+
+
+export class Renderer {
+  readonly renderer: WebGLRenderer;
+  readonly canvas: HTMLCanvasElement;
+  readonly bloom: UnrealBloomPass;
+  private finishMaterial: ShaderMaterial;
+  private composer: EffectComposer;
+  private bgA: WebGLRenderTarget;
+  private bgB: WebGLRenderTarget;
+  private blur: ShaderMaterial;
+  private quadScene = new Scene();
+  private quadCam = new Camera();
+  tier: QualityTier;
+  private locked: boolean;
+  private acc = 0;
+  private frames = 0;
+  private sinceChange = 0;
+  private w = 1;
+  private h = 1;
+  onTierChange: (t: QualityTier) => void = () => {};
+
+  constructor(container: HTMLElement, private scene: Scene, private camera: PerspectiveCamera, forced: QualityTier | null) {
+    this.canvas = document.createElement('canvas');
+    this.canvas.id = 'gl';
+    // Low tier renders straight to the canvas, so canvas MSAA is its cheap anti-aliasing path.
+    // On tiered mobile GPUs this is far cheaper than raising pixelRatio or adding an FXAA pass.
+    this.renderer = new WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance', stencil: false });
+    container.prepend(this.canvas);
+    const r = this.renderer;
+    r.outputColorSpace = SRGBColorSpace;
+    r.toneMapping = ACESFilmicToneMapping;
+    r.toneMappingExposure = CONFIG.lighting.exposure;
+    r.shadowMap.enabled = true;
+    r.shadowMap.type = PCFShadowMap;
+
+    this.composer = new EffectComposer(r, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 }));
+    this.composer.addPass(new RenderPass(scene, camera));
+    const B = CONFIG.bloom;
+    this.bloom = new UnrealBloomPass(new Vector2(256, 256), B.strength, B.radius, B.threshold);
+    // Tight glow: the widest mips would spread a bright ring over the whole frame as a haze.
+    this.bloom.compositeMaterial.uniforms.bloomFactors.value = [...B.mipFactors];
+    // The fifth configured mip has weight zero. Skip its two blur passes exactly, saving fill
+    // without altering the composite image.
+    trimBloomMips(this.bloom, 4);
+    this.composer.addPass(this.bloom);
+    this.finishMaterial = makeFinishMaterial();
+    this.composer.addPass(new ShaderPass(this.finishMaterial));
+
+    const opts = { type: HalfFloatType, depthBuffer: true };
+    this.bgA = new WebGLRenderTarget(1, 1, opts);
+    this.bgB = new WebGLRenderTarget(1, 1, { type: HalfFloatType, depthBuffer: false });
+    this.blur = new ShaderMaterial({
+      depthTest: false, depthWrite: false,
+      uniforms: { tMap: { value: null }, uStep: { value: new Vector2() } },
+      vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D tMap; uniform vec2 uStep; varying vec2 vUv;
+        void main(){
+          vec4 c = texture2D(tMap, vUv) * 0.2270270270;
+          c += (texture2D(tMap, vUv + uStep * 1.3846153846) + texture2D(tMap, vUv - uStep * 1.3846153846)) * 0.3162162162;
+          c += (texture2D(tMap, vUv + uStep * 3.2307692308) + texture2D(tMap, vUv - uStep * 3.2307692308)) * 0.0702702703;
+          gl_FragColor = c;
+        }`,
+    });
+    const quad = new Mesh(new PlaneGeometry(2, 2), this.blur);
+    quad.frustumCulled = false;
+    this.quadScene.add(quad);
+
+    this.tier = forced ?? detectInitialTier();
+    this.locked = forced !== null;
+  }
+
+  get settings() { return CONFIG.quality[this.tier]; }
+
+  setSize(w: number, h: number): void {
+    this.w = w;
+    this.h = h;
+    const pr = Math.min(window.devicePixelRatio || 1, this.settings.pixelRatio);
+    this.renderer.setPixelRatio(pr);
+    this.renderer.setSize(w, h, false);
+    this.composer.setPixelRatio(pr);
+    this.composer.setSize(w, h);
+    // Bloom at half resolution is visually identical and a quarter of the fill cost.
+    this.bloom.resolution.set(Math.round((w * pr) / 2), Math.round((h * pr) / 2));
+    const bw = Math.max(2, Math.round(w * pr * CONFIG.dof.scale)), bh = Math.max(2, Math.round(h * pr * CONFIG.dof.scale));
+    this.bgA.setSize(bw, bh);
+    this.bgB.setSize(bw, bh);
+  }
+
+  private blurPass(src: WebGLRenderTarget, dst: WebGLRenderTarget, dx: number, dy: number): void {
+    this.blur.uniforms.tMap.value = src.texture;
+    this.blur.uniforms.uStep.value.set(dx / src.width, dy / src.height);
+    this.renderer.setRenderTarget(dst);
+    this.renderer.render(this.quadScene, this.quadCam);
+  }
+
+  render(): void {
+    const r = this.renderer, cam = this.camera, s = this.settings;
+    if (!s.dof) {
+      cam.layers.set(0);
+      cam.layers.enable(LAYER_BG);
+      this.scene.background = null;
+      if (s.bloom) this.composer.render(); else r.render(this.scene, cam);
+      return;
+    }
+    // 1. Background, blurred.
+    cam.layers.set(LAYER_BG);
+    this.scene.background = null;
+    const shadows = r.shadowMap.enabled;
+    r.shadowMap.enabled = false;
+    r.setRenderTarget(this.bgA);
+    r.clear();
+    r.render(this.scene, cam);
+    r.shadowMap.enabled = shadows;
+    const k = CONFIG.dof.spread;
+    this.blurPass(this.bgA, this.bgB, k, 0);
+    this.blurPass(this.bgB, this.bgA, 0, k);
+    this.blurPass(this.bgA, this.bgB, k * 2.2, 0);
+    this.blurPass(this.bgB, this.bgA, 0, k * 2.2);
+    r.setRenderTarget(null);
+    // 2-3. Sharp foreground over it.
+    this.scene.background = this.bgA.texture;
+    cam.layers.set(0);
+    if (s.bloom) this.composer.render(); else r.render(this.scene, cam);
+  }
+
+  /**
+   * Precompile scene materials and the post-processing chain without blocking on the driver.
+   * Hidden gameplay objects are temporarily made visible by the caller before invoking this:
+   * compile() uses visibility traversal, but no pixels are drawn here.
+   */
+  async compileAsync(backgroundObjects: Object3D[] = []): Promise<void> {
+    const postScene = new Scene();
+    // Same position/uv-only triangle shape as three.js' internal FullscreenTriangleGeometry:
+    // even an unused normal attribute would produce different program cache keys.
+    const geo = new BufferGeometry();
+    geo.setAttribute('position', new Float32BufferAttribute([-1, 3, 0, -1, -1, 0, 3, -1, 0], 3));
+    geo.setAttribute('uv', new Float32BufferAttribute([0, 2, 0, 0, 2, 0], 2));
+    const materials = new Set<ShaderMaterial>();
+    for (const pass of this.composer.passes) {
+      const material = (pass as unknown as { material?: ShaderMaterial }).material;
+      if (material && material !== this.finishMaterial) materials.add(material);
+    }
+    const b = this.bloom as unknown as Record<string, any>;
+    for (const m of [b.materialHighPassFilter, b.compositeMaterial, b.blendMaterial, ...(b.separableBlurMaterials ?? [])]) {
+      if (m) materials.add(m as ShaderMaterial);
+    }
+    for (const material of materials) {
+      const mesh = new Mesh(geo, material);
+      mesh.frustumCulled = false;
+      postScene.add(mesh);
+    }
+    // The DOF blur really runs on a PlaneGeometry (which has normals), unlike the fullscreen
+    // triangle used by EffectComposer. Geometry attributes are part of the program cache key.
+    const blurGeo = new PlaneGeometry(2, 2);
+    const blurMesh = new Mesh(blurGeo, this.blur);
+    blurMesh.frustumCulled = false;
+    postScene.add(blurMesh);
+    // The fused finish pass is the only post pass rendered to the null target. Compile that
+    // output-color-space variant explicitly; all other post materials render into HDR targets.
+    const screenScene = new Scene();
+    const finishMesh = new Mesh(geo, this.finishMaterial);
+    finishMesh.frustumCulled = false;
+    screenScene.add(finishMesh);
+
+    // Material programs differ when rendering into an HDR target: tone mapping is only in the
+    // null-target variant. compile() inherits the current target, so compile the variant the
+    // active tier will really use; otherwise the first composer frame recompiles everything.
+    const previousTarget = this.renderer.getRenderTarget();
+    const previousShadows = this.renderer.shadowMap.enabled;
+    if (this.settings.bloom || this.settings.dof) this.renderer.setRenderTarget(this.composer.readBuffer);
+    try {
+      this.renderer.compile(postScene, this.quadCam);
+      const hdrTarget = this.renderer.getRenderTarget();
+      this.renderer.setRenderTarget(null);
+      this.renderer.compile(screenScene, this.quadCam);
+      this.renderer.setRenderTarget(hdrTarget);
+      if (this.settings.dof && this.settings.shadows) {
+        // The depth-of-field background pass looks through a camera limited to LAYER_BG. The
+        // light rig is on layer 0, so those materials are unlit, shadowless program variants.
+        const layerMask = this.camera.layers.mask;
+        this.camera.layers.set(LAYER_BG);
+        this.renderer.shadowMap.enabled = false;
+        for (const object of backgroundObjects) this.renderer.compile(object, this.camera, this.scene);
+        this.camera.layers.mask = layerMask;
+        this.renderer.shadowMap.enabled = true;
+        this.renderer.compile(this.scene, this.camera);
+      } else {
+        this.renderer.compile(this.scene, this.camera);
+      }
+
+      // compileAsync() cannot be used for both shadow variants: materialProperties.currentProgram
+      // is overwritten by the second variant, so the first batch would no longer be tracked.
+      // WebGLProgram.isReady() is non-blocking with KHR_parallel_shader_compile. Wait for every
+      // program in the renderer cache; at boot all of them belong to this compile batch.
+      await new Promise<void>((resolve) => {
+        const check = () => {
+          const programs = this.renderer.info.programs as unknown as { isReady?: () => boolean }[];
+          if (programs.every((p) => !p.isReady || p.isReady())) resolve();
+          else setTimeout(check, 10);
+        };
+        check();
+      });
+    } finally {
+      this.renderer.shadowMap.enabled = previousShadows;
+      this.renderer.setRenderTarget(previousTarget);
+      postScene.clear();
+      screenScene.clear();
+      geo.dispose();
+      blurGeo.dispose();
+    }
+  }
+
+
+  /** Feed real frame time; switches tier with hysteresis. */
+  sample(dtMs: number): void {
+    if (this.locked) return;
+    this.acc += dtMs;
+    this.frames++;
+    this.sinceChange += dtMs;
+    if (this.acc < CONFIG.quality.windowSec * 1000) return;
+    const avg = this.acc / this.frames;
+    this.acc = 0;
+    this.frames = 0;
+    if (this.sinceChange < 3000) return;
+    const order: QualityTier[] = ['low', 'medium', 'high'];
+    let i = order.indexOf(this.tier);
+    if (avg > CONFIG.quality.downgradeAboveMs && i > 0) i--;
+    else if (avg < CONFIG.quality.upgradeBelowMs && i < 2) i++;
+    else return;
+    this.tier = order[i];
+    this.sinceChange = 0;
+    this.setSize(this.w, this.h);
+    this.onTierChange(this.tier);
+  }
+}

@@ -1,0 +1,639 @@
+{
+  "when": "2026-12-01T09:46:11.266Z",
+  "networks": {
+    "preview": {
+      "net": "preview",
+      "checks": [
+        {
+          "name": "gate_opens: started",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "hook_alive: the waiting screen moves",
+          "ok": true,
+          "detail": "up to 6.6% of pixels changed within 1.5 s"
+        },
+        {
+          "name": "canvas_alive: varied, non-black 3D pixels",
+          "ok": true,
+          "detail": "131 buckets, 0% dark"
+        },
+        {
+          "name": "silent_before_touch: no AudioContext",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "webgl: the 3D path booted",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no_autoplay: nothing plays by itself",
+          "ok": true,
+          "detail": "z=0 clock=0"
+        },
+        {
+          "name": "idle_reaches_endcard: untouched viewer gets the end card",
+          "ok": true,
+          "detail": "outcome=idle"
+        },
+        {
+          "name": "cta_calls_api: end card calls window.open",
+          "ok": true,
+          "detail": "window.open"
+        },
+        {
+          "name": "first touch: sound unlocked, clock running",
+          "ok": true,
+          "detail": "audio=running phase=play"
+        },
+        {
+          "name": "active_run_ends: goal reached inside the planned length",
+          "ok": true,
+          "detail": "outcome=goal stars=10 play=16.2s swipes=11 stumbles=0"
+        },
+        {
+          "name": "end card states the real star count",
+          "ok": true,
+          "detail": "You collected 10 of 10 stars == You collected 10 of 10 stars"
+        },
+        {
+          "name": "cta_calls_api: window.open once for a double tap",
+          "ok": true,
+          "detail": "window.open"
+        },
+        {
+          "name": "replay_resets: waits for a touch again",
+          "ok": true,
+          "detail": "phase=wait z=0"
+        },
+        {
+          "name": "replay_no_gpu_leak: geometry count stable across replay",
+          "ok": true,
+          "detail": "before=43 after=43"
+        },
+        {
+          "name": "pause_resume: hidden stops the clock and suspends sound",
+          "ok": true,
+          "detail": "paused=true audio=suspended"
+        },
+        {
+          "name": "pause_resume: shown again continues",
+          "ok": true,
+          "detail": "audio=running"
+        },
+        {
+          "name": "cta_calls_api: the pill calls window.open during play",
+          "ok": true,
+          "detail": "window.open"
+        },
+        {
+          "name": "touch tap starts the run",
+          "ok": true,
+          "detail": "phase=play"
+        },
+        {
+          "name": "fallback: no WebGL boots the fallback path",
+          "ok": true,
+          "detail": "webgl=false"
+        },
+        {
+          "name": "fallback: the fallback scene is visible",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "fallback: the fallback install button calls window.open",
+          "ok": true,
+          "detail": "window.open"
+        },
+        {
+          "name": "fallback: no console errors without WebGL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "zero_requests: no request leaves the ad",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no_console_errors",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "errors": [],
+      "requests": []
+    },
+    "meta": {
+      "net": "meta",
+      "checks": [
+        {
+          "name": "gate_opens: started",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "hook_alive: the waiting screen moves",
+          "ok": true,
+          "detail": "up to 6.5% of pixels changed within 1.5 s"
+        },
+        {
+          "name": "canvas_alive: varied, non-black 3D pixels",
+          "ok": true,
+          "detail": "131 buckets, 0% dark"
+        },
+        {
+          "name": "silent_before_touch: no AudioContext",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "webgl: the 3D path booted",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no_autoplay: nothing plays by itself",
+          "ok": true,
+          "detail": "z=0 clock=0"
+        },
+        {
+          "name": "idle_reaches_endcard: untouched viewer gets the end card",
+          "ok": true,
+          "detail": "outcome=idle"
+        },
+        {
+          "name": "cta_calls_api: end card calls FbPlayableAd.onCTAClick",
+          "ok": true,
+          "detail": "FbPlayableAd.onCTAClick"
+        },
+        {
+          "name": "first touch: sound unlocked, clock running",
+          "ok": true,
+          "detail": "audio=running phase=play"
+        },
+        {
+          "name": "active_run_ends: goal reached inside the planned length",
+          "ok": true,
+          "detail": "outcome=goal stars=10 play=16.4s swipes=10 stumbles=1"
+        },
+        {
+          "name": "end card states the real star count",
+          "ok": true,
+          "detail": "You collected 10 of 10 stars == You collected 10 of 10 stars"
+        },
+        {
+          "name": "cta_calls_api: FbPlayableAd.onCTAClick once for a double tap",
+          "ok": true,
+          "detail": "FbPlayableAd.onCTAClick"
+        },
+        {
+          "name": "no_stray_open: window.open never called",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "replay_resets: waits for a touch again",
+          "ok": true,
+          "detail": "phase=wait z=0"
+        },
+        {
+          "name": "replay_no_gpu_leak: geometry count stable across replay",
+          "ok": true,
+          "detail": "before=39 after=39"
+        },
+        {
+          "name": "pause_resume: hidden stops the clock and suspends sound",
+          "ok": true,
+          "detail": "paused=true audio=suspended"
+        },
+        {
+          "name": "pause_resume: shown again continues",
+          "ok": true,
+          "detail": "audio=running"
+        },
+        {
+          "name": "cta_calls_api: the pill calls FbPlayableAd.onCTAClick during play",
+          "ok": true,
+          "detail": "FbPlayableAd.onCTAClick"
+        },
+        {
+          "name": "touch tap starts the run",
+          "ok": true,
+          "detail": "phase=play"
+        },
+        {
+          "name": "fallback: no WebGL boots the fallback path",
+          "ok": true,
+          "detail": "webgl=false"
+        },
+        {
+          "name": "fallback: the fallback scene is visible",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "fallback: the fallback install button calls FbPlayableAd.onCTAClick",
+          "ok": true,
+          "detail": "FbPlayableAd.onCTAClick"
+        },
+        {
+          "name": "fallback: no console errors without WebGL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "zero_requests: no request leaves the ad",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no_console_errors",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "errors": [],
+      "requests": []
+    },
+    "google": {
+      "net": "google",
+      "checks": [
+        {
+          "name": "gate_opens: started",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "hook_alive: the waiting screen moves",
+          "ok": true,
+          "detail": "up to 6.2% of pixels changed within 1.5 s"
+        },
+        {
+          "name": "canvas_alive: varied, non-black 3D pixels",
+          "ok": true,
+          "detail": "127 buckets, 0% dark"
+        },
+        {
+          "name": "silent_before_touch: no AudioContext",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "webgl: the 3D path booted",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no_autoplay: nothing plays by itself",
+          "ok": true,
+          "detail": "z=0 clock=0"
+        },
+        {
+          "name": "idle_reaches_endcard: untouched viewer gets the end card",
+          "ok": true,
+          "detail": "outcome=idle"
+        },
+        {
+          "name": "cta_calls_api: end card calls ExitApi.exit",
+          "ok": true,
+          "detail": "ExitApi.exit"
+        },
+        {
+          "name": "first touch: sound unlocked, clock running",
+          "ok": true,
+          "detail": "audio=running phase=play"
+        },
+        {
+          "name": "active_run_ends: goal reached inside the planned length",
+          "ok": true,
+          "detail": "outcome=goal stars=10 play=16.0s swipes=11 stumbles=0"
+        },
+        {
+          "name": "end card states the real star count",
+          "ok": true,
+          "detail": "You collected 10 of 10 stars == You collected 10 of 10 stars"
+        },
+        {
+          "name": "cta_calls_api: ExitApi.exit once for a double tap",
+          "ok": true,
+          "detail": "ExitApi.exit"
+        },
+        {
+          "name": "no_stray_open: window.open never called",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "replay_resets: waits for a touch again",
+          "ok": true,
+          "detail": "phase=wait z=0"
+        },
+        {
+          "name": "replay_no_gpu_leak: geometry count stable across replay",
+          "ok": true,
+          "detail": "before=43 after=43"
+        },
+        {
+          "name": "pause_resume: hidden stops the clock and suspends sound",
+          "ok": true,
+          "detail": "paused=true audio=suspended"
+        },
+        {
+          "name": "pause_resume: shown again continues",
+          "ok": true,
+          "detail": "audio=running"
+        },
+        {
+          "name": "cta_calls_api: the pill calls ExitApi.exit during play",
+          "ok": true,
+          "detail": "ExitApi.exit"
+        },
+        {
+          "name": "touch tap starts the run",
+          "ok": true,
+          "detail": "phase=play"
+        },
+        {
+          "name": "fallback: no WebGL boots the fallback path",
+          "ok": true,
+          "detail": "webgl=false"
+        },
+        {
+          "name": "fallback: the fallback scene is visible",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "fallback: the fallback install button calls ExitApi.exit",
+          "ok": true,
+          "detail": "ExitApi.exit"
+        },
+        {
+          "name": "fallback: no console errors without WebGL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "zero_requests: no request leaves the ad",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the page loads exitapi.js (served by a local stub)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no_console_errors",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "errors": [],
+      "requests": [
+        "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js",
+        "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js",
+        "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js",
+        "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js",
+        "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js"
+      ]
+    },
+    "tiktok": {
+      "net": "tiktok",
+      "checks": [
+        {
+          "name": "gate_opens: started",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "hook_alive: the waiting screen moves",
+          "ok": true,
+          "detail": "up to 5.2% of pixels changed within 1.5 s"
+        },
+        {
+          "name": "canvas_alive: varied, non-black 3D pixels",
+          "ok": true,
+          "detail": "130 buckets, 0% dark"
+        },
+        {
+          "name": "silent_before_touch: no AudioContext",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "webgl: the 3D path booted",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no_autoplay: nothing plays by itself",
+          "ok": true,
+          "detail": "z=0 clock=0"
+        },
+        {
+          "name": "idle_reaches_endcard: untouched viewer gets the end card",
+          "ok": true,
+          "detail": "outcome=idle"
+        },
+        {
+          "name": "cta_calls_api: end card calls openAppStore",
+          "ok": true,
+          "detail": "openAppStore"
+        },
+        {
+          "name": "first touch: sound unlocked, clock running",
+          "ok": true,
+          "detail": "audio=running phase=play"
+        },
+        {
+          "name": "active_run_ends: goal reached inside the planned length",
+          "ok": true,
+          "detail": "outcome=goal stars=10 play=18.0s swipes=5 stumbles=0"
+        },
+        {
+          "name": "end card states the real star count",
+          "ok": true,
+          "detail": "You collected 10 of 10 stars == You collected 10 of 10 stars"
+        },
+        {
+          "name": "cta_calls_api: openAppStore once for a double tap",
+          "ok": true,
+          "detail": "openAppStore"
+        },
+        {
+          "name": "no_stray_open: window.open never called",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "replay_resets: waits for a touch again",
+          "ok": true,
+          "detail": "phase=wait z=0"
+        },
+        {
+          "name": "replay_no_gpu_leak: geometry count stable across replay",
+          "ok": true,
+          "detail": "before=43 after=43"
+        },
+        {
+          "name": "pause_resume: hidden stops the clock and suspends sound",
+          "ok": true,
+          "detail": "paused=true audio=suspended"
+        },
+        {
+          "name": "pause_resume: shown again continues",
+          "ok": true,
+          "detail": "audio=running"
+        },
+        {
+          "name": "cta_calls_api: the pill calls openAppStore during play",
+          "ok": true,
+          "detail": "openAppStore"
+        },
+        {
+          "name": "touch tap starts the run",
+          "ok": true,
+          "detail": "phase=play"
+        },
+        {
+          "name": "fallback: no WebGL boots the fallback path",
+          "ok": true,
+          "detail": "webgl=false"
+        },
+        {
+          "name": "fallback: the fallback scene is visible",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "fallback: the fallback install button calls openAppStore",
+          "ok": true,
+          "detail": "openAppStore"
+        },
+        {
+          "name": "fallback: no console errors without WebGL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "zero_requests: no request leaves the ad",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the page loads playable-sdk.js (served by a local stub)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no_console_errors",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "errors": [],
+      "requests": [
+        "https://sf16-muse-va.ibytedtos.com/obj/union-fe-nc-i18n/playable/sdk/playable-sdk.js",
+        "https://sf16-muse-va.ibytedtos.com/obj/union-fe-nc-i18n/playable/sdk/playable-sdk.js",
+        "https://sf16-muse-va.ibytedtos.com/obj/union-fe-nc-i18n/playable/sdk/playable-sdk.js",
+        "https://sf16-muse-va.ibytedtos.com/obj/union-fe-nc-i18n/playable/sdk/playable-sdk.js",
+        "https://sf16-muse-va.ibytedtos.com/obj/union-fe-nc-i18n/playable/sdk/playable-sdk.js"
+      ]
+    },
+    "layout": {
+      "net": "layout",
+      "checks": [
+        {
+          "name": "viewports 360x640: controls on screen, none overlapping",
+          "ok": true,
+          "detail": "outside=[] overlaps=[]"
+        },
+        {
+          "name": "viewports 360x640: touch targets at least 40 px",
+          "ok": true,
+          "detail": "40 px"
+        },
+        {
+          "name": "viewports 360x640: scene renders with variety",
+          "ok": true,
+          "detail": "85 buckets"
+        },
+        {
+          "name": "viewports 390x844: controls on screen, none overlapping",
+          "ok": true,
+          "detail": "outside=[] overlaps=[]"
+        },
+        {
+          "name": "viewports 390x844: touch targets at least 40 px",
+          "ok": true,
+          "detail": "40 px"
+        },
+        {
+          "name": "viewports 390x844: scene renders with variety",
+          "ok": true,
+          "detail": "99 buckets"
+        },
+        {
+          "name": "viewports 768x1024: controls on screen, none overlapping",
+          "ok": true,
+          "detail": "outside=[] overlaps=[]"
+        },
+        {
+          "name": "viewports 768x1024: touch targets at least 40 px",
+          "ok": true,
+          "detail": "40 px"
+        },
+        {
+          "name": "viewports 768x1024: scene renders with variety",
+          "ok": true,
+          "detail": "114 buckets"
+        },
+        {
+          "name": "viewports 844x390: controls on screen, none overlapping",
+          "ok": true,
+          "detail": "outside=[] overlaps=[]"
+        },
+        {
+          "name": "viewports 844x390: touch targets at least 40 px",
+          "ok": true,
+          "detail": "40 px"
+        },
+        {
+          "name": "viewports 844x390: scene renders with variety",
+          "ok": true,
+          "detail": "82 buckets"
+        },
+        {
+          "name": "viewports 1024x768: controls on screen, none overlapping",
+          "ok": true,
+          "detail": "outside=[] overlaps=[]"
+        },
+        {
+          "name": "viewports 1024x768: touch targets at least 40 px",
+          "ok": true,
+          "detail": "40 px"
+        },
+        {
+          "name": "viewports 1024x768: scene renders with variety",
+          "ok": true,
+          "detail": "128 buckets"
+        },
+        {
+          "name": "no_console_errors",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "errors": [],
+      "requests": []
+    }
+  },
+  "failed": 0,
+  "passed": 117
+}

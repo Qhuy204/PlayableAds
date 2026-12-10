@@ -1,0 +1,10 @@
+import { Scene, PerspectiveCamera, WebGLRenderer, BoxGeometry, MeshBasicMaterial, Mesh } from 'three';
+const scene = new Scene();
+const camera = new PerspectiveCamera(50, 320 / 480, 0.1, 100);
+camera.position.z = 3;
+const renderer = new WebGLRenderer({ antialias: true });
+renderer.setSize(320, 480);
+document.body.appendChild(renderer.domElement);
+const cube = new Mesh(new BoxGeometry(), new MeshBasicMaterial({ color: 0x44aa88 }));
+scene.add(cube);
+renderer.render(scene, camera);

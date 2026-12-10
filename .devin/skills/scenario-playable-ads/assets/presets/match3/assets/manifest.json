@@ -1,0 +1,311 @@
+{
+ "_preset": "match3",
+ "_note": "Asset slots of the match-3 preset; prompts in slots.md. 'placeholder' is read only by scripts/preset_placeholders.py. Every slot is a still: pieces, specials, blockers and items move by tweens, never sheets.",
+ "images": [
+  {
+   "name": "bg",
+   "src": "assets/raw/plate.png",
+   "size": [
+    720,
+    1280
+   ],
+   "format": "webp",
+   "quality": 70,
+   "placeholder": {
+    "shape": "plate-plain",
+    "color": "#5a3fb0",
+    "color2": "#2a1a66"
+   }
+  },
+  {
+   "name": "red",
+   "src": "assets/raw/red.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "piece",
+    "form": "circle",
+    "color": "#ff4f6d"
+   }
+  },
+  {
+   "name": "green",
+   "src": "assets/raw/green.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "piece",
+    "form": "square",
+    "color": "#5fdc5a"
+   }
+  },
+  {
+   "name": "blue",
+   "src": "assets/raw/blue.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "piece",
+    "form": "drop",
+    "color": "#3fa2ff"
+   }
+  },
+  {
+   "name": "yellow",
+   "src": "assets/raw/yellow.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "piece",
+    "form": "star",
+    "color": "#ffd23a"
+   }
+  },
+  {
+   "name": "purple",
+   "src": "assets/raw/purple.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "piece",
+    "form": "hex",
+    "color": "#b06bff"
+   }
+  },
+  {
+   "name": "orange",
+   "src": "assets/raw/orange.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "piece",
+    "form": "triangle",
+    "color": "#ff9a3c"
+   }
+  },
+  {
+   "name": "colorBomb",
+   "src": "assets/raw/colorBomb.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "orb"
+   }
+  },
+  {
+   "name": "ice",
+   "src": "assets/raw/ice.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "ice",
+    "color": "#cdf3ff"
+   }
+  },
+  {
+   "name": "chain",
+   "src": "assets/raw/chain.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "chain",
+    "color": "#b9c2cf"
+   }
+  },
+  {
+   "name": "crate",
+   "src": "assets/raw/crate.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "crate",
+    "color": "#c58b4a"
+   }
+  },
+  {
+   "name": "jelly",
+   "src": "assets/raw/jelly.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "jelly",
+    "color": "#ff9ad0"
+   }
+  },
+  {
+   "name": "item",
+   "src": "assets/raw/item.png",
+   "max": 128,
+   "quality": 85,
+   "placeholder": {
+    "shape": "acorn",
+    "color": "#b9773a"
+   }
+  },
+  {
+   "name": "star",
+   "src": "assets/raw/star.png",
+   "max": 96,
+   "quality": 85,
+   "placeholder": {
+    "shape": "piece",
+    "form": "star",
+    "color": "#ffe14d"
+   }
+  },
+  {
+   "name": "hero",
+   "src": "assets/raw/hero.png",
+   "max": 300,
+   "quality": 82,
+   "placeholder": {
+    "shape": "blob",
+    "color": "#ff9ad0",
+    "mood": "happy"
+   }
+  },
+  {
+   "name": "logo",
+   "src": "intake/logo.png",
+   "key": true,
+   "key_tol": 48,
+   "max": 560,
+   "quality": 82,
+   "placeholder": {
+    "shape": "logo",
+    "color": "#2a1a66",
+    "text": "GAME NAME"
+   }
+  }
+ ],
+ "sheets": [],
+ "audio": [
+  {
+   "name": "swap",
+   "src": "assets/raw/swap.wav",
+   "trim": true,
+   "max_s": 0.25,
+   "fade_s": 0.06,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "shot"
+   }
+  },
+  {
+   "name": "bad",
+   "src": "assets/raw/bad.wav",
+   "trim": true,
+   "max_s": 0.45,
+   "fade_s": 0.1,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "bad"
+   }
+  },
+  {
+   "name": "pop",
+   "src": "assets/raw/pop.wav",
+   "trim": true,
+   "max_s": 0.35,
+   "fade_s": 0.08,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "pop"
+   }
+  },
+  {
+   "name": "special",
+   "src": "assets/raw/special.wav",
+   "trim": true,
+   "max_s": 0.8,
+   "fade_s": 0.2,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "chime"
+   }
+  },
+  {
+   "name": "blast",
+   "src": "assets/raw/blast.wav",
+   "trim": true,
+   "max_s": 0.8,
+   "fade_s": 0.2,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "clash"
+   }
+  },
+  {
+   "name": "bomb",
+   "src": "assets/raw/bomb.wav",
+   "trim": true,
+   "max_s": 1.4,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "stomp"
+   }
+  },
+  {
+   "name": "collect",
+   "src": "assets/raw/collect.wav",
+   "trim": true,
+   "max_s": 0.7,
+   "fade_s": 0.15,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "good"
+   }
+  },
+  {
+   "name": "shuffle",
+   "src": "assets/raw/shuffle.wav",
+   "trim": true,
+   "max_s": 0.7,
+   "fade_s": 0.15,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "build"
+   }
+  },
+  {
+   "name": "win",
+   "src": "assets/raw/win.wav",
+   "trim": true,
+   "max_s": 2.0,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "win"
+   },
+   "boost_db": 12
+  },
+  {
+   "name": "close",
+   "src": "assets/raw/close.wav",
+   "trim": true,
+   "max_s": 1.5,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "fail"
+   }
+  },
+  {
+   "name": "music",
+   "src": "assets/raw/music.mp3",
+   "bitrate": "40k",
+   "placeholder": {
+    "tone": "music"
+   }
+  }
+ ],
+ "fonts": [
+  {
+   "name": "font",
+   "src": "assets/raw/hud-font.ttf",
+   "wght": 700,
+   "text": " !%&'+-./0123456789:?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  }
+ ]
+}

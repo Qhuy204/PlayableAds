@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>rig3d test</title>
+<style>body{margin:0;background:#20242b;color:#ddd;font:12px sans-serif}</style>
+</head>
+<body>
+<!-- check.py replaces the next line with the inlined three.rig.min.js, rig3d.js and every <name>_rig.js -->
+<!-- rig3d:includes -->
+<script>
+/* Test harness for scripts/rig3d, driven by check.py (headless Chromium, SwiftShader WebGL, zero network). */
+window.TEST = (function () {
+  var T = window.THREE;
+  var errs = [];
+  function renderer(w, h, aa) {
+    var cv = document.createElement("canvas");
+    var r = new T.WebGLRenderer({ canvas: cv, antialias: aa !== false, preserveDrawingBuffer: true });
+    r.setPixelRatio(1);
+    r.setSize(w, h, false);
+    r.setClearColor(0x8a9099);
+    return r;
+  }
+  function stage(rig) {
+    var scene = new T.Scene();
+    var floor = new T.Mesh(new T.CircleGeometry(0.9 * rig.data.height, 40), new T.MeshBasicMaterial({ color: 0xb9b1a4 }));
+    floor.rotation.x = -Math.PI / 2;
+    scene.add(floor);
+    // a cross on the floor at the origin: feet that slide or a body that drifts show against it
+    var bar1 = new T.Mesh(new T.PlaneGeometry(0.02, 1.6 * rig.data.height), new T.MeshBasicMaterial({ color: 0x5a6270 }));
+    bar1.rotation.x = -Math.PI / 2; bar1.position.y = 0.002; scene.add(bar1);
+    var bar2 = bar1.clone(); bar2.rotation.z = Math.PI / 2; scene.add(bar2);
+    var sh = RIG3D.blobShadow(0.32 * rig.data.height, 0.4);
+    scene.add(sh);
+    return scene;
+  }
+  function ready() {
+    var names = RIG3D.names();
+    return Promise.all(names.map(function (n) {
+      return new Promise(function (res) { RIG3D.load(n, { rim: 0.25, toon: 0.6 }).onReady(res); });
+    })).then(function () { return names; });
+  }
+  // contact sheet: one row per clip (plus the rest pose), 4 poses per row, front three-quarter and side views
+  function sheet(name, cell) {
+    cell = cell || 200;
+    var rig = RIG3D.load(name), H = rig.data.height;
+    var clips = rig.clipNames();
+    var cols = 4, rows = clips.length + 1, lab = 18;
+    var out = document.createElement("canvas");
+    out.width = cols * cell * 2; out.height = rows * (cell + lab);
+    var c = out.getContext("2d");
+    c.fillStyle = "#20242b"; c.fillRect(0, 0, out.width, out.height);
+    var r = renderer(cell, cell);
+    var scene = stage(rig);
+    var a = rig.clone();
+    scene.add(a.root);
+    var cam = new T.PerspectiveCamera(30, 1, 0.01, 100);
+    var views = [[1.0, 0.55, 2.0], [2.25, 0.55, 0.0]]; // front three-quarter, side (character faces +Z)
+    function shot(x, y) {
+      for (var v = 0; v < 2; v++) {
+        var p = views[v];
+        cam.position.set(p[0] * H, p[1] * H + 0.25 * H, p[2] * H);
+        cam.lookAt(0, 0.5 * H, 0);
+        r.render(scene, cam);
+        c.drawImage(r.domElement, x + v * cols * cell, y);
+      }
+    }
+    // row 0: rest pose
+    a.stop();
+    a.root.updateMatrixWorld(true);
+    shot(0, lab);
+    c.fillStyle = "#fff"; c.font = "bold 13px sans-serif";
+    c.fillText(name + ": rest (bind) pose, " + rig.data.tris + " tris, " + rig.nb + " bones   |   left: front 3/4 view, right: side view", 6, 13);
+    var info = {};
+    clips.forEach(function (cn, i) {
+      var d = rig.duration(cn), once = !rig.loops[cn];
+      var y = (i + 1) * (cell + lab);
+      c.fillStyle = "#fff";
+      c.fillText(cn + "  (" + d.toFixed(2) + " s, " + (once ? "once" : "loop") + ")", 6, y + 13);
+      info[cn] = { duration: d, loop: !once };
+      for (var k = 0; k < cols; k++) {
+        var t = once ? (d * k) / (cols - 1) : (d * k) / cols;
+        a.stop();
+        var act = a.action(cn);
+        act.reset(); act.setLoop(once ? T.LoopOnce : T.LoopRepeat, Infinity); act.clampWhenFinished = true; act.play();
+        a.mixer.setTime(Math.min(t, d - 1e-4));
+        a.root.updateMatrixWorld(true);
+        shot(k * cell, y + lab);
+        c.fillStyle = "#cfd6df"; c.font = "11px sans-serif";
+        c.fillText("t " + t.toFixed(2), k * cell + 4, y + lab + cell - 5);
+        c.fillText("t " + t.toFixed(2), cols * cell + k * cell + 4, y + lab + cell - 5);
+        c.font = "bold 13px sans-serif";
+      }
+    });
+    r.dispose();
+    return { png: out.toDataURL("image/png"), clips: info, tris: rig.data.tris, bones: rig.nb, verts: rig.data.verts };
+  }
+  // 30 animated instances in a crowd, a 720 x 1280 buffer like the playables, chase-style camera
+  function perf(count, frames, aa) {
+    count = count === undefined ? 30 : count; frames = frames || 60;
+    var names = RIG3D.names();
+    var r = renderer(720, 1280, aa);
+    var scene = new T.Scene();
+    scene.fog = new T.Fog(0xe9b48a, 12, 40);
+    r.setClearColor(0xe9b48a);
+    var ground = new T.Mesh(new T.PlaneGeometry(10, 60), new T.MeshBasicMaterial({ color: 0xc9a27a }));
+    ground.rotation.x = -Math.PI / 2; scene.add(ground);
+    var actors = [];
+    for (var i = 0; i < count; i++) {
+      var rig = RIG3D.load(names[i % names.length]);
+      var a = rig.clone();
+      var loops = rig.clipNames().filter(function (n) { return rig.loops[n]; });
+      a.play(loops[0] || rig.clipNames()[0], { t: Math.random(), loop: true });
+      a.root.position.set(((i % 6) - 2.5) * 0.55, 0, -Math.floor(i / 6) * 0.6);
+      a.root.add(RIG3D.blobShadow(0.3, 0.4));
+      scene.add(a.root);
+      actors.push(a);
+    }
+    var cam = new T.PerspectiveCamera(60, 720 / 1280, 0.1, 100);
+    cam.position.set(0, 3.2, 4.2); cam.lookAt(0, 0.4, -2.5);
+    var gl = r.getContext(), px = new Uint8Array(4);
+    function frame(withRender) {
+      for (var j = 0; j < actors.length; j++) actors[j].update(1 / 30);
+      if (withRender) { r.render(scene, cam); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
+    }
+    for (var w = 0; w < 5; w++) frame(true); // warm up: shader compile, bone textures
+    var t0 = performance.now();
+    for (var f = 0; f < frames; f++) frame(true);
+    var full = (performance.now() - t0) / frames;
+    t0 = performance.now();
+    for (f = 0; f < frames; f++) frame(false);
+    var upd = (performance.now() - t0) / frames;
+    var shot = r.domElement.toDataURL("image/jpeg", 0.8);
+    var calls = r.info.render.calls, tris = r.info.render.triangles;
+    r.dispose();
+    return { instances: count, antialias: aa !== false, frames: frames, ms_per_frame: +full.toFixed(2), ms_update_only: +upd.toFixed(3),
+             draw_calls: calls, triangles: tris, shot: shot };
+  }
+  // API smoke test: clone, cross-fade, once with onEnd, bakePose into an InstancedMesh
+  function smoke(name) {
+    var R = RIG3D.load(name), cl = R.clipNames(), once = cl.filter(function (c) { return !R.loops[c]; });
+    var a = R.clone(), b = a.clone(), ended = null;
+    a.play(cl[0]); a.update(0.1);
+    a.play(cl[cl.length - 1], { fade: 0.1, once: true, onEnd: function (c) { ended = c; } });
+    for (var i = 0; i < 200; i++) a.update(1 / 20);
+    b.play(cl[0], { t: 0.5, speed: 1.3 }); b.update(0.2);
+    var g = R.bakePose(cl[0], 0.2), im = new T.InstancedMesh(g, R.material, 8);
+    var scene = new T.Scene(); scene.add(a.root); scene.add(b.root); scene.add(im);
+    var r = renderer(64, 64, false), cam = new T.PerspectiveCamera(40, 1, 0.1, 50);
+    cam.position.set(0, 1, 3); r.render(scene, cam); r.dispose();
+    a.dispose(); b.dispose();
+    return { clips: cl, onEnd: ended, baked_verts: g.attributes.position.count, once_clips: once };
+  }
+  window.addEventListener("error", function (e) { errs.push(String(e.message)); });
+  return { ready: ready, sheet: sheet, perf: perf, smoke: smoke, errors: function () { return errs; } };
+})();
+</script>
+</body>
+</html>

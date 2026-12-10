@@ -1,0 +1,19 @@
+{
+  "name": "@playable/creative-project",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moosama76/tora-engine.git",
+    "directory": "packages/creative-project"
+  },
+  "funding": "https://github.com/sponsors/moosama76",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  }
+}

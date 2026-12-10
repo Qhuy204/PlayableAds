@@ -1,0 +1,362 @@
+{
+  "_about": "Config-only variant: the example's track up to the fourth gate, then the distance ending: a final stretch of enemy rows to the finish line, sized from the squad's fire power. Units lost on the way never come back; reaching the finish with any left wins. No code and no new assets.",
+  "seed": 7,
+  "world": {
+    "plate": "bg",
+    "horizon": 125,
+    "kz": 805,
+    "halfW": 416,
+    "walk": 1,
+    "skew": 0,
+    "skewY": 0,
+    "farZ": 7.6,
+    "boost": 0.38,
+    "boostMax": 2.6
+  },
+  "rules": {
+    "scroll": 1.25,
+    "pxPerU": 380,
+    "start": 3,
+    "maxDrawn": 30,
+    "roundCap": 42,
+    "resultHold": 4.2,
+    "coins": 3480,
+    "killCoins": 2
+  },
+  "lanes": {
+    "count": 2,
+    "width": 0.8
+  },
+  "difficulty": {
+    "good": 0.72,
+    "careless": 1.24,
+    "goodPicks": 2
+  },
+  "parts": {
+    "input": "drag",
+    "move": "strafe",
+    "spawn": "track",
+    "payoff": "distance",
+    "win": "ending"
+  },
+  "squad": {
+    "sprite": {
+      "images": [
+        "unit1",
+        "unit2"
+      ],
+      "faces": "u",
+      "motion": {
+        "step": 60,
+        "bob": 6
+      }
+    },
+    "cheer": "cheer",
+    "weapon": "blaster",
+    "name": "ROBOT",
+    "plural": "ROBOTS"
+  },
+  "weapons": {
+    "blaster": {
+      "kind": "bolt",
+      "rate": 0.5,
+      "dmg": 1,
+      "speed": 9,
+      "range": 3.7,
+      "color": "#ffe14a",
+      "glow": "rgba(255,170,40,0.45)",
+      "width": 11,
+      "len": 0.2,
+      "label": "BLASTER"
+    },
+    "rockets": {
+      "kind": "rocket",
+      "rate": 0.9,
+      "dmg": 2,
+      "splash": 0.22,
+      "splashDmg": 10,
+      "range": 3.7,
+      "image": "rocket",
+      "label": "ROCKETS"
+    }
+  },
+  "upgrades": {
+    "spread": {
+      "up": "spread",
+      "v": 1,
+      "label": "SPREAD"
+    },
+    "rapid": {
+      "up": "rate",
+      "v": 1.5,
+      "label": "RAPID"
+    },
+    "rockets": {
+      "extra": "rockets",
+      "label": "ROCKETS"
+    }
+  },
+  "enemies": {
+    "cactus": {
+      "hp": 2,
+      "speed": 1.7,
+      "size": 96,
+      "r": 0.09,
+      "cost": 1,
+      "chase": 0.12,
+      "sprite": {
+        "images": [
+          "enemy1"
+        ],
+        "faces": "d",
+        "motion": {
+          "step": 70,
+          "bob": 8
+        }
+      }
+    },
+    "brute": {
+      "hp": 28,
+      "speed": 1.7,
+      "size": 170,
+      "r": 0.17,
+      "cost": 3,
+      "chase": 0.12,
+      "sprite": {
+        "images": [
+          "enemy2"
+        ],
+        "faces": "d",
+        "motion": {
+          "step": 80,
+          "bob": 10
+        }
+      }
+    },
+    "titan": {
+      "boss": true,
+      "size": 340,
+      "r": 0.36,
+      "sprite": {
+        "images": [
+          "boss"
+        ],
+        "faces": "d",
+        "motion": {
+          "step": 90,
+          "bob": 12
+        }
+      }
+    }
+  },
+  "track": [
+    {
+      "at": 1.9,
+      "kind": "gate",
+      "options": [
+        {
+          "op": "+",
+          "v": 5
+        },
+        {
+          "op": "-",
+          "v": 2
+        }
+      ]
+    },
+    {
+      "at": 3.5,
+      "kind": "wave",
+      "groups": [
+        {
+          "enemy": "cactus",
+          "n": 10,
+          "cols": 5,
+          "u": 0,
+          "hp": 2
+        }
+      ]
+    },
+    {
+      "at": 6.8,
+      "kind": "crate",
+      "options": [
+        {
+          "u": 0.55,
+          "give": "spread"
+        }
+      ]
+    },
+    {
+      "at": 8.0,
+      "kind": "wave",
+      "groups": [
+        {
+          "enemy": "cactus",
+          "n": 4,
+          "cols": 2,
+          "u": -0.45,
+          "hp": 3
+        },
+        {
+          "enemy": "brute",
+          "n": 1,
+          "u": -0.45,
+          "dz": -0.1
+        }
+      ]
+    },
+    {
+      "at": 9.5,
+      "kind": "gate",
+      "options": [
+        {
+          "op": "x",
+          "v": 2
+        },
+        {
+          "op": "+",
+          "v": 4
+        }
+      ]
+    },
+    {
+      "at": 12.0,
+      "kind": "wave",
+      "groups": [
+        {
+          "enemy": "cactus",
+          "n": 16,
+          "cols": 6,
+          "u": 0,
+          "hp": 6
+        }
+      ]
+    },
+    {
+      "at": 15.0,
+      "kind": "gate",
+      "options": [
+        {
+          "op": "-",
+          "v": 5
+        },
+        {
+          "op": "+",
+          "v": 8
+        }
+      ]
+    },
+    {
+      "at": 17.5,
+      "kind": "crate",
+      "options": [
+        {
+          "u": -0.55,
+          "give": "rapid"
+        },
+        {
+          "u": 0.55,
+          "give": "rockets"
+        }
+      ]
+    },
+    {
+      "at": 20.0,
+      "kind": "gate",
+      "options": [
+        {
+          "op": "+",
+          "v": 10
+        },
+        {
+          "op": "-",
+          "v": 6
+        }
+      ]
+    }
+  ],
+  "ending": {
+    "at": 22.0,
+    "dur": 7,
+    "enemy": "cactus",
+    "cols": 7,
+    "z0": 6
+  },
+  "gates": {
+    "good": "gateGood",
+    "bad": "gateBad",
+    "hits": 3,
+    "grow": 3,
+    "cap": 4,
+    "xHits": 220
+  },
+  "obstacles": {
+    "crate": "crate"
+  },
+  "text": {
+    "hook": "DRAG TO THE BLUE GATE!",
+    "go": "SHOOT THE GATES!",
+    "level": "LEVEL 7",
+    "win": "LEVEL 7 COMPLETE",
+    "bossName": "TITAN",
+    "promise": "REACH THE FINISH!",
+    "statSquad": "BIGGEST SQUAD",
+    "statKills": "CACTI BLASTED"
+  },
+  "hud": {
+    "coin": "coin",
+    "flag": "flag"
+  },
+  "endcard": {
+    "logo": "logo",
+    "hero": "cheer"
+  },
+  "tune": {
+    "speed": 8,
+    "knobs": [
+      {
+        "path": "difficulty.good",
+        "bot": "active",
+        "lo": 0.4,
+        "hi": 1.2,
+        "target": [0.1, 1.0]
+      },
+      {
+        "path": "difficulty.careless",
+        "bot": "fail",
+        "lo": 0.8,
+        "hi": 3.0,
+        "target": [-0.6, -0.02]
+      }
+    ]
+  },
+  "images": {
+    "bg": "{{bg.webp}}",
+    "logo": "{{logo.webp}}",
+    "unit1": "{{unit1.webp}}",
+    "unit2": "{{unit2.webp}}",
+    "cheer": "{{cheer.webp}}",
+    "enemy1": "{{enemy1.webp}}",
+    "enemy2": "{{enemy2.webp}}",
+    "boss": "{{boss.webp}}",
+    "gateGood": "{{gateGood.webp}}",
+    "gateBad": "{{gateBad.webp}}",
+    "crate": "{{crate.webp}}",
+    "rocket": "{{rocket.webp}}",
+    "coin": "{{coin.webp}}",
+    "flag": "{{flag.webp}}"
+  },
+  "sounds": {
+    "shot": "{{shot.mp3}}",
+    "pop": "{{pop.mp3}}",
+    "good": "{{good.mp3}}",
+    "bad": "{{bad.mp3}}",
+    "pickup": "{{pickup.mp3}}",
+    "boom": "{{boom.mp3}}",
+    "boss": "{{boss.mp3}}",
+    "win": "{{win.mp3}}",
+    "fail": "{{fail.mp3}}",
+    "music": "{{music.mp3}}"
+  }
+}

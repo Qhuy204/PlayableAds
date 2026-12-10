@@ -1,0 +1,16 @@
+{
+  "1080x1920": {
+    "frames": 13,
+    "tier": "high",
+    "calls": 118,
+    "triangles": 214746,
+    "textures": 30,
+    "geometries": 60,
+    "errors": [
+      "warning: [.WebGL-0x5a9c003ec800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "warning: [.WebGL-0x5a9c003ec800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "warning: [.WebGL-0x5a9c003ec800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "warning: [.WebGL-0x5a9c003ec800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ]
+  }
+}

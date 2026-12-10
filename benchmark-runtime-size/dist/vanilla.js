@@ -1,0 +1,1 @@
+(()=>{var n=(f,e)=>()=>(e||f((e={exports:{}}).exports,e),e.exports);var c=n(()=>{var l=document.createElement("canvas");l.width=320;l.height=480;document.body.appendChild(l);var t=l.getContext("2d");t.fillStyle="#181820";t.fillRect(0,0,320,480);t.fillStyle="#ffffff";t.font="24px sans-serif";t.fillText("hello",20,50)});c();})();

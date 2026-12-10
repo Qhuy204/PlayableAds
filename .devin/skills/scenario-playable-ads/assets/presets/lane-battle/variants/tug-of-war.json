@@ -1,0 +1,455 @@
+{
+  "_about": "Lane battle variant: one side-view lane (tug of war), the player's base on the left, the opponent's on the right. Units spawn at the base on a tap (tapToSpawn) and walk straight; same energy, cards and win rules, no side towers, so the base's HP is set when the player's first unit crosses the middle (main.hpAt firstCross) and a lead at the bell counts as close. A full config: cp variants/tug-of-war.json config.json. Reuses the example's unit and card slots plus baseMine / baseOpp.",
+  "seed": 7,
+  "world": {
+    "w": 1280,
+    "h": 720,
+    "plate": "bg",
+    "camera": "side",
+    "unitScale": 1.5,
+    "laneAt": 0.56
+  },
+  "field": {
+    "x0": 40,
+    "x1": 1240,
+    "y0": 420,
+    "y1": 600,
+    "playerMaxX": 300,
+    "river": null,
+    "bridges": []
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "y": 540
+    }
+  ],
+  "rules": {
+    "battleSeconds": 50,
+    "doubleAt": 20,
+    "energy": {
+      "start": 7,
+      "max": 10,
+      "regen": 1.0
+    },
+    "endHold": 2.5
+  },
+  "idle": {
+    "holdWhileBusy": true,
+    "fullAt": "costliest"
+  },
+  "parts": {
+    "input": "tapToSpawn",
+    "move": "straight",
+    "opponent": "script",
+    "payoff": "towerDown",
+    "win": "towersOrBell"
+  },
+  "towers": {
+    "oppMain": {
+      "side": "opponent",
+      "kind": "main",
+      "x": 1180,
+      "y": 540,
+      "hp": 2000,
+      "dmg": 70,
+      "rate": 1.0,
+      "range": 260,
+      "r": 70,
+      "sleeps": false,
+      "image": "baseOpp",
+      "rubble": "rubbleMain"
+    },
+    "myMain": {
+      "side": "player",
+      "kind": "main",
+      "x": 100,
+      "y": 540,
+      "hp": 2000,
+      "dmg": 70,
+      "rate": 1.0,
+      "range": 260,
+      "r": 70,
+      "sleeps": false,
+      "image": "baseMine",
+      "rubble": "rubbleMain"
+    }
+  },
+  "main": {
+    "hpAt": "firstCross",
+    "minHp": 1400,
+    "maxHp": 15000
+  },
+  "cards": {
+    "rusher": {
+      "name": "Rusher",
+      "cost": 4,
+      "card": "cardRusher",
+      "unit": true,
+      "hp": 800,
+      "dmg": 120,
+      "rate": 0.85,
+      "range": 14,
+      "speed": 150,
+      "target": "building",
+      "r": 22,
+      "h": 74,
+      "sprite": {
+        "sheet": "rusher",
+        "motion": {
+          "step": 16,
+          "bob": 1
+        }
+      }
+    },
+    "tank": {
+      "name": "Tank",
+      "cost": 5,
+      "card": "cardTank",
+      "unit": true,
+      "hp": 1700,
+      "dmg": 140,
+      "rate": 1.25,
+      "range": 16,
+      "speed": 60,
+      "target": "building",
+      "r": 28,
+      "h": 96,
+      "sprite": {
+        "sheet": "tank",
+        "motion": {
+          "step": 18,
+          "bob": 2
+        }
+      }
+    },
+    "shooter": {
+      "name": "Shooter",
+      "cost": 4,
+      "card": "cardShooter",
+      "unit": true,
+      "hp": 400,
+      "dmg": 80,
+      "rate": 0.85,
+      "range": 190,
+      "speed": 90,
+      "target": "any",
+      "proj": "shot",
+      "r": 16,
+      "h": 64,
+      "sprite": {
+        "images": {
+          "u": "shooterBack",
+          "d": "shooterFront"
+        },
+        "motion": {
+          "legSwap": {
+            "hip": 0.7,
+            "lift": 3
+          }
+        }
+      }
+    },
+    "archers": {
+      "name": "Archers",
+      "cost": 3,
+      "card": "cardArchers",
+      "unit": true,
+      "count": 2,
+      "hp": 200,
+      "dmg": 48,
+      "rate": 0.85,
+      "range": 175,
+      "speed": 90,
+      "target": "any",
+      "proj": "arrow",
+      "r": 14,
+      "h": 56,
+      "sprite": {
+        "images": {
+          "u": "archerBack",
+          "d": "archerFront"
+        },
+        "motion": {
+          "legSwap": {
+            "hip": 0.7,
+            "lift": 2
+          }
+        }
+      }
+    },
+    "spinner": {
+      "name": "Spinner",
+      "cost": 4,
+      "card": "cardSpinner",
+      "unit": true,
+      "hp": 1000,
+      "dmg": 105,
+      "rate": 1.1,
+      "range": 16,
+      "speed": 90,
+      "target": "any",
+      "splash": 62,
+      "r": 18,
+      "h": 70,
+      "sprite": {
+        "sheet": "spinner",
+        "motion": {
+          "step": 14
+        }
+      }
+    },
+    "guard": {
+      "name": "Guard",
+      "cost": 3,
+      "card": "cardGuard",
+      "unit": true,
+      "hp": 900,
+      "dmg": 85,
+      "rate": 1.0,
+      "range": 14,
+      "speed": 90,
+      "target": "any",
+      "r": 18,
+      "h": 70,
+      "sprite": {
+        "sheet": "guard",
+        "motion": {
+          "step": 14
+        }
+      }
+    },
+    "swarm": {
+      "name": "Swarm",
+      "cost": 1,
+      "card": "cardSwarm",
+      "unit": true,
+      "count": 3,
+      "hp": 45,
+      "dmg": 45,
+      "rate": 0.9,
+      "range": 10,
+      "speed": 130,
+      "target": "any",
+      "r": 10,
+      "h": 40,
+      "sprite": {
+        "images": {
+          "u": "swarmBack",
+          "d": "swarmFront"
+        },
+        "motion": {
+          "legSwap": {
+            "hip": 0.65,
+            "lift": 2
+          }
+        }
+      }
+    },
+    "blast": {
+      "name": "Blast",
+      "cost": 4,
+      "card": "cardBlast",
+      "spell": true,
+      "dmg": 430,
+      "towerDmg": 190,
+      "radius": 82,
+      "flight": 0.55,
+      "image": "blast"
+    }
+  },
+  "deck": [
+    "guard",
+    "archers",
+    "tank",
+    "blast",
+    "shooter"
+  ],
+  "opponent": {
+    "maxTowersTaken": 0,
+    "energyShare": 0.75,
+    "energyMax": 12,
+    "hp": 0.8,
+    "script": [
+      {
+        "when": {
+          "t": 2
+        },
+        "card": "swarm",
+        "lane": "main",
+        "at": "base",
+        "why": "probe"
+      },
+      {
+        "when": {
+          "t": 9
+        },
+        "card": "tank",
+        "lane": "main",
+        "at": "base",
+        "why": "push"
+      },
+      {
+        "when": {
+          "t": 9.6
+        },
+        "card": "archers",
+        "lane": "main",
+        "at": "base",
+        "why": "support"
+      },
+      {
+        "when": {
+          "t": 22
+        },
+        "card": "guard",
+        "lane": "main",
+        "at": "base",
+        "why": "wall"
+      }
+    ]
+  },
+  "difficulty": {
+    "good": 0.394,
+    "careless": 1.4,
+    "goodMoves": 3,
+    "towerHp": 1.0
+  },
+  "bestPlan": [
+    {
+      "card": "guard",
+      "lane": "main",
+      "at": "base"
+    },
+    {
+      "card": "archers",
+      "lane": "main",
+      "at": "base"
+    },
+    {
+      "answer": "main",
+      "card": "blast",
+      "at": "supportCluster"
+    },
+    {
+      "card": "tank",
+      "lane": "main",
+      "at": "base"
+    },
+    {
+      "card": "shooter",
+      "lane": "main",
+      "at": "base"
+    }
+  ],
+  "win": {
+    "bigWin": "mainDown",
+    "leadAtBell": "close"
+  },
+  "text": {
+    "hook": "PUSH TO THEIR BASE!",
+    "double": "x2 ENERGY!",
+    "counter": "PERFECT DEFENCE!",
+    "towerDown": "TOWER DOWN!",
+    "bigWin": "BASE DESTROYED!",
+    "leadWin": "YOU WIN {taken}-{lost}!",
+    "close": "SO CLOSE!",
+    "mainLine": "Their base at {pct}%",
+    "need": "NEED {n}",
+    "endTagline": "Build your deck, take every tower",
+    "stats": [
+      "TOWERS",
+      "CARDS",
+      "DAMAGE"
+    ],
+    "mainTower": "THEIR BASE"
+  },
+  "colors": {
+    "player": "#46a6ff",
+    "opponent": "#ff4a4a",
+    "redHalf": "rgba(255,40,40,0.22)",
+    "ink": "#13244d"
+  },
+  "images": {
+    "bg": "{{bg.webp}}",
+    "rubbleMain": "{{rubbleMain.webp}}",
+    "rusherBack": "{{rusherBack.webp}}",
+    "rusherFront": "{{rusherFront.webp}}",
+    "tankBack": "{{tankBack.webp}}",
+    "tankFront": "{{tankFront.webp}}",
+    "spinnerBack": "{{spinnerBack.webp}}",
+    "spinnerFront": "{{spinnerFront.webp}}",
+    "guardBack": "{{guardBack.webp}}",
+    "guardFront": "{{guardFront.webp}}",
+    "shooterBack": "{{shooterBack.webp}}",
+    "shooterFront": "{{shooterFront.webp}}",
+    "archerBack": "{{archerBack.webp}}",
+    "archerFront": "{{archerFront.webp}}",
+    "swarmBack": "{{swarmBack.webp}}",
+    "swarmFront": "{{swarmFront.webp}}",
+    "cardRusher": "{{cardRusher.webp}}",
+    "cardTank": "{{cardTank.webp}}",
+    "cardShooter": "{{cardShooter.webp}}",
+    "cardArchers": "{{cardArchers.webp}}",
+    "cardSpinner": "{{cardSpinner.webp}}",
+    "cardGuard": "{{cardGuard.webp}}",
+    "cardSwarm": "{{cardSwarm.webp}}",
+    "cardBlast": "{{cardBlast.webp}}",
+    "blast": "{{blast.webp}}",
+    "energy": "{{energy.webp}}",
+    "score": "{{score.webp}}",
+    "logo": "{{logo.webp}}",
+    "baseMine": "{{baseMine.webp}}",
+    "baseOpp": "{{baseOpp.webp}}"
+  },
+  "sounds": {
+    "pick": "{{pick.mp3}}",
+    "drop": "{{drop.mp3}}",
+    "hit": "{{hit.mp3}}",
+    "arrow": "{{arrow.mp3}}",
+    "blast": "{{blast.mp3}}",
+    "towerHit": "{{towerHit.mp3}}",
+    "towerFall": "{{towerFall.mp3}}",
+    "score": "{{score.mp3}}",
+    "double": "{{double.mp3}}",
+    "win": "{{win.mp3}}",
+    "close": "{{close.mp3}}",
+    "music": "{{music.mp3}}"
+  },
+  "tune": {
+    "speed": 8,
+    "knobs": [
+      {
+        "path": "difficulty.good",
+        "bot": "active",
+        "lo": 0.03,
+        "hi": 0.6,
+        "target": [
+          0.08,
+          0.22
+        ],
+        "_goal": "main tower down with 10 to 20% of the clock left"
+      },
+      {
+        "path": "difficulty.careless",
+        "bot": "fail",
+        "lo": 0.1,
+        "hi": 1.5,
+        "target": [
+          -1.0,
+          -0.2
+        ],
+        "_goal": "no main tower down; main tower above 20%"
+      }
+    ]
+  },
+  "endcard": {
+    "logo": "logo",
+    "hero": "baseMine",
+    "heroLose": "baseOpp"
+  },
+  "hud": {
+    "energy": "energy",
+    "score": "score"
+  }
+}

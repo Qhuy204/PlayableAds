@@ -1,0 +1,16 @@
+import { Scene, PerspectiveCamera, WebGLRenderer, BoxGeometry, MeshStandardMaterial, Mesh, AmbientLight, DirectionalLight } from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+const scene = new Scene();
+const camera = new PerspectiveCamera(50, 320 / 480, 0.1, 100);
+camera.position.z = 3;
+const renderer = new WebGLRenderer({ antialias: true });
+renderer.setSize(320, 480);
+document.body.appendChild(renderer.domElement);
+scene.add(new AmbientLight(0xffffff, 0.5));
+const sun = new DirectionalLight(0xffffff, 1);
+scene.add(sun);
+const cube = new Mesh(new BoxGeometry(), new MeshStandardMaterial({ color: 0x44aa88 }));
+scene.add(cube);
+const loader = new GLTFLoader();
+loader.parse(new ArrayBuffer(0), '', (gltf) => { scene.add(gltf.scene); }, () => {});
+renderer.render(scene, camera);

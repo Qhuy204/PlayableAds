@@ -1,0 +1,22 @@
+{
+  "name": "@playable/test-harness",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moosama76/tora-engine.git",
+    "directory": "packages/test-harness"
+  },
+  "funding": "https://github.com/sponsors/moosama76",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@playable/runtime": "0.1.0",
+    "@playable/adapters": "0.1.0",
+    "@playable/render": "0.1.0",
+    "@playable/template-merge": "0.1.0"
+  }
+}

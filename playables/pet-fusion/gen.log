@@ -1,0 +1,19 @@
+FAIL fox (480s) Error: Command failed: bash -c cd "/d/PlayableAds/playables/pet-fusion/gen/fox" 
+FAIL husky (480s) Error: Command failed: bash -c cd "/d/PlayableAds/playables/pet-fusion/gen/husky
+FAIL santa (480s) Error: Command failed: bash -c cd "/d/PlayableAds/playables/pet-fusion/gen/santa
+FAIL wizard (480s) Error: Command failed: bash -c cd "/d/PlayableAds/playables/pet-fusion/gen/wizar
+FAIL pom (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+FAIL berry (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+FAIL cat (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+FAIL bee (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+FAIL foxcat (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+FAIL huskipom (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+FAIL wizardberry (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+FAIL santabee (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+FAIL bunny (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+FAIL capybara (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+FAIL panda (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+FAIL egg (480s) Error: Command failed: cmd.exe /c codex exec --skip-git-repo-check Use the image
+
+0/16 generated -> assets-gen/
+failed: fox,santa,wizard,husky,pom,berry,cat,bee,foxcat,huskipom,wizardberry,santabee,bunny,capybara,panda,egg

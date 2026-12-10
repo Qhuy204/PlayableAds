@@ -1,0 +1,111 @@
+{
+  "_about": "Match-3 preset level: a classic 8 x 8 board, five kinds, collect 28 red in 18 moves. Every key is described in PRESET.md; anything left out takes the DEFAULTS at the top of src/game.js.",
+  "seed": 11,
+  "rules": {
+    "moves": 14,
+    "timeCap": 45
+  },
+  "difficulty": {
+    "good": 1.5,
+    "careless": 0.65,
+    "goodRatio": 0.5,
+    "goodShare": 0.8
+  },
+  "parts": {
+    "input": "dragOrTap",
+    "swap": "adjacent",
+    "match": "lines",
+    "gravity": "fall",
+    "specials": "classic",
+    "payoff": "rainbow",
+    "win": "goals"
+  },
+  "board": {
+    "cols": 8,
+    "rows": 8
+  },
+  "pieces": {
+    "count": 5
+  },
+  "goals": [
+    {
+      "type": "collect",
+      "kind": "red",
+      "n": 28
+    }
+  ],
+  "refill": {
+    "luck": 0.3
+  },
+  "payoff": {
+    "plant": true,
+    "afterSwaps": 3,
+    "minClear": 22
+  },
+  "text": {
+    "hook": "SWAP TO MATCH 3!",
+    "hookGoal": "COLLECT {goal}",
+    "win": "LEVEL CLEAR!",
+    "tease": "LEVEL 2 IS WAITING"
+  },
+  "endcard": {
+    "logo": "logo",
+    "hero": "hero"
+  },
+  "tune": {
+    "speed": 6,
+    "knobs": [
+      {
+        "path": "difficulty.good",
+        "bot": "active",
+        "lo": 0.3,
+        "hi": 3.0,
+        "target": [
+          0.05,
+          0.25
+        ]
+      },
+      {
+        "path": "difficulty.careless",
+        "bot": "fail",
+        "lo": 0.3,
+        "hi": 4.0,
+        "target": [
+          -0.15,
+          -0.02
+        ]
+      }
+    ]
+  },
+  "images": {
+    "bg": "{{bg.webp}}",
+    "logo": "{{logo.webp}}",
+    "red": "{{red.webp}}",
+    "green": "{{green.webp}}",
+    "blue": "{{blue.webp}}",
+    "yellow": "{{yellow.webp}}",
+    "purple": "{{purple.webp}}",
+    "orange": "{{orange.webp}}",
+    "colorBomb": "{{colorBomb.webp}}",
+    "ice": "{{ice.webp}}",
+    "chain": "{{chain.webp}}",
+    "crate": "{{crate.webp}}",
+    "jelly": "{{jelly.webp}}",
+    "item": "{{item.webp}}",
+    "star": "{{star.webp}}",
+    "hero": "{{hero.webp}}"
+  },
+  "sounds": {
+    "swap": "{{swap.mp3}}",
+    "bad": "{{bad.mp3}}",
+    "pop": "{{pop.mp3}}",
+    "special": "{{special.mp3}}",
+    "blast": "{{blast.mp3}}",
+    "bomb": "{{bomb.mp3}}",
+    "collect": "{{collect.mp3}}",
+    "shuffle": "{{shuffle.mp3}}",
+    "win": "{{win.mp3}}",
+    "close": "{{close.mp3}}",
+    "music": "{{music.mp3}}"
+  }
+}

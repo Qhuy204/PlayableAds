@@ -1,0 +1,114 @@
+/* CTA buttons. */
+.cta-box { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 4vh); display: flex; flex-direction: column; align-items: center; gap: 1.1vh; }
+.cta2 { pointer-events: auto; font: inherit; cursor: pointer; min-height: 34px; padding: 0.28em 1.15em 0.34em; font-size: min(4.8vw, 2.6vh);
+  border-radius: 999px; color: #fff; border: 0.22vh solid rgba(255, 255, 255, 0.9); letter-spacing: 0.02em;
+  background: rgba(74, 24, 140, 0.55); box-shadow: 0 0.3vh 0.8vh rgba(30, 0, 70, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform .1s; }
+.cta2:active { transform: translateY(0.1em) scale(0.97); }
+.cta { pointer-events: auto; font: inherit; cursor: pointer; border: 0; min-height: 44px; padding: 0.5em 1.6em 0.6em; font-size: min(8vw, 4.4vh);
+  border-radius: 999px; color: #fff; letter-spacing: 0.02em; -webkit-text-stroke: 0.05em rgba(0, 60, 20, 0.6); paint-order: stroke fill;
+  background: linear-gradient(#8dff8a, #2fcf4e 50%, #18a43a);
+  box-shadow: 0 0.18em 0 #0d7a2a, 0 0.5em 0.9em rgba(0, 40, 20, 0.45), inset 0 0.1em 0 rgba(255, 255, 255, 0.7);
+  animation: pulse 1.2s ease-in-out infinite; transition: transform .1s; }
+.cta:active { transform: translateY(0.12em) scale(0.97); }
+.cta[data-kind="retry"] { background: linear-gradient(#ffd77a, #ff9d2a 50%, #f07a14); -webkit-text-stroke-color: rgba(120, 40, 0, 0.6);
+  box-shadow: 0 0.18em 0 #b4520a, 0 0.5em 0.9em rgba(60, 20, 0, 0.45), inset 0 0.1em 0 rgba(255, 255, 255, 0.7); }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+/* Mute: round purple button, top right. */
+.mute { position: absolute; right: calc(env(safe-area-inset-right, 0px) + 3vw); top: calc(env(safe-area-inset-top, 0px) + 1.6vh);
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.7); background: rgba(80, 30, 170, 0.55);
+  pointer-events: auto; cursor: pointer; padding: 9px; }
+.mute svg { width: 100%; height: 100%; display: block; }
+
+/* Tray states. */
+.slot { transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), box-shadow .18s; position: relative; }
+.slot.selected { transform: translateY(-0.9vh) scale(1.08); border-color: #fff3a0;
+  background: linear-gradient(#fffaf0, #ffd9f4 60%, #e7b8ff);
+  box-shadow: 0 0 0 0.35vh #ffd84a, 0 0 2.2vh rgba(255, 210, 80, 0.95), inset 0 2px 0 #fff; }
+.slot.used { filter: grayscale(0.7) brightness(0.85); }
+.slot.used::after { content: ''; position: absolute; inset: 14%; border-radius: 20%; filter: drop-shadow(0 0 2px #fff);
+  background: linear-gradient(45deg, transparent 43%, #ff3b3b 43% 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, #ff3b3b 43% 57%, transparent 57%); }
+.tray.locked .slot { pointer-events: none; }
+.tray { transition: transform .35s cubic-bezier(.5, 0, .7, .4), opacity .3s; }
+.tray.away { transform: translate(-50%, 140%); opacity: 0; pointer-events: none; }
+html.landscape .tray.away { transform: translate(140%, 50%); }
+
+/* Impact flash (bomb, hatch). */
+.flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0 30%, rgba(255, 240, 200, 0.85) 60%, rgba(255, 220, 160, 0.4)); opacity: 0; pointer-events: none; z-index: 6; }
+
+/* Hatched pet: a screen overlay like the app's (PetOverlay.ts). Scales around its feet. */
+.pet { position: absolute; left: 0; top: 0; display: none; pointer-events: auto; touch-action: none;
+  transform-origin: 50% 100%; will-change: transform; cursor: grab; user-select: none;
+  filter: drop-shadow(0 0.5vh 0.7vh rgba(40, 18, 70, 0.35)); }
+.pet.show { display: block; }
+.pet img { width: 100%; height: 100%; display: block; pointer-events: none; -webkit-user-drag: none; }
+
+/* ---- M7 end cards ---- */
+/* Dim: the player's own aftermath stays visible, but attention moves to the card. */
+.endcard-dim { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .5s; pointer-events: none;
+  background: radial-gradient(ellipse 130% 95% at 50% 38%, rgba(24, 6, 58, 0.34) 0%, rgba(24, 6, 58, 0.52) 70%, rgba(14, 2, 40, 0.66) 100%); }
+.endcard-dim.show, .mystery.show, .fail-sub.show, .cta-tease.show { opacity: 1; visibility: visible; }
+.mystery, .fail-sub { opacity: 0; visibility: hidden; transition: opacity .35s; pointer-events: none; }
+
+/* Mystery tease: an egg-shaped portal, gold-rimmed, with rotating character silhouettes. */
+.mystery { position: absolute; left: 50%; top: 23.5%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.mys-egg { position: relative; width: min(58vw, 30vh); aspect-ratio: 0.84; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(ellipse at 50% 30%, #8a4fe0 0%, #5b21b8 55%, #34106e 100%);
+  border: 0.5vh solid #f6c150;
+  box-shadow: 0 0 3.2vh rgba(255, 200, 90, 0.55), 0 0 7vh rgba(150, 90, 255, 0.5), inset 0 0 4vh rgba(20, 0, 60, 0.75), inset 0 1vh 1.5vh rgba(255, 255, 255, 0.25);
+  animation: mys-pop .55s cubic-bezier(.3, 1.7, .5, 1) backwards, mys-sway 4.5s ease-in-out .6s infinite; }
+.mys-clip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+@keyframes mys-pop { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes mys-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+.mys-img { position: absolute; left: 50%; top: 53%; width: 74%; transform: translate(-50%, -50%) scaleX(-1);
+  opacity: 0; transition: opacity .55s; filter: brightness(0) drop-shadow(0 0 1.6vh rgba(190, 130, 255, 0.9)); }
+.mys-img.on { opacity: 0.96; }
+.mys-q { position: absolute; right: -1.2vh; bottom: 8%; width: 5.6vh; height: 5.6vh; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 3.4vh; color: #5a1fbf;
+  background: radial-gradient(circle at 35% 28%, #fff6c2, #ffd35a 55%, #e89a1f); border: 0.32vh solid #b8701a;
+  box-shadow: 0 0.4vh 0 #7d4510, 0 0 2vh rgba(255, 210, 90, 0.8); animation: mys-qwobble 1.8s ease-in-out infinite; }
+@keyframes mys-qwobble { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.08); } }
+.mys-egg i { position: absolute; width: 0.9vh; height: 0.9vh; border-radius: 50%; background: #ffe9a8; box-shadow: 0 0 1vh #ffd35a; animation: mys-spark 2.2s ease-in-out infinite; }
+.mys-egg .sp1 { left: 16%; top: 22%; animation-delay: 0s; }
+.mys-egg .sp2 { right: 14%; top: 34%; animation-delay: 0.7s; }
+.mys-egg .sp3 { left: 24%; bottom: 18%; animation-delay: 1.3s; }
+@keyframes mys-spark { 0%, 100% { transform: scale(0.4); opacity: 0.3; } 50% { transform: scale(1.25); opacity: 1; } }
+.mys-sub { margin-top: 1.6vh; font-size: min(6.2vw, 3.4vh); color: #fff; -webkit-text-stroke: 0.06em #3f1186; paint-order: stroke fill;
+  text-shadow: 0 0.14em 0.2em rgba(20, 0, 50, 0.65); white-space: nowrap; }
+.mys-sub em { font-style: normal; color: #ffd84a; }
+.mys-line { margin-top: 0.5vh; font-size: min(4.1vw, 2.2vh); color: #d9c2ff; text-shadow: 0 0.1em 0.16em rgba(20, 0, 50, 0.7); white-space: nowrap; }
+
+/* First failure: what to do next, under the ribbon. */
+.fail-sub { position: absolute; left: 50%; top: calc(100% + 1vh); transform: translateX(-50%); white-space: nowrap;
+  font-size: min(5.6vw, 3vh); color: #fff; -webkit-text-stroke: 0.055em #3f1186; paint-order: stroke fill;
+  text-shadow: 0 0.12em 0.18em rgba(20, 0, 50, 0.6), 0 0 0.5em rgba(20, 0, 50, 0.45); }
+.fail-sub em { font-style: normal; color: #ffd84a; }
+
+/* Success plaque second line: character name + rarity chip. */
+.banner .sub { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.5em; margin-top: 0.22em;
+  font-size: 0.42em; color: #fff; letter-spacing: 0.04em; -webkit-text-stroke: 0; text-shadow: none; }
+.banner .sub .chip { padding: 0.1em 0.55em 0.14em; border-radius: 999px; font-size: 0.86em; letter-spacing: 0.08em; color: #fff; }
+.banner .sub .chip.common { background: linear-gradient(#9be8a0, #3fae56); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.3); }
+.banner .sub .chip.rare { background: linear-gradient(#8ec9ff, #2f7fe0); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.3); }
+.banner .sub .chip.secret { background: linear-gradient(#ffe066, #e89a1f); color: #5a2c00; box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 1px 2px rgba(0,0,0,.3); }
+
+/* Success CTA tease: the undiscovered characters as small silhouettes above the install button. */
+.cta-tease { display: flex; align-items: center; justify-content: center; gap: 0.7vh; margin-bottom: 0.4vh;
+  opacity: 0; visibility: hidden; transition: opacity .3s; pointer-events: none; }
+.cta-tease img { width: 3.6vh; height: 3.6vh; object-fit: contain; transform: scaleX(-1);
+  filter: brightness(0) drop-shadow(0 0 0.7vh rgba(200, 140, 255, 0.95)); opacity: 0.95; }
+.cta-tease span { font-size: min(4.6vw, 2.5vh); color: #fff; -webkit-text-stroke: 0.05em #3f1186; paint-order: stroke fill;
+  text-shadow: 0 0.1em 0.18em rgba(20, 0, 50, 0.65); margin-left: 0.5vh; white-space: nowrap; }
+.cta-tease span em { font-style: normal; color: #ffd84a; }
+
+/* Landscape repairs: the instruction bubble clears the tool hovering over the egg's upper right,
+   and the mystery portal moves into the free right half, clear of the dimmed egg on the pedestal. */
+html.landscape .bubble.top { left: 33%; }
+html.landscape .banner[data-kind="title"] { left: 33%; width: min(50vw, 62vh); }
+html.landscape .fail-sub { left: 33%; }
+html.landscape .mystery { left: 68%; top: 13%; }
+html.landscape .mys-egg { width: min(30vw, 34vh); }
+html.landscape .mys-sub { font-size: min(3.4vw, 4.6vh); margin-top: 1vh; }
+html.landscape .mys-line { font-size: min(2.2vw, 3vh); }

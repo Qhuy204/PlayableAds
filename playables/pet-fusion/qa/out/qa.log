@@ -1,0 +1,75 @@
+PASS  no console errors at boot
+PASS  hint visible at start
+PASS  roster has 8 cards
+PASS  slot filled after picks
+PASS  fuse button ready
+PASS  fusion in progress  (fuse)
+PASS  egg phase reached  (hatch)
+PASS  egg hit target shown
+PASS  reveal after 5 taps  (reveal)
+PASS  home screen gained a pet
+PASS  endcard reached (goal)  (endcard/goal)
+PASS  result is foxcat  (foxcat)
+PASS  endcard visible
+PASS  install CTA wired  (0->1)
+PASS  replay resets  (wait)
+PASS  zero network requests
+PASS  no console errors overall
+PASS  idle viewer gets endcard  (endcard/idle)
+PASS  no console errors at boot
+PASS  hint visible at start
+PASS  roster has 8 cards
+PASS  slot filled after picks
+PASS  fuse button ready
+PASS  fusion in progress  (fuse)
+PASS  egg phase reached  (hatch)
+PASS  egg hit target shown
+PASS  reveal after 5 taps  (reveal)
+PASS  home screen gained a pet
+PASS  endcard reached (goal)  (endcard/goal)
+PASS  result is foxcat  (foxcat)
+PASS  endcard visible
+PASS  install CTA wired  (0->1)
+PASS  replay resets  (wait)
+PASS  zero network requests
+PASS  no console errors overall
+PASS  idle viewer gets endcard  (endcard/idle)
+PASS  no console errors at boot
+PASS  hint visible at start
+PASS  roster has 8 cards
+PASS  slot filled after picks
+PASS  fuse button ready
+PASS  fusion in progress  (fuse)
+PASS  egg phase reached  (hatch)
+PASS  egg hit target shown
+PASS  reveal after 5 taps  (reveal)
+PASS  home screen gained a pet
+PASS  endcard reached (goal)  (endcard/goal)
+PASS  result is foxcat  (foxcat)
+PASS  endcard visible
+PASS  install CTA wired  (0->1)
+PASS  replay resets  (wait)
+PASS  zero network requests
+PASS  no console errors overall
+PASS  idle viewer gets endcard  (endcard/idle)
+PASS  no console errors at boot
+PASS  hint visible at start
+PASS  roster has 8 cards
+PASS  slot filled after picks
+PASS  fuse button ready
+PASS  fusion in progress  (fuse)
+PASS  egg phase reached  (hatch)
+PASS  egg hit target shown
+PASS  reveal after 5 taps  (reveal)
+PASS  home screen gained a pet
+PASS  endcard reached (goal)  (endcard/goal)
+PASS  result is foxcat  (foxcat)
+PASS  endcard visible
+PASS  install CTA wired  (0->1)
+PASS  replay resets  (wait)
+PASS  zero network requests
+PASS  no console errors overall
+PASS  idle viewer gets endcard  (endcard/idle)
+PASS  landscape boots
+
+73 passed, 0 failed

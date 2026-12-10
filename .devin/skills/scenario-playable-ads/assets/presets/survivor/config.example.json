@@ -1,0 +1,84 @@
+{
+  "_about": "Survivor shooter preset level: the source build's arena, weapons, cards, swarm, payoff and boss (tests/01). Every key is described in PRESET.md; anything left out takes the DEFAULTS at the top of src/game.js.",
+  "seed": 11,
+  "world": { "w": 1080, "h": 1920, "plate": "bg", "ellipse": 0.62, "camY": 0.55 },
+  "arena": {
+    "points": [[30, 520], [270, 455], [450, 440], [630, 470], [810, 520], [990, 575], [1050, 640], [1050, 1050],
+      [990, 1200], [930, 1370], [720, 1400], [560, 1405], [380, 1385], [250, 1330], [200, 1290], [170, 1180],
+      [80, 1080], [20, 700]],
+    "center": [540, 950],
+    "pad": { "hero": 34, "enemy": 20, "boss": 90 }
+  },
+  "rules": { "timeCap": 44, "endHold": 2.3, "hpFloor": 40, "maxEnemies": 240, "magnet": 210, "vacuum": 3, "stageSpeed": 12, "dmgShow": 9 },
+  "hero": {
+    "hp": 100, "speed": 310, "size": 112, "start": [540, 1020], "weapons": ["blaster"],
+    "sprite": { "image": "hero", "faces": "r", "motion": { "step": 26, "bob": 2 } },
+    "ring": "#3ee8e0"
+  },
+  "difficulty": { "enemyHp": 1, "speed": 1, "good": 1.0, "careless": 1.3, "goodMoves": 5 },
+  "parts": { "input": "tapToMove", "move": "chase", "spawn": "waves", "payoff": "nova", "win": "boss" },
+  "weapons": {
+    "blaster": { "type": "single", "icon": "iconBlaster", "rate": 3.1, "dmg": 10, "count": 1, "spread": 0.2, "speed": 980, "range": 560, "life": 0.7, "bossRange": 950 },
+    "drones": { "type": "orbit", "icon": "iconOrbit", "count": 2, "radius": 100, "spin": 4, "dmg": 10, "hitGap": 0.12, "bossGap": 0.6, "size": 24 },
+    "rockets": { "type": "single", "icon": "iconRocket", "rate": 0.9, "dmg": 30, "count": 1, "splash": 130, "arc": 160, "flight": 0.55, "range": 600, "bossRange": 950 }
+  },
+  "cards": {
+    "split": { "name": "Split Shot", "desc": ["3 bolts", "every shot"], "icon": "iconSpread", "stat": { "of": "blaster", "key": "count", "add": 2 } },
+    "drones": { "name": "Drone Ring", "desc": ["2 drones", "orbit you"], "icon": "iconOrbit", "weapon": "drones" },
+    "twin": { "name": "Twin Turret", "desc": ["Fire twice", "as fast"], "icon": "iconRapid", "stat": { "of": "blaster", "key": "rate", "mul": 2 } },
+    "rockets": { "name": "Rockets", "desc": ["Rockets blast", "whole groups"], "icon": "iconRocket", "weapon": "rockets" }
+  },
+  "levels": [
+    { "xp": 12, "minT": 6.5, "helpT": 7.5, "offer": ["split", "drones", "twin"] },
+    { "xp": 22, "minT": 14, "helpT": 15.5, "offer": ["split", "drones", "twin", "rockets"], "untaken": true, "show": 3 }
+  ],
+  "enemies": {
+    "critter": {
+      "hp": 10, "speed": 80, "vary": 0.5, "size": 54, "damage": 3, "hitGap": 0.6, "gems": 1,
+      "sprite": { "images": ["critterA", "critterB"], "faces": "r", "motion": { "step": 12, "bob": 2 } }
+    },
+    "tough": {
+      "hp": 20, "speed": 80, "vary": 0.5, "size": 58, "damage": 3, "hitGap": 0.6, "gems": 1,
+      "sprite": { "images": ["critterA", "critterB"], "faces": "r", "tint": "#ff3b6b", "motion": { "step": 12, "bob": 2 } }
+    },
+    "brute": {
+      "hp": 1, "speed": 80, "size": 230, "boss": true, "touch": 20, "touchGap": 0.8,
+      "charge": { "every": 1.5, "windup": 0.8, "speed": 900, "dur": 0.6, "recover": 0.75, "dmg": 50 },
+      "sprite": { "image": "boss", "faces": "r", "motion": { "step": 30, "bob": 4, "squash": 0.03 } }
+    }
+  },
+  "preplaced": { "enemy": "critter", "count": 14, "r": [300, 440] },
+  "waves": [
+    { "at": 0, "to": 7, "rate": [4.5, 7.3], "enemy": "critter" },
+    { "at": 7, "to": 15, "rate": [8, 12.8], "mix": { "critter": 0.7, "tough": 0.3 } },
+    { "at": 15, "rate": [13, 20], "mix": { "critter": 0.7, "tough": 0.3 } }
+  ],
+  "pickups": { "gem": { "image": "gem", "size": 40, "xp": 1 }, "heal": null, "magnet": null },
+  "nova": { "xp": 30, "minT": 21, "helpT": 22.5, "radius": 1250, "chain": 16, "heal": true, "delay": 0.8, "color": "#3ee8e0" },
+  "boss": {
+    "enemy": "brute", "seconds": 5, "minHp": 150, "timeout": 14, "warn": 1.3,
+    "waves": [{ "at": 0, "rate": 1, "enemy": "critter" }]
+  },
+  "text": {
+    "hook": "SURVIVE THE SWARM!", "bossWarn": "BRUTE INCOMING!", "bossName": "BRUTE", "win": "WAVE CLEARED!",
+    "close": "SO CLOSE!", "idleTitle": "CAN YOU SURVIVE?"
+  },
+  "endcard": { "logo": "logo", "hero": "hero" },
+  "tune": {
+    "speed": 8,
+    "knobs": [
+      { "path": "difficulty.good", "bot": "active", "lo": 0.5, "hi": 2.5, "target": [0.3, 0.7] },
+      { "path": "difficulty.careless", "bot": "fail", "lo": 0.4, "hi": 3.0, "target": [-0.35, -0.02] }
+    ]
+  },
+  "images": {
+    "bg": "{{bg.webp}}", "logo": "{{logo.webp}}", "hero": "{{hero.webp}}", "critterA": "{{critterA.webp}}",
+    "critterB": "{{critterB.webp}}", "boss": "{{boss.webp}}", "gem": "{{gem.webp}}",
+    "iconBlaster": "{{iconBlaster.webp}}", "iconSpread": "{{iconSpread.webp}}", "iconOrbit": "{{iconOrbit.webp}}",
+    "iconRapid": "{{iconRapid.webp}}", "iconRocket": "{{iconRocket.webp}}"
+  },
+  "sounds": {
+    "pop": "{{pop.mp3}}", "gem": "{{gem.mp3}}", "levelup": "{{levelup.mp3}}", "nova": "{{nova.mp3}}",
+    "roar": "{{roar.mp3}}", "hit": "{{hit.mp3}}", "win": "{{win.mp3}}", "close": "{{close.mp3}}", "music": "{{music.mp3}}"
+  }
+}

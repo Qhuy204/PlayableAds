@@ -1,0 +1,206 @@
+/* Star Sprint - HUD over the WebGL canvas. Portrait first, landscape and tablet adapt. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #7ec8f7;
+  color: #12245e;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+#stage { position: fixed; inset: 0; }
+#world { position: absolute; inset: 0; }
+#world canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud > * { pointer-events: none; }
+#hud button { pointer-events: auto; }
+[hidden] { display: none !important; }
+
+/* -- copy -- */
+.headline {
+  position: absolute; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  width: min(88%, 30rem); text-align: center;
+  font-size: clamp(1.05rem, 4.6vw, 1.6rem); line-height: 1.25; color: #fff;
+  text-shadow: 0 2px 10px rgba(18, 36, 94, 0.45);
+  transition: opacity 0.4s;
+}
+.headline.faded { opacity: 0; }
+
+/* -- progress -- */
+.progress {
+  position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px;
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(18, 36, 94, 0.55); border-radius: 999px;
+  padding: 7px 14px 7px 10px; color: #fff; font-weight: 800; font-size: 1.05rem;
+  backdrop-filter: blur(2px);
+}
+.progress .star-ico { width: 20px; height: 20px; fill: #ffc22e; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.3)); }
+.progress.pop { animation: pop 0.25s ease-out; }
+@keyframes pop { 40% { transform: scale(1.12); } }
+
+/* -- the hint: a dot dragging across a rail -- */
+.hint {
+  position: absolute; left: 50%; bottom: 21%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  transition: opacity 0.3s;
+}
+.hint.faded { opacity: 0; }
+.hint-track {
+  position: relative; width: 120px; height: 44px;
+  border-radius: 999px; background: rgba(18, 36, 94, 0.35);
+}
+.hint-dot {
+  position: absolute; top: 7px; left: 7px; width: 30px; height: 30px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 8px rgba(18, 36, 94, 0.5);
+  animation: dragloop 1.6s ease-in-out infinite;
+}
+@keyframes dragloop {
+  0%, 15% { transform: translateX(0) scale(1); }
+  20% { transform: translateX(0) scale(0.85); }
+  70%, 80% { transform: translateX(83px) scale(0.85); }
+  85%, 100% { transform: translateX(83px) scale(1); opacity: 1; }
+  100% { opacity: 0; }
+}
+.hint-label {
+  color: #fff; font-weight: 700; font-size: 1rem;
+  text-shadow: 0 1px 6px rgba(18, 36, 94, 0.5);
+  animation: hintpulse 1.6s ease-in-out infinite;
+}
+@keyframes hintpulse { 50% { opacity: 0.75; } }
+
+/* -- in-play nudge chevrons -- */
+.nudge {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  display: flex; gap: 2px; opacity: 0.9;
+  animation: nudgepulse 0.7s ease-in-out infinite;
+}
+.nudge.left { left: 10px; }
+.nudge.right { right: 10px; }
+.nudge .chev {
+  width: 14px; height: 14px;
+  border-top: 5px solid #fff; border-right: 5px solid #fff;
+  filter: drop-shadow(0 1px 3px rgba(18, 36, 94, 0.6));
+}
+.nudge.left .chev { transform: rotate(-135deg); }
+.nudge.right .chev { transform: rotate(45deg); }
+@keyframes nudgepulse { 50% { opacity: 0.4; } }
+
+/* -- payoff banner and result line -- */
+.banner {
+  position: absolute; top: 30%; left: 50%; transform: translateX(-50%) scale(1);
+  font-size: clamp(2rem, 9vw, 3.4rem); font-weight: 900; color: #ffc22e;
+  text-shadow: 0 3px 0 #d18f00, 0 6px 18px rgba(18, 36, 94, 0.5);
+  letter-spacing: 0.04em; white-space: nowrap;
+  animation: bannerin 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes bannerin { from { transform: translateX(-50%) scale(0.3); opacity: 0; } }
+.resultline {
+  position: absolute; top: 40%; left: 50%; transform: translateX(-50%);
+  font-size: clamp(1.3rem, 5.5vw, 2rem); font-weight: 800; color: #fff; white-space: nowrap;
+  text-shadow: 0 2px 10px rgba(18, 36, 94, 0.55);
+  animation: bannerin 0.4s ease-out;
+}
+
+/* -- buttons -- */
+.cta {
+  font: inherit; font-weight: 800; color: #fff; border: 0; cursor: pointer;
+  background: linear-gradient(180deg, #2bd56f, #17a74f);
+  border-radius: 999px; box-shadow: 0 4px 0 #0e7a38, 0 6px 14px rgba(18, 36, 94, 0.35);
+  padding: 12px 30px; font-size: 1.1rem;
+}
+.cta:active { transform: translateY(2px); box-shadow: 0 2px 0 #0e7a38; }
+.pill {
+  position: absolute; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+  padding: 10px 20px; font-size: 0.95rem;
+}
+.mute {
+  position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px;
+  width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background-color: rgba(18, 36, 94, 0.55);
+}
+.mute::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 20px;
+  background: #fff;
+  clip-path: polygon(0 32%, 22% 32%, 48% 8%, 48% 92%, 22% 68%, 0 68%);
+}
+.mute::after {
+  content: ""; position: absolute; top: 50%; left: 55%; width: 9px; height: 9px;
+  border: 2.5px solid #fff; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0;
+  transform: translateY(-50%) rotate(45deg) scale(0.9);
+}
+.mute.is-muted::after {
+  width: 18px; height: 2.5px; border: 0; border-radius: 0; background: #ff7066;
+  transform: translate(-30%, -50%) rotate(-45deg);
+}
+
+/* -- end card -- */
+#endcard {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: linear-gradient(180deg, rgba(38, 88, 190, 0.94), rgba(18, 36, 94, 0.97));
+  animation: ecin 0.35s ease-out;
+}
+@keyframes ecin { from { opacity: 0; } }
+.ec-logo {
+  width: 108px; height: 108px; border-radius: 26px;
+  background: linear-gradient(160deg, #59a7ff, #2b5fc4);
+  display: grid; place-items: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  animation: ecin 0.35s ease-out, ecpop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes ecpop { from { transform: scale(0.4); } }
+.ec-logo svg { width: 64px; height: 64px; fill: #ffc22e; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.3)); }
+.ec-name { color: #fff; font-size: 1.5rem; font-weight: 900; }
+.ec-line { color: #cfe4ff; font-size: 1.05rem; font-weight: 600; text-align: center; padding: 0 20px; }
+.ec-cta { margin-top: 8px; padding: 15px 46px; font-size: 1.25rem; }
+.ec-replay {
+  margin-top: 4px; font: inherit; font-size: 0.95rem; font-weight: 700;
+  color: #cfe4ff; background: none; border: 0; cursor: pointer;
+  padding: 10px 18px; text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* -- no-WebGL fallback: a compressed, 2D version of the same ad -- */
+#fallback { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; }
+.fb-sky {
+  position: relative; flex: 1; overflow: hidden;
+  background: linear-gradient(180deg, #7ec8f7 0%, #9fd8fb 70%, #b5e3ff 100%);
+}
+.fb-track {
+  position: absolute; left: 50%; bottom: -6%; width: 150%; height: 55%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, #5b8def 0 26px, #4f81e0 26px 52px);
+  clip-path: polygon(38% 0, 62% 0, 92% 100%, 8% 100%);
+}
+.fb-star {
+  position: absolute; left: 50%; top: 24%; width: 84px; height: 84px;
+  transform: translateX(-50%); fill: #ffc22e;
+  filter: drop-shadow(0 4px 6px rgba(18, 36, 94, 0.4));
+  animation: fbspin 3s ease-in-out infinite;
+}
+@keyframes fbspin { 50% { transform: translateX(-50%) scale(1.12) rotate(8deg); } }
+.fb-panel {
+  background: #12245e; padding: 18px 20px max(18px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.fb-hook { color: #fff; font-size: 1.1rem; font-weight: 800; text-align: center; }
+.fb-cta { padding: 13px 40px; }
+
+/* -- landscape: split the vertical rhythm, nothing under the notch -- */
+@media (orientation: landscape) {
+  .headline { width: 46%; left: 27%; font-size: clamp(0.95rem, 2.6vw, 1.3rem); }
+  .hint { bottom: 12%; }
+  .hint-track { width: 96px; height: 38px; }
+  .hint-dot { width: 24px; height: 24px; top: 7px; }
+  @keyframes dragloop {
+    0%, 15% { transform: translateX(0) scale(1); }
+    20% { transform: translateX(0) scale(0.85); }
+    70%, 80% { transform: translateX(65px) scale(0.85); }
+    85%, 100% { transform: translateX(65px) scale(1); opacity: 1; }
+    100% { opacity: 0; }
+  }
+  .banner { top: 24%; }
+  #endcard { flex-direction: row; flex-wrap: wrap; align-content: center; column-gap: 26px; }
+  .ec-logo { width: 84px; height: 84px; }
+  .ec-logo svg { width: 50px; height: 50px; }
+}

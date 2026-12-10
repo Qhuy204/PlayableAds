@@ -1,0 +1,506 @@
+{
+  "_about": "Survivor variant, config only: four enemy types (a fast runner, a tank that splits, a ranged spitter), chain, cone and pulse weapons plus stat cards over three level-ups, heal and magnet drops, and the survive-the-timer ending. New types reuse the example's stills with tint; the spitter has its own slot.",
+  "seed": 11,
+  "world": {
+    "w": 1080,
+    "h": 1920,
+    "plate": "bg",
+    "ellipse": 0.62,
+    "camY": 0.55
+  },
+  "arena": {
+    "points": [
+      [30, 520],
+      [270, 455],
+      [450, 440],
+      [630, 470],
+      [810, 520],
+      [990, 575],
+      [1050, 640],
+      [1050, 1050],
+      [990, 1200],
+      [930, 1370],
+      [720, 1400],
+      [560, 1405],
+      [380, 1385],
+      [250, 1330],
+      [200, 1290],
+      [170, 1180],
+      [80, 1080],
+      [20, 700]
+    ],
+    "center": [540, 950],
+    "pad": {
+      "hero": 34,
+      "enemy": 20,
+      "boss": 90
+    }
+  },
+  "rules": {
+    "timeCap": 44,
+    "endHold": 2.3,
+    "hpFloor": 40,
+    "maxEnemies": 240,
+    "magnet": 210,
+    "vacuum": 3,
+    "stageSpeed": 12,
+    "dmgShow": 9
+  },
+  "hero": {
+    "hp": 100,
+    "speed": 310,
+    "size": 112,
+    "start": [540, 1020],
+    "weapons": [
+      "blaster"
+    ],
+    "sprite": {
+      "image": "hero",
+      "faces": "r",
+      "motion": {
+        "step": 26,
+        "bob": 2
+      }
+    },
+    "ring": "#3ee8e0"
+  },
+  "difficulty": {
+    "enemyHp": 1,
+    "speed": 1,
+    "good": 1.0,
+    "careless": 1.3,
+    "goodMoves": 5
+  },
+  "parts": {
+    "input": "tapToMove",
+    "move": "chase",
+    "spawn": "waves",
+    "payoff": "nova",
+    "win": "survive"
+  },
+  "weapons": {
+    "blaster": {
+      "type": "single",
+      "icon": "iconBlaster",
+      "rate": 3.1,
+      "dmg": 10,
+      "count": 1,
+      "spread": 0.2,
+      "speed": 980,
+      "range": 560,
+      "life": 0.7,
+      "bossRange": 950
+    },
+    "drones": {
+      "type": "orbit",
+      "icon": "iconOrbit",
+      "count": 2,
+      "radius": 100,
+      "spin": 4,
+      "dmg": 10,
+      "hitGap": 0.12,
+      "bossGap": 0.6,
+      "size": 24
+    },
+    "chain": {
+      "type": "chain",
+      "icon": "iconChain",
+      "rate": 1.3,
+      "dmg": 18,
+      "range": 460,
+      "jumps": 4,
+      "jumpRange": 170,
+      "falloff": 0.8,
+      "color": "#bfe9ff",
+      "bossRange": 950
+    },
+    "flamer": {
+      "type": "cone",
+      "icon": "iconCone",
+      "rate": 4,
+      "dmg": 6,
+      "range": 250,
+      "angle": 0.55,
+      "color": "#ff8a1f"
+    },
+    "pulse": {
+      "type": "nova",
+      "icon": "iconNova",
+      "every": 1.6,
+      "radius": 230,
+      "dmg": 14,
+      "color": "#d9a6ff"
+    }
+  },
+  "cards": {
+    "chain": {
+      "name": "Chain Bolt",
+      "desc": [
+        "Lightning jumps",
+        "4 enemies"
+      ],
+      "icon": "iconChain",
+      "weapon": "chain"
+    },
+    "flamer": {
+      "name": "Flamer",
+      "desc": [
+        "Burns a cone",
+        "in front"
+      ],
+      "icon": "iconCone",
+      "weapon": "flamer"
+    },
+    "drones": {
+      "name": "Drone Ring",
+      "desc": [
+        "2 drones",
+        "orbit you"
+      ],
+      "icon": "iconOrbit",
+      "weapon": "drones"
+    },
+    "pulse": {
+      "name": "Pulse",
+      "desc": [
+        "A shock ring",
+        "every 1.6 s"
+      ],
+      "icon": "iconNova",
+      "weapon": "pulse"
+    },
+    "overcharge": {
+      "name": "Overcharge",
+      "desc": [
+        "Blaster fires",
+        "60% faster"
+      ],
+      "icon": "iconRapid",
+      "stat": {
+        "of": "blaster",
+        "key": "rate",
+        "mul": 1.6
+      }
+    },
+    "boots": {
+      "name": "Swift Boots",
+      "desc": [
+        "Move 25%",
+        "faster"
+      ],
+      "icon": "iconBoots",
+      "stat": {
+        "of": "hero",
+        "key": "speed",
+        "mul": 1.25
+      }
+    },
+    "vitality": {
+      "name": "Vitality",
+      "desc": [
+        "+40 max HP",
+        "and heal"
+      ],
+      "icon": "iconHeart",
+      "stat": {
+        "of": "hero",
+        "key": "max",
+        "add": 40
+      }
+    }
+  },
+  "levels": [
+    {
+      "xp": 12,
+      "minT": 6.5,
+      "helpT": 7.5,
+      "offer": [
+        "chain",
+        "flamer",
+        "drones"
+      ]
+    },
+    {
+      "xp": 18,
+      "minT": 13,
+      "helpT": 14.5,
+      "offer": [
+        "chain",
+        "flamer",
+        "drones",
+        "pulse",
+        "overcharge"
+      ],
+      "untaken": true,
+      "show": 3
+    },
+    {
+      "xp": 20,
+      "minT": 19,
+      "helpT": 20.5,
+      "offer": [
+        "overcharge",
+        "boots",
+        "vitality",
+        "pulse"
+      ],
+      "untaken": true,
+      "show": 3
+    }
+  ],
+  "enemies": {
+    "critter": {
+      "hp": 10,
+      "speed": 80,
+      "vary": 0.5,
+      "size": 54,
+      "damage": 3,
+      "hitGap": 0.6,
+      "gems": 1,
+      "sprite": {
+        "images": [
+          "critterA",
+          "critterB"
+        ],
+        "faces": "r",
+        "motion": {
+          "step": 12,
+          "bob": 2
+        }
+      }
+    },
+    "runner": {
+      "hp": 6,
+      "speed": 140,
+      "vary": 0.3,
+      "size": 44,
+      "damage": 2,
+      "hitGap": 0.5,
+      "gems": 1,
+      "sprite": {
+        "images": [
+          "critterA",
+          "critterB"
+        ],
+        "faces": "r",
+        "tint": "#ffe14d",
+        "motion": {
+          "step": 10,
+          "bob": 3
+        }
+      }
+    },
+    "tank": {
+      "hp": 70,
+      "speed": 45,
+      "vary": 0.2,
+      "size": 86,
+      "damage": 8,
+      "hitGap": 0.8,
+      "gems": 4,
+      "splits": {
+        "into": "runner",
+        "count": 3
+      },
+      "sprite": {
+        "images": [
+          "critterA",
+          "critterB"
+        ],
+        "faces": "r",
+        "tint": "#5a2a8a",
+        "motion": {
+          "step": 18,
+          "bob": 3,
+          "squash": 0.04
+        }
+      }
+    },
+    "spitter": {
+      "hp": 18,
+      "speed": 70,
+      "vary": 0.3,
+      "size": 62,
+      "damage": 3,
+      "hitGap": 0.6,
+      "gems": 2,
+      "ranged": {
+        "range": 380,
+        "rate": 0.6,
+        "dmg": 6,
+        "speed": 340,
+        "size": 14,
+        "color": "#c06bff"
+      },
+      "sprite": {
+        "image": "spitter",
+        "faces": "r",
+        "motion": {
+          "step": 14,
+          "bob": 2
+        }
+      }
+    }
+  },
+  "preplaced": {
+    "mix": {
+      "critter": 0.8,
+      "runner": 0.2
+    },
+    "count": 14,
+    "r": [300, 440]
+  },
+  "waves": [
+    {
+      "at": 0,
+      "to": 6,
+      "rate": [4.5, 7],
+      "mix": {
+        "critter": 0.8,
+        "runner": 0.2
+      }
+    },
+    {
+      "at": 6,
+      "to": 13,
+      "rate": [7, 11],
+      "mix": {
+        "critter": 0.6,
+        "runner": 0.25,
+        "spitter": 0.15
+      }
+    },
+    {
+      "at": 9,
+      "enemy": "tank",
+      "count": 2,
+      "gap": 2.5
+    },
+    {
+      "at": 13,
+      "rate": [11, 17],
+      "mix": {
+        "critter": 0.55,
+        "runner": 0.25,
+        "spitter": 0.2
+      }
+    },
+    {
+      "at": 16,
+      "enemy": "tank",
+      "count": 3,
+      "gap": 2
+    }
+  ],
+  "pickups": {
+    "gem": {
+      "image": "gem",
+      "size": 40,
+      "xp": 1
+    },
+    "heal": {
+      "image": "heart",
+      "size": 54,
+      "amount": 30,
+      "chance": 0.012,
+      "max": 1
+    },
+    "magnet": {
+      "image": "magnet",
+      "size": 54,
+      "time": 1.5,
+      "chance": 0.006,
+      "max": 1
+    }
+  },
+  "nova": {
+    "xp": 26,
+    "minT": 23,
+    "helpT": 24.5,
+    "radius": 1250,
+    "chain": 16,
+    "heal": true,
+    "delay": 0.8,
+    "color": "#3ee8e0"
+  },
+  "text": {
+    "hook": "SURVIVE THE SWARM!",
+    "survive": "HOLD ON FOR 11 S!",
+    "winSurvive": "SURVIVED!",
+    "close": "SO CLOSE!",
+    "idleTitle": "CAN YOU SURVIVE?"
+  },
+  "endcard": {
+    "logo": "logo",
+    "hero": "hero"
+  },
+  "tune": {
+    "speed": 8,
+    "knobs": [
+      {
+        "path": "difficulty.good",
+        "bot": "active",
+        "lo": 0.3,
+        "hi": 4.0,
+        "target": [0.1, 0.95]
+      },
+      {
+        "path": "difficulty.careless",
+        "bot": "fail",
+        "lo": 0.3,
+        "hi": 4.0,
+        "target": [-0.35, -0.02]
+      }
+    ]
+  },
+  "images": {
+    "bg": "{{bg.webp}}",
+    "logo": "{{logo.webp}}",
+    "hero": "{{hero.webp}}",
+    "critterA": "{{critterA.webp}}",
+    "critterB": "{{critterB.webp}}",
+    "spitter": "{{spitter.webp}}",
+    "gem": "{{gem.webp}}",
+    "heart": "{{heart.webp}}",
+    "magnet": "{{magnet.webp}}",
+    "iconBlaster": "{{iconBlaster.webp}}",
+    "iconOrbit": "{{iconOrbit.webp}}",
+    "iconRapid": "{{iconRapid.webp}}",
+    "iconChain": "{{iconChain.webp}}",
+    "iconCone": "{{iconCone.webp}}",
+    "iconNova": "{{iconNova.webp}}",
+    "iconBoots": "{{iconBoots.webp}}",
+    "iconHeart": "{{iconHeart.webp}}"
+  },
+  "sounds": {
+    "pop": "{{pop.mp3}}",
+    "gem": "{{gem.mp3}}",
+    "levelup": "{{levelup.mp3}}",
+    "nova": "{{nova.mp3}}",
+    "roar": "{{roar.mp3}}",
+    "hit": "{{hit.mp3}}",
+    "win": "{{win.mp3}}",
+    "close": "{{close.mp3}}",
+    "music": "{{music.mp3}}"
+  },
+  "survive": {
+    "seconds": 11,
+    "waves": [
+      {
+        "at": 0,
+        "rate": [12, 20],
+        "mix": {
+          "critter": 0.5,
+          "runner": 0.3,
+          "spitter": 0.2
+        }
+      },
+      {
+        "at": 1,
+        "enemy": "tank",
+        "count": 4,
+        "gap": 2.2
+      }
+    ]
+  }
+}

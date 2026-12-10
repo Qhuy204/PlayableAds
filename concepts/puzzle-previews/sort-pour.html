@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Sort Pour - concept</title>
+<style>
+html,body{margin:0;height:100%;background:#22162e;overflow:hidden;font-family:system-ui,sans-serif;touch-action:none;user-select:none;color:#fff}
+canvas{display:block;width:100%;height:100%}
+#toast{position:fixed;top:12%;left:0;right:0;text-align:center;font-size:22px;font-weight:800;pointer-events:none;text-shadow:0 2px 8px #000}
+#end{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(20,10,28,.88);text-align:center;padding:16px}
+#end.show{display:flex}
+#head{font-size:34px;font-weight:900}
+#stat{font-size:18px;opacity:.9}
+.btn{border:0;border-radius:999px;padding:16px 40px;font-size:22px;font-weight:800;background:#ffc53d;color:#222;cursor:pointer;animation:pulse .9s infinite alternate}
+@keyframes pulse{to{transform:scale(1.07)}}
+#replay{background:none;color:#aab;border:0;font-size:16px;cursor:pointer;padding:8px}
+#mute{position:fixed;top:10px;right:10px;background:#0007;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:16px}
+#hud{position:fixed;top:10px;left:12px;font-size:16px;font-weight:700;opacity:.9}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud"></div>
+<div id="toast"></div>
+<button id="mute">sound on</button>
+<div id="end">
+  <div id="head"></div>
+  <div id="stat"></div>
+  <button class="btn" id="install">INSTALL - play the full game</button>
+  <button id="replay">Replay</button>
+</div>
+<script>
+// CONCEPT PROTOTYPE of the sort/pour loop. Tap a tube to lift its top run, tap another to pour.
+// Scramble is random legal moves from a solved state; it is not verified solvable. Not packaged.
+const CFG={COLORS:5,TUBES:7,CAP_LEN:4,CAP:35,IDLE:10,HINT_AFTER:2.5,RESULT_MS:1500,SCRAMBLE:100};
+const PAL=['#ff6b6b','#ffd93d','#4d96ff','#6bcb77','#c77dff','#ff9f43'];
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W,H,S,hint=null,particles=[],muted=false,ac=null,tubeW,tubeH,tubeY,gap,lift=0;
+
+function resize(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  tubeW=Math.min((W*0.92)/CFG.TUBES*0.62,60);tubeH=Math.min(H*0.5,tubeW*CFG.CAP_LEN*1.5);gap=(W-tubeW*CFG.TUBES)/(CFG.TUBES+1);tubeY=H*0.3;}
+addEventListener('resize',resize);
+function beep(f){if(muted)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.15);
+  o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.16)}catch(e){}}
+function burst(x,y,color,n){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*300,vy:(Math.random()-.9)*300,life:.6,color})}
+function showToast(t){const el=document.getElementById('toast');el.textContent=t;clearTimeout(showToast.t);
+  showToast.t=setTimeout(()=>el.textContent='',900)}
+
+// tubes: array of arrays (bottom to top), colors are indices
+function solved(){const t=[];for(let c=0;c<CFG.COLORS;c++)t.push(Array(CFG.CAP_LEN).fill(c));
+  for(let i=CFG.COLORS;i<CFG.TUBES;i++)t.push([]);return t}
+function topRun(tube){if(!tube.length)return{c:-1,n:0};const c=tube[tube.length-1];let n=0;
+  for(let i=tube.length-1;i>=0&&tube[i]===c;i--)n++;return{c,n}}
+function canPour(tubes,a,b){if(a===b)return false;const A=tubes[a],B=tubes[b];if(!A.length)return false;
+  if(B.length>=CFG.CAP_LEN)return false;if(!B.length)return true;return B[B.length-1]===A[A.length-1]}
+function pour(tubes,a,b){const A=tubes[a],B=tubes[b],{c,n}=topRun(A);
+  const m=Math.min(n,CFG.CAP_LEN-B.length);for(let i=0;i<m;i++)B.push(A.pop());return m}
+function legalMoves(tubes){const out=[];for(let a=0;a<tubes.length;a++)for(let b=0;b<tubes.length;b++)if(canPour(tubes,a,b))out.push([a,b]);return out}
+
+// Scramble with ANY top-run move (ignores colour), then keep only boards a BFS solver can sort.
+function scramble(t){for(let k=0;k<CFG.SCRAMBLE;k++){const c=[];
+  for(let a=0;a<t.length;a++)for(let b=0;b<t.length;b++)if(a!==b&&t[a].length&&t[b].length<CFG.CAP_LEN)c.push([a,b]);
+  if(!c.length)break;const[a,b]=c[Math.floor(Math.random()*c.length)];
+  const n=topRun(t[a]).n,room=CFG.CAP_LEN-t[b].length;const m=1+Math.floor(Math.random()*Math.min(n,room));for(let i=0;i<m;i++)t[b].push(t[a].pop());}
+  return t}
+function isSorted(t){return t.every(tb=>!tb.length||(tb.length===CFG.CAP_LEN&&tb.every(x=>x===tb[0])))}
+function solvable(start){const key=t=>JSON.stringify(t);const seen=new Set([key(start)]);let q=[start];
+  while(q.length&&seen.size<300000){const nq=[];for(const s of q){if(isSorted(s))return true;
+    for(const[a,b]of legalMoves(s)){const n=s.map(x=>x.slice());pour(n,a,b);const k=key(n);if(!seen.has(k)){seen.add(k);nq.push(n)}}}
+    q=nq}
+  return false}
+function makeBoard(){for(let tries=0;tries<200;tries++){const t=scramble(solved());
+  if(!isSorted(t)&&solvable(t))return t}return solved()}
+
+function reset(){
+  const t=makeBoard();
+  S={tubes:t,sel:-1,score:0,moves:0,done:0,time:0,idle:0,phase:'wait',placed:0};
+  hint=null;particles=[];document.getElementById('end').classList.remove('show');document.getElementById('toast').textContent='';
+}
+function tubeRect(i){return{x:gap+i*(tubeW+gap),y:tubeY,w:tubeW,h:tubeH}}
+// note: gap is the space between tubes; left and right margins are the same
+function sortedCount(){return S.tubes.filter(tb=>tb.length===CFG.CAP_LEN&&tb.every(x=>x===tb[0])).length}
+
+function finish(o){
+  if(S.phase==='result'||S.phase==='end')return;
+  S.phase='result';S.outcome=o;hint=null;S.sel=-1;
+  const done=sortedCount(),total=CFG.COLORS;let line;
+  if(o==='win')line='All sorted in '+S.moves+' moves!';
+  else if(o==='stuck')line=(total-done)===1?'So close: 1 tube left to sort':'No moves left. '+done+' of '+total+' sorted';
+  else if(o==='cap')line="Time's up: "+done+' of '+total+' sorted';
+  else line='Still there? '+done+' of '+total+' sorted';
+  showToast(line);setTimeout(()=>showEnd(o),CFG.RESULT_MS);
+}
+function showEnd(o){S.phase='end';
+  document.getElementById('head').textContent={win:'ALL SORTED',stuck:'NO MOVES',cap:"TIME'S UP",idle:'STILL THERE?'}[o];
+  document.getElementById('stat').textContent=S.placed===0?'':'Moves '+S.moves+'  ·  Sorted '+sortedCount()+'/'+CFG.COLORS;
+  document.getElementById('end').classList.add('show');}
+
+function afterMove(){
+  if(sortedCount()===CFG.COLORS)return finish('win');
+  if(!legalMoves(S.tubes).length)return finish('stuck');
+}
+function tapTube(i){
+  if(S.phase==='wait')S.phase='play';
+  S.idle=0;hint=null;
+  if(S.sel<0){if(!S.tubes[i].length)return;S.sel=i;beep(330);return}
+  if(S.sel===i){S.sel=-1;return}
+  if(canPour(S.tubes,S.sel,i)){
+    const {c}=topRun(S.tubes[S.sel]);const from=S.sel;
+    const m=pour(S.tubes,from,i);S.moves++;S.placed++;S.score+=m*10;beep(520+m*60);
+    const r=tubeRect(i);for(let k=0;k<m;k++)burst(r.x+r.w/2,r.y+r.h-(S.tubes[i].length-k)*(r.h/CFG.CAP_LEN),PAL[c],3);
+    if(S.tubes[i].length===CFG.CAP_LEN&&S.tubes[i].every(x=>x===S.tubes[i][0])){showToast('Sorted!');beep(880)}
+    S.sel=-1;afterMove();
+  }else{S.sel=-1;showToast('Not that tube');}
+}
+cv.addEventListener('pointerdown',e=>{
+  if(S.phase==='result'||S.phase==='end')return;
+  for(let i=0;i<S.tubes.length;i++){const r=tubeRect(i);
+    if(e.clientX>r.x-10&&e.clientX<r.x+r.w+10&&e.clientY>r.y-20&&e.clientY<r.y+r.h+20){tapTube(i);return}}
+});
+document.getElementById('mute').onclick=e=>{muted=!muted;e.target.textContent=muted?'sound off':'sound on'};
+document.getElementById('replay').onclick=()=>reset();
+document.getElementById('install').onclick=()=>console.log('install() - concept stub');
+
+function bestHint(){ // prefer a move that completes or empties a tube
+  const m=legalMoves(S.tubes);if(!m.length)return null;
+  let best=m[0],bs=-1e9;
+  for(const[a,b]of m){const A=S.tubes[a],B=S.tubes[b];const{n}=topRun(A);
+    let s=0;if(B.length&&B[B.length-1]===A[A.length-1]&&B.length+n===CFG.CAP_LEN)s+=10;
+    if(A.length===n)s+=5; s+=n;
+    if(s>bs){bs=s;best=[a,b]}}
+  return best;
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3a2550');g.addColorStop(1,'#1c1226');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  S.tubes.forEach((tb,i)=>{const r=tubeRect(i);const lifted=S.sel===i;const dy=lifted?-r.h*0.08:0;
+    ctx.fillStyle='rgba(255,255,255,.1)';ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.roundRect(r.x,r.y+dy,r.w,r.h,r.w*0.4);ctx.fill();ctx.stroke();
+    const seg=r.h/CFG.CAP_LEN;
+    tb.forEach((c,k)=>{ctx.fillStyle=PAL[c];ctx.beginPath();
+      ctx.roundRect(r.x+4,r.y+dy+r.h-(k+1)*seg+2,r.w-8,seg-4,6);ctx.fill()});
+  });
+  // hint ring on the suggested source and target
+  const showHint=S.phase==='wait'||(S.phase==='play'&&S.idle>CFG.HINT_AFTER);
+  if(showHint&&S.phase!=='result'&&S.sel<0){
+    if(!hint)hint=bestHint();
+    if(hint){const pulse=(performance.now()/1000%1.2)/1.2;
+      const r=tubeRect(hint[0]);ctx.strokeStyle='rgba(255,197,61,'+(1-pulse)+')';ctx.lineWidth=4;
+      ctx.beginPath();ctx.roundRect(r.x-8,r.y-8,r.w+16,r.h+16,r.w*.5);ctx.stroke();
+      const t=tubeRect(hint[1]);ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(t.x+t.w/2,t.y-20-pulse*10,tubeW*.18,0,Math.PI*2);ctx.fill();}
+  }
+  if(S.phase==='wait'){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='700 '+Math.round(W*0.045)+'px system-ui';
+    ctx.textAlign='center';ctx.fillText('Tap a tube, then tap where to pour',W/2,H*0.14);}
+  particles.forEach(q=>{ctx.globalAlpha=Math.max(0,q.life/.6);ctx.fillStyle=q.color;ctx.fillRect(q.x,q.y,6,6)});
+  ctx.globalAlpha=1;
+  document.getElementById('hud').textContent='Sorted '+sortedCount()+'/'+CFG.COLORS+'  ·  moves '+S.moves;
+}
+
+let last=performance.now();
+function frame(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(S.phase==='play'){S.time+=dt;S.idle+=dt;
+    if(S.time>=CFG.CAP)finish('cap');else if(S.idle>CFG.IDLE)finish('idle');}
+  particles.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=600*dt;q.life-=dt});
+  particles=particles.filter(q=>q.life>0);
+  if(S.phase!=='end')draw();
+  requestAnimationFrame(frame);
+}
+resize();reset();requestAnimationFrame(frame);
+</script></body></html>

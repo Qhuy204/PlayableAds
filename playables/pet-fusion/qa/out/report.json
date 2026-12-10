@@ -1,0 +1,381 @@
+{
+  "networks": {
+    "preview": [
+      {
+        "name": "no console errors at boot",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "hint visible at start",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "roster has 8 cards",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "slot filled after picks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "fuse button ready",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "fusion in progress",
+        "ok": true,
+        "detail": "fuse"
+      },
+      {
+        "name": "egg phase reached",
+        "ok": true,
+        "detail": "hatch"
+      },
+      {
+        "name": "egg hit target shown",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reveal after 5 taps",
+        "ok": true,
+        "detail": "reveal"
+      },
+      {
+        "name": "home screen gained a pet",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "endcard reached (goal)",
+        "ok": true,
+        "detail": "endcard/goal"
+      },
+      {
+        "name": "result is foxcat",
+        "ok": true,
+        "detail": "foxcat"
+      },
+      {
+        "name": "endcard visible",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "install CTA wired",
+        "ok": true,
+        "detail": "0->1"
+      },
+      {
+        "name": "replay resets",
+        "ok": true,
+        "detail": "wait"
+      },
+      {
+        "name": "zero network requests",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "no console errors overall",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "idle viewer gets endcard",
+        "ok": true,
+        "detail": "endcard/idle"
+      }
+    ],
+    "meta": [
+      {
+        "name": "no console errors at boot",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "hint visible at start",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "roster has 8 cards",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "slot filled after picks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "fuse button ready",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "fusion in progress",
+        "ok": true,
+        "detail": "fuse"
+      },
+      {
+        "name": "egg phase reached",
+        "ok": true,
+        "detail": "hatch"
+      },
+      {
+        "name": "egg hit target shown",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reveal after 5 taps",
+        "ok": true,
+        "detail": "reveal"
+      },
+      {
+        "name": "home screen gained a pet",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "endcard reached (goal)",
+        "ok": true,
+        "detail": "endcard/goal"
+      },
+      {
+        "name": "result is foxcat",
+        "ok": true,
+        "detail": "foxcat"
+      },
+      {
+        "name": "endcard visible",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "install CTA wired",
+        "ok": true,
+        "detail": "0->1"
+      },
+      {
+        "name": "replay resets",
+        "ok": true,
+        "detail": "wait"
+      },
+      {
+        "name": "zero network requests",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "no console errors overall",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "idle viewer gets endcard",
+        "ok": true,
+        "detail": "endcard/idle"
+      }
+    ],
+    "google": [
+      {
+        "name": "no console errors at boot",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "hint visible at start",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "roster has 8 cards",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "slot filled after picks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "fuse button ready",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "fusion in progress",
+        "ok": true,
+        "detail": "fuse"
+      },
+      {
+        "name": "egg phase reached",
+        "ok": true,
+        "detail": "hatch"
+      },
+      {
+        "name": "egg hit target shown",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reveal after 5 taps",
+        "ok": true,
+        "detail": "reveal"
+      },
+      {
+        "name": "home screen gained a pet",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "endcard reached (goal)",
+        "ok": true,
+        "detail": "endcard/goal"
+      },
+      {
+        "name": "result is foxcat",
+        "ok": true,
+        "detail": "foxcat"
+      },
+      {
+        "name": "endcard visible",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "install CTA wired",
+        "ok": true,
+        "detail": "0->1"
+      },
+      {
+        "name": "replay resets",
+        "ok": true,
+        "detail": "wait"
+      },
+      {
+        "name": "zero network requests",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "no console errors overall",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "idle viewer gets endcard",
+        "ok": true,
+        "detail": "endcard/idle"
+      }
+    ],
+    "tiktok": [
+      {
+        "name": "no console errors at boot",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "hint visible at start",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "roster has 8 cards",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "slot filled after picks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "fuse button ready",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "fusion in progress",
+        "ok": true,
+        "detail": "fuse"
+      },
+      {
+        "name": "egg phase reached",
+        "ok": true,
+        "detail": "hatch"
+      },
+      {
+        "name": "egg hit target shown",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reveal after 5 taps",
+        "ok": true,
+        "detail": "reveal"
+      },
+      {
+        "name": "home screen gained a pet",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "endcard reached (goal)",
+        "ok": true,
+        "detail": "endcard/goal"
+      },
+      {
+        "name": "result is foxcat",
+        "ok": true,
+        "detail": "foxcat"
+      },
+      {
+        "name": "endcard visible",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "install CTA wired",
+        "ok": true,
+        "detail": "0->1"
+      },
+      {
+        "name": "replay resets",
+        "ok": true,
+        "detail": "wait"
+      },
+      {
+        "name": "zero network requests",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "no console errors overall",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "idle viewer gets endcard",
+        "ok": true,
+        "detail": "endcard/idle"
+      }
+    ],
+    "landscape": [
+      {
+        "name": "landscape boots",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "passed": 73,
+  "failed": 0
+}

@@ -1,0 +1,105 @@
+{
+  "_about": "Tower defense preset level: the source build's map, towers, enemies, waves and boss (tests/09). Every key is described in PRESET.md; anything left out takes the DEFAULTS at the top of src/game.js.",
+  "seed": 7,
+  "world": { "w": 720, "h": 1280, "plate": "bg", "cropY": 0.75, "ellipse": 0.8 },
+  "rules": { "timeCap": 46, "startCoins": 100, "hearts": 20, "reward": 8, "upgradeCost": 60 },
+  "difficulty": { "waveHp": 1, "speed": 1, "good": 1.0, "careless": 1.4, "goodMoves": 3 },
+  "parts": { "input": "tapPads", "move": "followPath", "spawn": "waves", "payoff": "bossDown", "win": "bossOrHearts" },
+  "paths": [
+    {
+      "id": "main",
+      "points": [[318, 62], [322, 100], [345, 150], [390, 195], [418, 240], [396, 285], [362, 322], [330, 350],
+        [285, 385], [262, 420], [270, 460], [310, 490], [365, 515], [420, 540], [462, 570], [475, 605], [462, 640],
+        [425, 670], [375, 695], [325, 725], [290, 760], [282, 800], [298, 840], [330, 875], [356, 910], [366, 950], [368, 982]]
+    }
+  ],
+  "goal": { "x": 368, "y": 1036, "h": 176, "image": "goal" },
+  "helper": {
+    "x": 488, "y": 1040, "h": 118, "image": "helper", "imageSad": "helperSad",
+    "attack": { "kind": "single", "range": 250, "rate": 2.2, "dmg": 1.5 },
+    "shot": { "dur": 0.26, "color": "#5b3fa0", "pitch": 0.8, "vol": 0.2 }
+  },
+  "pads": [
+    { "x": 131, "y": 336, "tower": "cannon", "prebuilt": true },
+    { "x": 568, "y": 336, "tower": "spike" },
+    { "x": 154, "y": 518, "tower": "cannon" },
+    { "x": 596, "y": 499, "tower": "slow" },
+    { "x": 138, "y": 701, "tower": "cannon" },
+    { "x": 590, "y": 746, "tower": "spike" }
+  ],
+  "towers": {
+    "cannon": {
+      "cost": 50, "attack": "splash",
+      "levels": [
+        { "range": 205, "rate": 1.0, "dmg": 2, "splash": 46, "splashDmg": 0.5 },
+        { "range": 235, "rate": 1.55, "dmg": 4, "splash": 46, "splashDmg": 0.5 }
+      ],
+      "sprite": { "images": ["cannon1", "cannon2"], "h": [104, 122], "up": ["cannonUp1", "cannonUp2"],
+        "muzzle": [[0.82, 0.46], [0.73, 0.49]], "muzzleUp": [[0.84, 0.11], [0.72, 0.10]] },
+      "shot": { "dur": 0.34, "arc": 70, "color": "#ffad3c", "size": 10, "vol": 0.32 }
+    },
+    "slow": {
+      "cost": 70, "attack": "slow",
+      "levels": [
+        { "range": 195, "rate": 0.85, "dmg": 1, "slow": 0.5, "slowT": 1.6 },
+        { "range": 225, "rate": 1.2, "dmg": 2, "slow": 0.4, "slowT": 2.2 }
+      ],
+      "sprite": { "images": ["slow1", "slow2"], "h": [100, 122] },
+      "shot": { "dur": 0.42, "size": 10, "pitch": 1.5, "vol": 0.2 }
+    },
+    "spike": {
+      "cost": 90, "attack": "single",
+      "levels": [
+        { "range": 190, "rate": 1.2, "dmg": 1, "targets": 3 },
+        { "range": 220, "rate": 1.7, "dmg": 2, "targets": 4 }
+      ],
+      "sprite": { "images": ["spike1", "spike2"], "h": [96, 120], "flip": false },
+      "shot": { "dur": 0.2, "color": "#ffffff", "pitch": 1.9, "vol": 0.2 }
+    }
+  },
+  "enemies": {
+    "critter": {
+      "hp": 3, "speed": 80, "size": 60,
+      "sprite": { "images": ["critterA", "critterB"], "faces": "r", "motion": { "step": 14, "bob": 4 } }
+    },
+    "boss": {
+      "hp": 30, "speed": 70, "size": 170, "boss": true,
+      "sprite": { "image": "boss", "faces": "d", "motion": { "step": 30, "bob": 6, "squash": 0.03 } }
+    }
+  },
+  "preplaced": [{ "enemy": "critter", "count": 6, "from": 450, "spacing": 62, "hp": 3 }],
+  "waves": [
+    { "at": 0.4, "enemy": "critter", "count": 8, "gap": 0.9, "hp": 3 },
+    { "at": 11, "enemy": "critter", "count": 14, "gap": 0.55, "hp": 6 },
+    { "at": 19, "enemy": "critter", "count": 16, "gap": 0.5, "hp": 8 }
+  ],
+  "boss": { "enemy": "boss", "at": 21, "path": "main", "minHp": 21 },
+  "bestOrder": [["build", 2], ["build", 3], ["up", 2], ["build", 4], ["build", 5], ["up", 3], ["up", 4], ["up", 5],
+    ["build", 1], ["up", 0], ["up", 1]],
+  "ground": [150, 1140],
+  "text": {
+    "hook": "HOLD THE BASE!", "tapToBuild": "TAP TO BUILD", "bossWarn": "BOSS!", "bossName": "BOSS",
+    "win": "BASE HELD!", "close": "SO CLOSE!", "units": "CRITTERS", "leaked": "THE CRITTERS GOT THROUGH",
+    "statKills": "CRITTERS", "statHearts": "HEARTS", "statTowers": "TOWERS"
+  },
+  "hud": { "coin": "coin", "heart": "heart" },
+  "endcard": { "logo": "logo", "hero": "helper", "heroLose": "helperSad" },
+  "tune": {
+    "speed": 8,
+    "knobs": [
+      { "path": "difficulty.good", "bot": "active", "lo": 0.6, "hi": 1.8, "target": [0.04, 0.3] },
+      { "path": "difficulty.careless", "bot": "fail", "lo": 0.6, "hi": 2.5, "target": [-0.35, -0.02] }
+    ]
+  },
+  "images": {
+    "bg": "{{bg.webp}}", "logo": "{{logo.webp}}", "coin": "{{coin.webp}}", "heart": "{{heart.webp}}",
+    "critterA": "{{critterA.webp}}", "critterB": "{{critterB.webp}}", "boss": "{{boss.webp}}",
+    "goal": "{{goal.webp}}", "helper": "{{helper.webp}}", "helperSad": "{{helperSad.webp}}",
+    "cannon1": "{{cannon1.webp}}", "cannon2": "{{cannon2.webp}}", "cannonUp1": "{{cannonUp1.webp}}", "cannonUp2": "{{cannonUp2.webp}}",
+    "slow1": "{{slow1.webp}}", "slow2": "{{slow2.webp}}", "spike1": "{{spike1.webp}}", "spike2": "{{spike2.webp}}"
+  },
+  "sounds": {
+    "shot": "{{shot.mp3}}", "pop": "{{pop.mp3}}", "build": "{{build.mp3}}", "upgrade": "{{upgrade.mp3}}",
+    "boss": "{{boss.mp3}}", "hit": "{{hit.mp3}}", "win": "{{win.mp3}}", "close": "{{close.mp3}}", "music": "{{music.mp3}}"
+  }
+}

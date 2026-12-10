@@ -1,0 +1,271 @@
+{
+  "_about": "Config-only variant: the icon-gates level with the ramp multiplier ending.",
+  "seed": 3,
+  "world": {
+    "plate": "bg",
+    "horizon": 144,
+    "kz": 816,
+    "halfW": 424,
+    "walk": 0.84,
+    "skew": 0.09,
+    "skewY": 287.5,
+    "farZ": 8.6
+  },
+  "rules": {
+    "speed": 2.4,
+    "pxPerU": 220,
+    "start": 5,
+    "maxDrawn": 70,
+    "roundCap": 40,
+    "resultHold": 4.6,
+    "coins": 1250,
+    "winCoins": 250
+  },
+  "difficulty": {
+    "good": 0.7,
+    "careless": 1.0,
+    "goodPicks": 3,
+    "minEnemies": 10
+  },
+  "parts": {
+    "input": "drag",
+    "move": "runForward",
+    "spawn": "track",
+    "payoff": "ramp",
+    "win": "ending"
+  },
+  "units": {
+    "sprite": {
+      "images": [
+        "run1",
+        "run2"
+      ],
+      "faces": "u",
+      "motion": {
+        "step": 30,
+        "bob": 5
+      }
+    },
+    "cheer": "cheer",
+    "size": [106, 62],
+    "heroes": {
+      "giant": {
+        "worth": 8,
+        "size": 1.9,
+        "icon": "iconGiant"
+      }
+    }
+  },
+  "enemy": {
+    "sprite": {
+      "image": "enemy",
+      "faces": "d",
+      "motion": {
+        "step": 20,
+        "bob": 4
+      }
+    },
+    "size": 66,
+    "name": "ENEMY",
+    "plural": "ENEMIES"
+  },
+  "segments": [
+    {
+      "dur": 9,
+      "items": [
+        {
+          "at": 2,
+          "kind": "gate",
+          "options": [
+            {
+              "op": "+",
+              "v": 10
+            },
+            {
+              "op": "-",
+              "v": 3
+            }
+          ]
+        },
+        {
+          "at": 4.5,
+          "kind": "barrel",
+          "u": 0.45,
+          "roll": 1.4,
+          "cost": 6
+        },
+        {
+          "at": 7,
+          "kind": "gate",
+          "options": [
+            {
+              "op": "+",
+              "v": 5
+            },
+            {
+              "give": {
+                "weapon": "sword"
+              },
+              "label": "+SWORD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dur": 7,
+      "width": 0.8,
+      "items": [
+        {
+          "at": 1,
+          "kind": "saw",
+          "u": 0,
+          "amp": 0.6,
+          "period": 2.4,
+          "cost": 8
+        },
+        {
+          "at": 3.5,
+          "kind": "gap",
+          "u": [0.2, 1]
+        },
+        {
+          "at": 6,
+          "kind": "choice",
+          "options": [
+            {
+              "op": "x",
+              "v": 2
+            },
+            {
+              "give": {
+                "hero": "giant",
+                "n": 1
+              },
+              "label": "+GIANT"
+            },
+            {
+              "op": "+",
+              "v": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dur": 7,
+      "speed": 1.1,
+      "items": [
+        {
+          "at": 1.5,
+          "kind": "wall",
+          "u": [-1, 0],
+          "cost": 10
+        },
+        {
+          "at": 2.6,
+          "kind": "barrel",
+          "u": -0.5,
+          "roll": 1.6,
+          "cost": 6
+        },
+        {
+          "at": 4,
+          "kind": "crowd",
+          "n": 10
+        },
+        {
+          "at": 6,
+          "kind": "gate",
+          "options": [
+            {
+              "op": "-",
+              "v": 20
+            },
+            {
+              "op": "+",
+              "v": 20
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ending": {
+    "approach": 4,
+    "zones": [1, 1.5, 2, 3, 4, 5, 6, 8, 10],
+    "winZone": 5
+  },
+  "gates": {
+    "good": "gateGood",
+    "bad": "gateBad"
+  },
+  "text": {
+    "hook": "DODGE AND GROW!",
+    "level": "LEVEL 12",
+    "promise": "HOW HIGH CAN YOU GO?"
+  },
+  "hud": {
+    "coin": "coin",
+    "flag": "flag"
+  },
+  "endcard": {
+    "logo": "logo",
+    "hero": "cheer"
+  },
+  "tune": {
+    "speed": 8,
+    "knobs": [
+      {
+        "path": "difficulty.good",
+        "bot": "active",
+        "lo": 0.4,
+        "hi": 1.0,
+        "target": [0.12, 0.35]
+      },
+      {
+        "path": "difficulty.careless",
+        "bot": "fail",
+        "lo": 1.0,
+        "hi": 2.0,
+        "target": [-0.55, -0.001]
+      }
+    ]
+  },
+  "images": {
+    "bg": "{{bg.webp}}",
+    "logo": "{{logo.webp}}",
+    "run1": "{{run1.webp}}",
+    "run2": "{{run2.webp}}",
+    "cheer": "{{cheer.webp}}",
+    "enemy": "{{enemy.webp}}",
+    "gateGood": "{{gateGood.webp}}",
+    "gateBad": "{{gateBad.webp}}",
+    "coin": "{{coin.webp}}",
+    "flag": "{{flag.webp}}",
+    "barrel": "{{barrel.webp}}",
+    "saw": "{{saw.webp}}",
+    "wall": "{{wall.webp}}",
+    "gap": "{{gap.webp}}",
+    "gateIcon": "{{gateIcon.webp}}",
+    "card": "{{card.webp}}",
+    "iconSword": "{{iconSword.webp}}",
+    "iconGiant": "{{iconGiant.webp}}"
+  },
+  "sounds": {
+    "good": "{{good.mp3}}",
+    "bad": "{{bad.mp3}}",
+    "pop": "{{pop.mp3}}",
+    "clash": "{{clash.mp3}}",
+    "win": "{{win.mp3}}",
+    "fail": "{{fail.mp3}}",
+    "music": "{{music.mp3}}"
+  },
+  "weapons": {
+    "sword": {
+      "power": 2,
+      "label": "+SWORD",
+      "icon": "iconSword"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.__PLAYABLE_NETWORK__="preview"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Star Sprint</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"></div>
+  <div id="hud">
+    <h1 class="headline" id="headline"></h1>
+    <div class="progress" id="progress" hidden>
+      <svg class="star-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.6l-6.2 3.3L7 14 2 9.1l6.9-1z"/></svg>
+      <span id="pcount">0/10</span>
+    </div>
+    <div class="hint" id="hint">
+      <span class="hint-track"><span class="hint-dot"></span></span>
+      <span class="hint-label" id="hintLabel"></span>
+    </div>
+    <div class="nudge" id="nudge" hidden><span class="chev"></span><span class="chev"></span></div>
+    <div class="banner" id="banner" hidden></div>
+    <div class="resultline" id="resultline" hidden></div>
+    <button class="cta pill" id="pill" type="button"></button>
+    <button class="mute" id="mute" type="button" aria-label="Sound"></button>
+  </div>
+  <section id="endcard" hidden>
+    <div class="ec-logo" id="ecLogo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.6l-6.2 3.3L7 14 2 9.1l6.9-1z"/></svg>
+    </div>
+    <div class="ec-name" id="ecName"></div>
+    <div class="ec-line" id="ecLine"></div>
+    <button class="cta ec-cta" id="cta" type="button"></button>
+    <button class="ec-replay" id="replay" type="button"></button>
+  </section>
+  <section id="fallback" hidden>
+    <div class="fb-sky">
+      <div class="fb-track"></div>
+      <svg class="fb-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.6l-6.2 3.3L7 14 2 9.1l6.9-1z"/></svg>
+    </div>
+    <div class="fb-panel">
+      <h1 class="fb-hook" id="fbHook"></h1>
+      <button class="cta fb-cta" id="fbCta" type="button"></button>
+    </div>
+  </section>
+</div>
+<script>/*__JS__*/</script>
+</body>
+</html>

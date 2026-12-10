@@ -1,0 +1,25 @@
+{
+  "name": "benchmark-runtime-size",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@babylonjs/core": "^9.37.2",
+    "@smoud/playable-sdk": "1.2.2",
+    "esbuild": "0.27.0",
+    "gsap": "3.15.1",
+    "lottie-web": "5.13.0",
+    "phaser": "4.2.1",
+    "phaser3": "npm:phaser@3.90.0",
+    "pixi.js": "8.23.0",
+    "playcanvas": "2.24.3",
+    "three": "0.187.0"
+  }
+}

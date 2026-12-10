@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "date": "2026-12-10T08:21:29.283Z",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    },
+    "gpu": false,
+    "uncapped": true,
+    "measureFrames": 30,
+    "distBytes": 1777904,
+    "node": "v24.18.0",
+    "note": "Wall frame time is real-time (no simspeed). GPU numbers use ANGLE/D3D11 unless GPU=0; GPU=0 is the SwiftShader worst-case software bound."
+  },
+  "results": [
+    {
+      "tier": "low",
+      "scenario": "opening",
+      "boot": {
+        "firstRafMs": 3693.2,
+        "interactiveMs": 5543.7,
+        "navigation": {
+          "domContentLoaded": 5471.300000000745,
+          "load": 5471.89999999851,
+          "domInteractive": 5471.199999999255,
+          "duration": 5471.89999999851
+        },
+        "wallSinceGotoMs": 5551,
+        "longTasks": [
+          {
+            "start": 45,
+            "duration": 3645
+          },
+          {
+            "start": 3691.6,
+            "duration": 1772
+          }
+        ],
+        "memoryMb": 40.15
+      },
+      "measurement": {
+        "label": "opening",
+        "msPerFrame": 3.161,
+        "fps": 316.4,
+        "renderedFrames": 38,
+        "elapsedMs": 120.1,
+        "calls": 41,
+        "triangles": 112092,
+        "textures": 14,
+        "geometries": 67,
+        "tier": "low",
+        "state": "INITIAL",
+        "heapUsedMb": 40.15,
+        "heapGrowthMb": 0,
+        "frameBreakdown": null
+      },
+      "errors": [],
+      "requests": [],
+      "scenarioWallMs": 219
+    },
+    {
+      "tier": "medium",
+      "scenario": "opening",
+      "boot": {
+        "firstRafMs": 3029.7,
+        "interactiveMs": 12613.7,
+        "navigation": {
+          "domContentLoaded": 4368.400000002235,
+          "load": 4368.900000002235,
+          "domInteractive": 4368.400000002235,
+          "duration": 4368.900000002235
+        },
+        "wallSinceGotoMs": 12618,
+        "longTasks": [
+          {
+            "start": 36.1,
+            "duration": 2990
+          },
+          {
+            "start": 3028.2,
+            "duration": 1338
+          }
+        ],
+        "memoryMb": 42.63
+      },
+      "measurement": {
+        "label": "opening",
+        "msPerFrame": 634.763,
+        "fps": 1.58,
+        "renderedFrames": 40,
+        "elapsedMs": 25390.5,
+        "calls": 41,
+        "triangles": 112092,
+        "textures": 31,
+        "geometries": 70,
+        "tier": "medium",
+        "state": "INITIAL",
+        "heapUsedMb": 42.63,
+        "heapGrowthMb": 0,
+        "frameBreakdown": null
+      },
+      "errors": [],
+      "requests": [],
+      "scenarioWallMs": 25496
+    },
+    {
+      "tier": "high",
+      "scenario": "opening",
+      "boot": {
+        "firstRafMs": 3325.9,
+        "interactiveMs": 15907.6,
+        "navigation": {
+          "domContentLoaded": 4649,
+          "load": 4649.900000002235,
+          "domInteractive": 4648.900000002235,
+          "duration": 4649.900000002235
+        },
+        "wallSinceGotoMs": 15913,
+        "longTasks": [
+          {
+            "start": 30.2,
+            "duration": 3293
+          },
+          {
+            "start": 3324.8,
+            "duration": 1321
+          }
+        ],
+        "memoryMb": 48.07
+      },
+      "measurement": {
+        "label": "opening",
+        "msPerFrame": 19.094,
+        "fps": 52.37,
+        "renderedFrames": 34,
+        "elapsedMs": 649.2,
+        "calls": 41,
+        "triangles": 112092,
+        "textures": 32,
+        "geometries": 70,
+        "tier": "high",
+        "state": "INITIAL",
+        "heapUsedMb": 48.07,
+        "heapGrowthMb": 0,
+        "frameBreakdown": null
+      },
+      "errors": [],
+      "requests": [],
+      "scenarioWallMs": 10517
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "_about": "Crowd runner preset level: the source build's runway, gates, ambush and castle clash (tests/02). Every key is described in PRESET.md; anything left out takes the DEFAULTS at the top of src/game.js.",
+  "seed": 3,
+  "world": { "plate": "bg", "horizon": 144, "kz": 816, "halfW": 424, "walk": 0.84, "skew": 0.09, "skewY": 287.5, "farZ": 8.6 },
+  "rules": { "speed": 2.4, "pxPerU": 220, "start": 5, "maxDrawn": 70, "roundCap": 40, "resultHold": 4.6, "coins": 1250, "winCoins": 250 },
+  "difficulty": { "good": 0.7, "careless": 1.0, "goodPicks": 3, "minEnemies": 10 },
+  "parts": { "input": "drag", "move": "runForward", "spawn": "track", "payoff": "castleClash", "win": "ending" },
+  "units": {
+    "sprite": { "images": ["run1", "run2"], "faces": "u", "motion": { "step": 30, "bob": 5 } },
+    "cheer": "cheer", "size": [106, 62]
+  },
+  "enemy": { "sprite": { "image": "enemy", "faces": "d", "motion": { "step": 20, "bob": 4 } }, "size": 66, "name": "ENEMY", "plural": "ENEMIES" },
+  "segments": [
+    {
+      "dur": 19, "speed": 1,
+      "items": [
+        { "at": 2, "kind": "gate", "options": [{ "op": "-", "v": 3 }, { "op": "+", "v": 10 }] },
+        { "at": 5.5, "kind": "gate", "options": [{ "op": "x", "v": 2 }, { "op": "-", "v": 5 }] },
+        { "at": 9, "kind": "gate", "options": [{ "op": "/", "v": 2 }, { "op": "+", "v": 15 }] },
+        { "at": 12.5, "kind": "walkers", "u": [-1, -0.1], "n": 8 },
+        { "at": 16, "kind": "gate", "options": [{ "op": "x", "v": 2 }, { "op": "+", "v": 30 }] }
+      ]
+    },
+    {
+      "dur": 6.5, "speed": 1.1,
+      "items": [{ "at": 0, "kind": "gate", "options": [{ "op": "-", "v": 20 }, { "op": "+", "v": 20 }] }]
+    }
+  ],
+  "ending": { "approach": 0, "army": 35 },
+  "gates": { "good": "gateGood", "bad": "gateBad" },
+  "text": { "hook": "PICK THE RIGHT GATE!", "level": "LEVEL 12", "promise": "BUILD THE BIGGEST ARMY!" },
+  "hud": { "coin": "coin", "flag": "flag" },
+  "endcard": { "logo": "logo", "hero": "cheer" },
+  "tune": {
+    "speed": 8,
+    "knobs": [
+      { "path": "difficulty.good", "bot": "active", "lo": 0.4, "hi": 1.0, "target": [0.12, 0.35] },
+      { "path": "difficulty.careless", "bot": "fail", "lo": 1.0, "hi": 2.0, "target": [-0.55, -0.001] }
+    ]
+  },
+  "images": {
+    "bg": "{{bg.webp}}", "logo": "{{logo.webp}}", "run1": "{{run1.webp}}", "run2": "{{run2.webp}}", "cheer": "{{cheer.webp}}",
+    "enemy": "{{enemy.webp}}", "gateGood": "{{gateGood.webp}}", "gateBad": "{{gateBad.webp}}", "coin": "{{coin.webp}}", "flag": "{{flag.webp}}"
+  },
+  "sounds": {
+    "good": "{{good.mp3}}", "bad": "{{bad.mp3}}", "pop": "{{pop.mp3}}", "clash": "{{clash.mp3}}",
+    "win": "{{win.mp3}}", "fail": "{{fail.mp3}}", "music": "{{music.mp3}}"
+  }
+}

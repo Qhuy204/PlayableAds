@@ -1,0 +1,196 @@
+{
+  "_about": "Config-only variant: a 7 x 9 board with holes (cut corners and a notch), ice in two columns either side of the middle (two layers in its middle row), single ice lower down, chains on two pieces; goal: clear all the ice.",
+  "seed": 5,
+  "rules": {
+    "moves": 16,
+    "timeCap": 45
+  },
+  "difficulty": {
+    "good": 1.0,
+    "careless": 0.115,
+    "goodRatio": 0.5,
+    "goodShare": 0.8
+  },
+  "parts": {
+    "input": "dragOrTap",
+    "swap": "adjacent",
+    "match": "lines",
+    "gravity": "fall",
+    "specials": "classic",
+    "payoff": "rainbow",
+    "win": "goals"
+  },
+  "board": {
+    "cols": 7,
+    "rows": 9,
+    "mask": [
+      ".#####.",
+      "#######",
+      "#######",
+      "###.###",
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+      "#######"
+    ]
+  },
+  "pieces": {
+    "count": 5
+  },
+  "goals": [
+    {
+      "type": "clear",
+      "blocker": "ice"
+    }
+  ],
+  "refill": {
+    "luck": 0.3
+  },
+  "payoff": {
+    "plant": true,
+    "afterSwaps": 3,
+    "minClear": 22
+  },
+  "text": {
+    "hook": "BREAK THE ICE!",
+    "hookGoal": "CLEAR {goal}",
+    "win": "ICE CLEARED!",
+    "tease": "LEVEL 2 IS WAITING"
+  },
+  "endcard": {
+    "logo": "logo",
+    "hero": "hero"
+  },
+  "tune": {
+    "speed": 6,
+    "knobs": [
+      {
+        "path": "difficulty.good",
+        "bot": "active",
+        "lo": 0.3,
+        "hi": 3.0,
+        "target": [
+          0.05,
+          0.25
+        ]
+      },
+      {
+        "path": "difficulty.careless",
+        "bot": "fail",
+        "lo": 0.1,
+        "hi": 4.0,
+        "target": [
+          -0.15,
+          -0.02
+        ]
+      }
+    ]
+  },
+  "images": {
+    "bg": "{{bg.webp}}",
+    "logo": "{{logo.webp}}",
+    "red": "{{red.webp}}",
+    "green": "{{green.webp}}",
+    "blue": "{{blue.webp}}",
+    "yellow": "{{yellow.webp}}",
+    "purple": "{{purple.webp}}",
+    "orange": "{{orange.webp}}",
+    "colorBomb": "{{colorBomb.webp}}",
+    "ice": "{{ice.webp}}",
+    "chain": "{{chain.webp}}",
+    "crate": "{{crate.webp}}",
+    "jelly": "{{jelly.webp}}",
+    "item": "{{item.webp}}",
+    "star": "{{star.webp}}",
+    "hero": "{{hero.webp}}"
+  },
+  "sounds": {
+    "swap": "{{swap.mp3}}",
+    "bad": "{{bad.mp3}}",
+    "pop": "{{pop.mp3}}",
+    "special": "{{special.mp3}}",
+    "blast": "{{blast.mp3}}",
+    "bomb": "{{bomb.mp3}}",
+    "collect": "{{collect.mp3}}",
+    "shuffle": "{{shuffle.mp3}}",
+    "win": "{{win.mp3}}",
+    "close": "{{close.mp3}}",
+    "music": "{{music.mp3}}"
+  },
+  "blockers": [
+    {
+      "type": "ice",
+      "layers": 1,
+      "rect": [
+        1,
+        3,
+        2,
+        5
+      ]
+    },
+    {
+      "type": "ice",
+      "layers": 1,
+      "rect": [
+        4,
+        3,
+        5,
+        5
+      ]
+    },
+    {
+      "type": "ice",
+      "layers": 2,
+      "cells": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    {
+      "type": "ice",
+      "layers": 1,
+      "cells": [
+        [
+          0,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          3,
+          7
+        ]
+      ]
+    },
+    {
+      "type": "chain",
+      "cells": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    }
+  ]
+}

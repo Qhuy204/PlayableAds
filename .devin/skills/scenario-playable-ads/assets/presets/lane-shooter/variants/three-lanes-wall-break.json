@@ -1,0 +1,486 @@
+{
+  "_about": "Config-only variant: 3 lanes, 4 enemy types (grunt, fast runner, armoured, splitter), a gun gate (spread or pierce), a pick-one choice of three upgrades, an explosive barrel, a wall to shoot or dodge, a crate shot open for rockets, and the wallBreak ending (a fort to shoot down before the squad reaches it). No code and no new assets: the new types reuse the example's stills, the barrel and walls are code-drawn.",
+  "seed": 7,
+  "world": {
+    "plate": "bg",
+    "horizon": 125,
+    "kz": 805,
+    "halfW": 416,
+    "walk": 1,
+    "skew": 0,
+    "skewY": 0,
+    "farZ": 7.6,
+    "boost": 0.38,
+    "boostMax": 2.6
+  },
+  "rules": {
+    "scroll": 1.25,
+    "pxPerU": 380,
+    "start": 3,
+    "maxDrawn": 30,
+    "roundCap": 42,
+    "resultHold": 4.2,
+    "coins": 3480,
+    "killCoins": 2
+  },
+  "lanes": {
+    "count": 3,
+    "width": 0.85
+  },
+  "difficulty": {
+    "good": 0.72,
+    "careless": 1.24,
+    "goodPicks": 2
+  },
+  "parts": {
+    "input": "drag",
+    "move": "strafe",
+    "spawn": "track",
+    "payoff": "wallBreak",
+    "win": "ending"
+  },
+  "squad": {
+    "sprite": {
+      "images": [
+        "unit1",
+        "unit2"
+      ],
+      "faces": "u",
+      "motion": {
+        "step": 60,
+        "bob": 6
+      }
+    },
+    "cheer": "cheer",
+    "weapon": "blaster",
+    "name": "ROBOT",
+    "plural": "ROBOTS"
+  },
+  "weapons": {
+    "blaster": {
+      "kind": "bolt",
+      "rate": 0.5,
+      "dmg": 1,
+      "speed": 9,
+      "range": 3.7,
+      "color": "#ffe14a",
+      "glow": "rgba(255,170,40,0.45)",
+      "width": 11,
+      "len": 0.2,
+      "label": "BLASTER"
+    },
+    "rockets": {
+      "kind": "rocket",
+      "rate": 0.9,
+      "dmg": 2,
+      "splash": 0.22,
+      "splashDmg": 10,
+      "range": 3.7,
+      "image": "rocket",
+      "label": "ROCKETS"
+    },
+    "pierce": {
+      "kind": "bolt",
+      "rate": 0.55,
+      "dmg": 1,
+      "pierce": 2,
+      "speed": 10,
+      "range": 3.9,
+      "color": "#9ff3ff",
+      "glow": "rgba(80,200,255,0.45)",
+      "width": 10,
+      "len": 0.26,
+      "label": "PIERCE"
+    }
+  },
+  "upgrades": {
+    "spread": {
+      "up": "spread",
+      "v": 1,
+      "label": "SPREAD"
+    },
+    "rapid": {
+      "up": "rate",
+      "v": 1.5,
+      "label": "RAPID"
+    },
+    "rockets": {
+      "extra": "rockets",
+      "label": "ROCKETS"
+    },
+    "pierce": {
+      "weapon": "pierce",
+      "label": "PIERCE GUN"
+    },
+    "guns": {
+      "up": "guns",
+      "v": 1,
+      "label": "+1 GUN"
+    },
+    "damage": {
+      "up": "damage",
+      "v": 2,
+      "label": "DAMAGE x2"
+    }
+  },
+  "enemies": {
+    "grunt": {
+      "hp": 2,
+      "speed": 1.7,
+      "size": 96,
+      "r": 0.09,
+      "cost": 1,
+      "chase": 0.12,
+      "sprite": {
+        "images": [
+          "enemy1"
+        ],
+        "faces": "d",
+        "motion": {
+          "step": 70,
+          "bob": 8
+        }
+      }
+    },
+    "runner": {
+      "hp": 2,
+      "speed": 2.4,
+      "size": 80,
+      "r": 0.08,
+      "cost": 1,
+      "chase": 0.22,
+      "sprite": {
+        "images": [
+          "enemy1"
+        ],
+        "faces": "d",
+        "motion": {
+          "step": 50,
+          "bob": 10
+        }
+      }
+    },
+    "armoured": {
+      "hp": 12,
+      "armour": 1,
+      "speed": 1.4,
+      "size": 130,
+      "r": 0.13,
+      "cost": 2,
+      "chase": 0.08,
+      "sprite": {
+        "images": [
+          "enemy2"
+        ],
+        "faces": "d",
+        "motion": {
+          "step": 80,
+          "bob": 6
+        }
+      }
+    },
+    "splitter": {
+      "hp": 6,
+      "speed": 1.6,
+      "size": 120,
+      "r": 0.12,
+      "cost": 2,
+      "chase": 0.1,
+      "splits": {
+        "into": "grunt",
+        "count": 2
+      },
+      "sprite": {
+        "images": [
+          "enemy2"
+        ],
+        "faces": "d",
+        "motion": {
+          "step": 70,
+          "bob": 8
+        }
+      }
+    }
+  },
+  "track": [
+    {
+      "at": 1.9,
+      "kind": "gate",
+      "options": [
+        {
+          "op": "+",
+          "v": 6
+        },
+        {
+          "op": "-",
+          "v": 3
+        },
+        {
+          "op": "x",
+          "v": 2
+        }
+      ]
+    },
+    {
+      "at": 3.5,
+      "kind": "wave",
+      "groups": [
+        {
+          "enemy": "grunt",
+          "n": 10,
+          "cols": 5,
+          "u": 0
+        }
+      ]
+    },
+    {
+      "at": 6.0,
+      "kind": "gate",
+      "options": [
+        {
+          "give": "spread"
+        },
+        {
+          "give": "pierce"
+        },
+        {
+          "op": "-",
+          "v": 2
+        }
+      ]
+    },
+    {
+      "at": 7.5,
+      "kind": "wave",
+      "groups": [
+        {
+          "enemy": "runner",
+          "n": 6,
+          "cols": 3,
+          "u": -0.4
+        },
+        {
+          "enemy": "armoured",
+          "n": 3,
+          "cols": 3,
+          "u": 0.4
+        }
+      ]
+    },
+    {
+      "at": 9.0,
+      "kind": "barrel",
+      "lane": 1,
+      "hp": 3,
+      "splash": 0.4,
+      "dmg": 12,
+      "cost": 4
+    },
+    {
+      "at": 10.0,
+      "kind": "wave",
+      "groups": [
+        {
+          "enemy": "splitter",
+          "n": 4,
+          "cols": 4,
+          "u": 0
+        }
+      ]
+    },
+    {
+      "at": 12.0,
+      "kind": "gate",
+      "options": [
+        {
+          "op": "x",
+          "v": 2
+        },
+        {
+          "op": "+",
+          "v": 5
+        },
+        {
+          "op": "-",
+          "v": 4
+        }
+      ]
+    },
+    {
+      "at": 14.0,
+      "kind": "wall",
+      "u": [-1, -0.2],
+      "hp": 25,
+      "cost": 5
+    },
+    {
+      "at": 15.5,
+      "kind": "choice",
+      "options": [
+        {
+          "give": "rapid"
+        },
+        {
+          "give": "damage"
+        },
+        {
+          "give": "guns"
+        }
+      ]
+    },
+    {
+      "at": 17.5,
+      "kind": "crate",
+      "hp": 6,
+      "options": [
+        {
+          "lane": 2,
+          "give": "rockets"
+        }
+      ]
+    },
+    {
+      "at": 18.5,
+      "kind": "wave",
+      "groups": [
+        {
+          "enemy": "grunt",
+          "n": 20,
+          "cols": 6,
+          "u": 0,
+          "hp": 5
+        }
+      ]
+    },
+    {
+      "at": 20.5,
+      "kind": "gate",
+      "options": [
+        {
+          "op": "+",
+          "v": 4
+        },
+        {
+          "op": "+",
+          "v": 10
+        },
+        {
+          "op": "-",
+          "v": 6
+        }
+      ]
+    },
+    {
+      "at": 22.5,
+      "kind": "wave",
+      "banner": "HUGE WAVE!",
+      "groups": [
+        {
+          "enemy": "grunt",
+          "n": 70,
+          "cols": 7,
+          "u": 0,
+          "spacing": 0.14,
+          "rowGap": 0.36,
+          "hp": 7
+        },
+        {
+          "enemy": "armoured",
+          "n": 6,
+          "cols": 6,
+          "u": 0,
+          "spacing": 0.22,
+          "dz": 3.0
+        }
+      ]
+    }
+  ],
+  "ending": {
+    "at": 26.5,
+    "z0": 6,
+    "speed": 0.7,
+    "name": "FORT"
+  },
+  "gates": {
+    "good": "gateGood",
+    "bad": "gateBad",
+    "hits": 3,
+    "grow": 3,
+    "cap": 4,
+    "xHits": 220
+  },
+  "obstacles": {
+    "crate": "crate",
+    "barrel": "barrel",
+    "wall": "wall"
+  },
+  "text": {
+    "hook": "DRAG TO THE BLUE GATE!",
+    "go": "SHOOT THE GATES!",
+    "level": "LEVEL 7",
+    "win": "LEVEL 7 COMPLETE",
+    "bossName": "TITAN",
+    "promise": "BREAK THE FORT!",
+    "statSquad": "BIGGEST SQUAD",
+    "statKills": "BLASTED",
+    "wallName": "FORT"
+  },
+  "hud": {
+    "coin": "coin",
+    "flag": "flag"
+  },
+  "endcard": {
+    "logo": "logo",
+    "hero": "cheer"
+  },
+  "tune": {
+    "speed": 8,
+    "knobs": [
+      {
+        "path": "difficulty.good",
+        "bot": "active",
+        "lo": 0.4,
+        "hi": 1.2,
+        "target": [0.08, 0.4]
+      },
+      {
+        "path": "difficulty.careless",
+        "bot": "fail",
+        "lo": 0.7,
+        "hi": 2.0,
+        "target": [-0.6, -0.02]
+      }
+    ]
+  },
+  "images": {
+    "bg": "{{bg.webp}}",
+    "logo": "{{logo.webp}}",
+    "unit1": "{{unit1.webp}}",
+    "unit2": "{{unit2.webp}}",
+    "cheer": "{{cheer.webp}}",
+    "enemy1": "{{enemy1.webp}}",
+    "enemy2": "{{enemy2.webp}}",
+    "boss": "{{boss.webp}}",
+    "gateGood": "{{gateGood.webp}}",
+    "gateBad": "{{gateBad.webp}}",
+    "crate": "{{crate.webp}}",
+    "rocket": "{{rocket.webp}}",
+    "coin": "{{coin.webp}}",
+    "flag": "{{flag.webp}}",
+    "barrel": "{{barrel.webp}}",
+    "wall": "{{wall.webp}}",
+    "card": "{{card.webp}}"
+  },
+  "sounds": {
+    "shot": "{{shot.mp3}}",
+    "pop": "{{pop.mp3}}",
+    "good": "{{good.mp3}}",
+    "bad": "{{bad.mp3}}",
+    "pickup": "{{pickup.mp3}}",
+    "boom": "{{boom.mp3}}",
+    "boss": "{{boss.mp3}}",
+    "win": "{{win.mp3}}",
+    "fail": "{{fail.mp3}}",
+    "music": "{{music.mp3}}"
+  }
+}

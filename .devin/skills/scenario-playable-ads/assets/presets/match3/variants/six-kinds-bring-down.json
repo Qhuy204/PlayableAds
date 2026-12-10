@@ -1,0 +1,167 @@
+{
+  "_about": "Config-only variant: six kinds, bring three items down to the bottom (two on the board at the start), crates in the bottom corners, and a red collect goal on the side.",
+  "seed": 23,
+  "rules": {
+    "moves": 16,
+    "timeCap": 45
+  },
+  "difficulty": {
+    "good": 0.716,
+    "careless": 0.311,
+    "goodRatio": 0.5,
+    "goodShare": 0.8
+  },
+  "parts": {
+    "input": "dragOrTap",
+    "swap": "adjacent",
+    "match": "lines",
+    "gravity": "fall",
+    "specials": "classic",
+    "payoff": "rainbow",
+    "win": "goals"
+  },
+  "board": {
+    "cols": 8,
+    "rows": 8
+  },
+  "pieces": {
+    "count": 6
+  },
+  "goals": [
+    {
+      "type": "items",
+      "n": 3
+    },
+    {
+      "type": "collect",
+      "kind": "red",
+      "n": 15
+    }
+  ],
+  "refill": {
+    "luck": 0.3
+  },
+  "payoff": {
+    "plant": true,
+    "afterSwaps": 3,
+    "minClear": 22
+  },
+  "text": {
+    "hook": "BRING THEM DOWN!",
+    "hookGoal": "DROP {goal}",
+    "win": "ALL HOME!",
+    "tease": "LEVEL 2 IS WAITING"
+  },
+  "endcard": {
+    "logo": "logo",
+    "hero": "hero"
+  },
+  "tune": {
+    "speed": 6,
+    "knobs": [
+      {
+        "path": "difficulty.good",
+        "bot": "active",
+        "lo": 0.3,
+        "hi": 3.0,
+        "target": [
+          0.05,
+          0.25
+        ]
+      },
+      {
+        "path": "difficulty.careless",
+        "bot": "fail",
+        "lo": 0.3,
+        "hi": 4.0,
+        "target": [
+          -0.2,
+          -0.02
+        ]
+      }
+    ]
+  },
+  "images": {
+    "bg": "{{bg.webp}}",
+    "logo": "{{logo.webp}}",
+    "red": "{{red.webp}}",
+    "green": "{{green.webp}}",
+    "blue": "{{blue.webp}}",
+    "yellow": "{{yellow.webp}}",
+    "purple": "{{purple.webp}}",
+    "orange": "{{orange.webp}}",
+    "colorBomb": "{{colorBomb.webp}}",
+    "ice": "{{ice.webp}}",
+    "chain": "{{chain.webp}}",
+    "crate": "{{crate.webp}}",
+    "jelly": "{{jelly.webp}}",
+    "item": "{{item.webp}}",
+    "star": "{{star.webp}}",
+    "hero": "{{hero.webp}}"
+  },
+  "sounds": {
+    "swap": "{{swap.mp3}}",
+    "bad": "{{bad.mp3}}",
+    "pop": "{{pop.mp3}}",
+    "special": "{{special.mp3}}",
+    "blast": "{{blast.mp3}}",
+    "bomb": "{{bomb.mp3}}",
+    "collect": "{{collect.mp3}}",
+    "shuffle": "{{shuffle.mp3}}",
+    "win": "{{win.mp3}}",
+    "close": "{{close.mp3}}",
+    "music": "{{music.mp3}}"
+  },
+  "items": {
+    "image": "item",
+    "name": "ACORNS",
+    "start": [
+      [
+        2,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "total": 3
+  },
+  "blockers": [
+    {
+      "type": "crate",
+      "layers": 1,
+      "cells": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ]
+    },
+    {
+      "type": "jelly",
+      "cells": [
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ]
+    }
+  ]
+}

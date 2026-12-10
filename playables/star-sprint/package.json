@@ -1,0 +1,24 @@
+{
+  "name": "star-sprint-playable",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "assets": "node tools/genassets.mjs",
+    "build": "node tools/build.mjs",
+    "sim": "node tools/play.mjs",
+    "export": "node ../../.devin/skills/playable-core/scripts/export-playable.mjs dist/index.html --name star-sprint --out dist --networks meta,google,tiktok --orientation both",
+    "qa": "node qa/run.mjs",
+    "all": "npm run typecheck && npm run sim && npm run build && npm run export && npm run qa"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@types/three": "^0.187.0",
+    "esbuild": "0.27.0",
+    "playwright": "1.65.1",
+    "three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

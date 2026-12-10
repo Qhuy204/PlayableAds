@@ -1,0 +1,542 @@
+{
+ "_preset": "lane-battle",
+ "_note": "Asset slots of the lane battle preset; prompts in slots.md. 'placeholder' is read only by scripts/preset_placeholders.py. A unit type may use a prep_assets 'sheets' entry (2 x 2: u row, d row; see slots.md): add it here under 'sheets' with the unit's sheet name; without it the engine draws <sheet>Back / <sheet>Front with the leg swap.",
+ "images": [
+  {
+   "name": "bg",
+   "src": "assets/raw/plate.png",
+   "format": "webp",
+   "quality": 70,
+   "placeholder": {
+    "shape": "plate-lb",
+    "color": "#5fbf5a",
+    "river": "#3fa7e8",
+    "bridge": "#b98a55",
+    "path": "#d9c08f",
+    "pad": "#9aa7b8",
+    "sky": "#8fd6ff"
+   },
+   "max": 1280
+  },
+  {
+   "name": "towerMySide",
+   "src": "assets/raw/towerMySide.png",
+   "max": 200,
+   "quality": 82,
+   "placeholder": {
+    "shape": "castle",
+    "color": "#46a6ff"
+   }
+  },
+  {
+   "name": "towerOppSide",
+   "src": "assets/raw/towerOppSide.png",
+   "max": 200,
+   "quality": 82,
+   "placeholder": {
+    "shape": "castle",
+    "color": "#ff4a4a"
+   }
+  },
+  {
+   "name": "towerMyMain",
+   "src": "assets/raw/towerMyMain.png",
+   "max": 260,
+   "quality": 82,
+   "placeholder": {
+    "shape": "castle",
+    "color": "#46a6ff",
+    "main": true
+   }
+  },
+  {
+   "name": "towerOppMain",
+   "src": "assets/raw/towerOppMain.png",
+   "max": 260,
+   "quality": 82,
+   "placeholder": {
+    "shape": "castle",
+    "color": "#ff4a4a",
+    "main": true
+   }
+  },
+  {
+   "name": "rubbleSide",
+   "src": "assets/raw/rubbleSide.png",
+   "max": 200,
+   "quality": 82,
+   "placeholder": {
+    "shape": "rubble",
+    "color": "#9aa7b8"
+   }
+  },
+  {
+   "name": "rubbleMain",
+   "src": "assets/raw/rubbleMain.png",
+   "max": 260,
+   "quality": 82,
+   "placeholder": {
+    "shape": "rubble",
+    "color": "#8a96a8",
+    "main": true
+   }
+  },
+  {
+   "name": "baseMine",
+   "src": "assets/raw/baseMine.png",
+   "max": 320,
+   "quality": 82,
+   "placeholder": {
+    "shape": "castle",
+    "color": "#46a6ff",
+    "main": true,
+    "wide": true
+   }
+  },
+  {
+   "name": "baseOpp",
+   "src": "assets/raw/baseOpp.png",
+   "max": 320,
+   "quality": 82,
+   "placeholder": {
+    "shape": "castle",
+    "color": "#ff4a4a",
+    "main": true,
+    "wide": true
+   }
+  },
+  {
+   "name": "rusherBack",
+   "src": "assets/raw/rusherBack.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#ffb13d",
+    "stand": true
+   }
+  },
+  {
+   "name": "rusherFront",
+   "src": "assets/raw/rusherFront.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#ffb13d",
+    "stand": true,
+    "front": true
+   }
+  },
+  {
+   "name": "tankBack",
+   "src": "assets/raw/tankBack.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#8c7bff",
+    "stand": true
+   }
+  },
+  {
+   "name": "tankFront",
+   "src": "assets/raw/tankFront.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#8c7bff",
+    "stand": true,
+    "front": true
+   }
+  },
+  {
+   "name": "spinnerBack",
+   "src": "assets/raw/spinnerBack.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#ff7ad0",
+    "stand": true
+   }
+  },
+  {
+   "name": "spinnerFront",
+   "src": "assets/raw/spinnerFront.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#ff7ad0",
+    "stand": true,
+    "front": true
+   }
+  },
+  {
+   "name": "guardBack",
+   "src": "assets/raw/guardBack.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#9aa7b8",
+    "stand": true
+   }
+  },
+  {
+   "name": "guardFront",
+   "src": "assets/raw/guardFront.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#9aa7b8",
+    "stand": true,
+    "front": true
+   }
+  },
+  {
+   "name": "shooterBack",
+   "src": "assets/raw/shooterBack.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#5be3c8",
+    "stand": true
+   }
+  },
+  {
+   "name": "shooterFront",
+   "src": "assets/raw/shooterFront.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#5be3c8",
+    "stand": true,
+    "front": true
+   }
+  },
+  {
+   "name": "archerBack",
+   "src": "assets/raw/archerBack.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#7cd65b",
+    "stand": true
+   }
+  },
+  {
+   "name": "archerFront",
+   "src": "assets/raw/archerFront.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#7cd65b",
+    "stand": true,
+    "front": true
+   }
+  },
+  {
+   "name": "swarmBack",
+   "src": "assets/raw/swarmBack.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#c7c7c7",
+    "stand": true
+   }
+  },
+  {
+   "name": "swarmFront",
+   "src": "assets/raw/swarmFront.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "person",
+    "color": "#c7c7c7",
+    "stand": true,
+    "front": true
+   }
+  },
+  {
+   "name": "cardRusher",
+   "src": "assets/raw/cardRusher.png",
+   "max": 150,
+   "quality": 82,
+   "placeholder": {
+    "shape": "card",
+    "color": "#ffb13d",
+    "text": "R"
+   }
+  },
+  {
+   "name": "cardTank",
+   "src": "assets/raw/cardTank.png",
+   "max": 150,
+   "quality": 82,
+   "placeholder": {
+    "shape": "card",
+    "color": "#8c7bff",
+    "text": "T"
+   }
+  },
+  {
+   "name": "cardShooter",
+   "src": "assets/raw/cardShooter.png",
+   "max": 150,
+   "quality": 82,
+   "placeholder": {
+    "shape": "card",
+    "color": "#5be3c8",
+    "text": "S"
+   }
+  },
+  {
+   "name": "cardArchers",
+   "src": "assets/raw/cardArchers.png",
+   "max": 150,
+   "quality": 82,
+   "placeholder": {
+    "shape": "card",
+    "color": "#7cd65b",
+    "text": "A"
+   }
+  },
+  {
+   "name": "cardSpinner",
+   "src": "assets/raw/cardSpinner.png",
+   "max": 150,
+   "quality": 82,
+   "placeholder": {
+    "shape": "card",
+    "color": "#ff7ad0",
+    "text": "S"
+   }
+  },
+  {
+   "name": "cardGuard",
+   "src": "assets/raw/cardGuard.png",
+   "max": 150,
+   "quality": 82,
+   "placeholder": {
+    "shape": "card",
+    "color": "#9aa7b8",
+    "text": "G"
+   }
+  },
+  {
+   "name": "cardSwarm",
+   "src": "assets/raw/cardSwarm.png",
+   "max": 150,
+   "quality": 82,
+   "placeholder": {
+    "shape": "card",
+    "color": "#c7c7c7",
+    "text": "S"
+   }
+  },
+  {
+   "name": "cardBlast",
+   "src": "assets/raw/cardBlast.png",
+   "max": 150,
+   "quality": 82,
+   "placeholder": {
+    "shape": "card",
+    "color": "#ff6a1f",
+    "text": "B"
+   }
+  },
+  {
+   "name": "blast",
+   "src": "assets/raw/blast.png",
+   "max": 160,
+   "quality": 82,
+   "placeholder": {
+    "shape": "fireball",
+    "color": "#ff8a1f"
+   }
+  },
+  {
+   "name": "energy",
+   "src": "assets/raw/energy.png",
+   "max": 64,
+   "quality": 85,
+   "placeholder": {
+    "shape": "drop",
+    "color": "#d65cff"
+   }
+  },
+  {
+   "name": "score",
+   "src": "assets/raw/score.png",
+   "max": 64,
+   "quality": 85,
+   "placeholder": {
+    "shape": "crown",
+    "color": "#ffd23a"
+   }
+  },
+  {
+   "name": "logo",
+   "src": "intake/logo.png",
+   "key": true,
+   "key_tol": 48,
+   "max": 560,
+   "quality": 82,
+   "placeholder": {
+    "shape": "logo",
+    "color": "#0b5261",
+    "text": "GAME NAME"
+   }
+  }
+ ],
+ "sheets": [],
+ "audio": [
+  {
+   "name": "pick",
+   "src": "assets/raw/pick.wav",
+   "trim": true,
+   "max_s": 0.3,
+   "fade_s": 0.08,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "pop"
+   }
+  },
+  {
+   "name": "drop",
+   "src": "assets/raw/drop.wav",
+   "trim": true,
+   "max_s": 0.5,
+   "fade_s": 0.1,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "thud"
+   }
+  },
+  {
+   "name": "hit",
+   "src": "assets/raw/hit.wav",
+   "trim": true,
+   "max_s": 0.35,
+   "fade_s": 0.08,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "thud"
+   }
+  },
+  {
+   "name": "arrow",
+   "src": "assets/raw/arrow.wav",
+   "trim": true,
+   "max_s": 0.35,
+   "fade_s": 0.08,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "shot"
+   }
+  },
+  {
+   "name": "blast",
+   "src": "assets/raw/blast.wav",
+   "trim": true,
+   "max_s": 1.0,
+   "fade_s": 0.2,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "stomp"
+   }
+  },
+  {
+   "name": "towerHit",
+   "src": "assets/raw/towerHit.wav",
+   "trim": true,
+   "max_s": 0.4,
+   "fade_s": 0.1,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "thud"
+   }
+  },
+  {
+   "name": "towerFall",
+   "src": "assets/raw/towerFall.wav",
+   "trim": true,
+   "max_s": 1.8,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "clash"
+   }
+  },
+  {
+   "name": "score",
+   "src": "assets/raw/score.wav",
+   "trim": true,
+   "max_s": 0.8,
+   "fade_s": 0.2,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "chime"
+   }
+  },
+  {
+   "name": "double",
+   "src": "assets/raw/double.wav",
+   "trim": true,
+   "max_s": 1.2,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "good"
+   }
+  },
+  {
+   "name": "win",
+   "src": "assets/raw/win.wav",
+   "trim": true,
+   "max_s": 2.0,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "boost_db": 12,
+   "placeholder": {
+    "tone": "win"
+   }
+  },
+  {
+   "name": "close",
+   "src": "assets/raw/close.wav",
+   "trim": true,
+   "max_s": 1.5,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "fail"
+   }
+  },
+  {
+   "name": "music",
+   "src": "assets/raw/music.mp3",
+   "bitrate": "40k",
+   "placeholder": {
+    "tone": "music"
+   }
+  }
+ ],
+ "fonts": [
+  {
+   "name": "font",
+   "src": "assets/raw/hud-font.ttf",
+   "wght": 700,
+   "text": " !%'+-./0123456789:?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz{}"
+  }
+ ]
+}

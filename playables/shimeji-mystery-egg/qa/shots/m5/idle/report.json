@@ -1,0 +1,11 @@
+{
+  "1080x1920": {
+    "frames": 48,
+    "tier": "high",
+    "calls": 64,
+    "triangles": 132510,
+    "textures": 45,
+    "geometries": 90,
+    "errors": []
+  }
+}

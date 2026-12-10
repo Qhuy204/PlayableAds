@@ -1,0 +1,58 @@
+{
+  "renderer": {
+    "backend": "webgl2-three",
+    "version": "tora-native-review-1"
+  },
+  "entry": "scripts/lean/native/runtime.mjs",
+  "compiler": {
+    "name": "esbuild",
+    "version": "0.28.2"
+  },
+  "preprocessor": {
+    "name": "typescript",
+    "version": "5.9.3",
+    "target": "es5",
+    "module": "esnext",
+    "downlevelIteration": true
+  },
+  "flags": {
+    "bundle": true,
+    "platform": "browser",
+    "target": "es2020",
+    "format": "iife",
+    "minify": true,
+    "charset": "ascii",
+    "legalComments": "none",
+    "sourcemap": false,
+    "globalName": "ToraNative"
+  },
+  "inputs": [
+    "scripts/lean/scene-document.mjs",
+    "scripts/lean/native/match-board.mjs",
+    "scripts/lean/native/interaction-gestures.mjs",
+    "scripts/lean/native/instance-steering.mjs",
+    "scripts/lean/native/erase-mask.mjs",
+    "scripts/lean/native/draw-stroke.mjs",
+    "scripts/lean/native/physics-2d.mjs",
+    "scripts/lean/native/physics-3d.mjs",
+    "node_modules/three/build/three.core.js",
+    "node_modules/three/build/three.module.js",
+    "scripts/lean/native/glb-loader.mjs",
+    "scripts/lean/native/stage-3d.mjs",
+    "scripts/lean/native/path-network.mjs",
+    "scripts/lean/native/pixel-text.mjs",
+    "scripts/lean/native/presentation.mjs",
+    "packages/adapters/src/index.ts",
+    "packages/adapters/src/unity.ts",
+    "packages/adapters/src/applovin.ts",
+    "packages/adapters/src/ironsource.ts",
+    "packages/adapters/src/meta.ts",
+    "packages/adapters/src/google.ts",
+    "packages/adapters/src/mintegral.ts",
+    "packages/adapters/src/tiktok.ts",
+    "scripts/lean/native/runtime.mjs"
+  ],
+  "javascriptBytes": 872876,
+  "sha256": "sha256:bf43320f835b0ed76468b32c7aab8fc272b0c26e4997af588260a2292a0c60ef",
+  "externalImports": []
+}

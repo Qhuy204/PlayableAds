@@ -1,0 +1,320 @@
+{
+ "_preset": "tower-defense",
+ "_note": "Asset slots of the tower defense preset; prompts in slots.md. 'placeholder' is read only by scripts/preset_placeholders.py. A unit type may also use a prep_assets 'sheets' entry (see slots.md): add it here and set sprite.sheet in config.json. Before a delivery build, give every image entry a \"from\": the recording frame(s) it was made from, as project paths (e.g. [\"analysis/frames/gameplay_f_0.1.png\"]); build.py refuses network builds without it, and builds on placeholders take --draft.",
+ "images": [
+  {
+   "name": "bg",
+   "src": "assets/raw/plate.png",
+   "size": [
+    720,
+    1280
+   ],
+   "format": "webp",
+   "quality": 70,
+   "placeholder": {
+    "shape": "plate-td",
+    "color": "#3cc8e0",
+    "path": "#f2dc9b",
+    "pad": "#9aa7b8"
+   }
+  },
+  {
+   "name": "critterA",
+   "src": "assets/raw/critterA.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "blob",
+    "color": "#ff7a4d",
+    "legs": 0
+   }
+  },
+  {
+   "name": "critterB",
+   "src": "assets/raw/critterB.png",
+   "max": 128,
+   "quality": 82,
+   "placeholder": {
+    "shape": "blob",
+    "color": "#ff7a4d",
+    "legs": 1
+   }
+  },
+  {
+   "name": "boss",
+   "src": "assets/raw/boss.png",
+   "max": 300,
+   "quality": 82,
+   "placeholder": {
+    "shape": "blob",
+    "color": "#d8323c",
+    "crown": true
+   }
+  },
+  {
+   "name": "goal",
+   "src": "assets/raw/goal.png",
+   "max": 320,
+   "quality": 82,
+   "placeholder": {
+    "shape": "chest",
+    "color": "#f0a4ff"
+   }
+  },
+  {
+   "name": "helper",
+   "src": "assets/raw/helper.png",
+   "max": 220,
+   "quality": 82,
+   "placeholder": {
+    "shape": "blob",
+    "color": "#9b6bff",
+    "mood": "happy"
+   }
+  },
+  {
+   "name": "helperSad",
+   "src": "assets/raw/helperSad.png",
+   "max": 220,
+   "quality": 82,
+   "placeholder": {
+    "shape": "blob",
+    "color": "#9b6bff",
+    "mood": "sad"
+   }
+  },
+  {
+   "name": "cannon1",
+   "src": "assets/raw/cannon1.png",
+   "max": 200,
+   "quality": 82,
+   "placeholder": {
+    "shape": "tower",
+    "color": "#ff9a3c",
+    "barrel": "front"
+   }
+  },
+  {
+   "name": "cannon2",
+   "src": "assets/raw/cannon2.png",
+   "max": 220,
+   "quality": 82,
+   "placeholder": {
+    "shape": "tower",
+    "color": "#ffd23a",
+    "barrel": "front",
+    "level": 2
+   }
+  },
+  {
+   "name": "cannonUp1",
+   "src": "assets/raw/cannonUp1.png",
+   "max": 200,
+   "quality": 82,
+   "placeholder": {
+    "shape": "tower",
+    "color": "#ff9a3c",
+    "barrel": "up"
+   }
+  },
+  {
+   "name": "cannonUp2",
+   "src": "assets/raw/cannonUp2.png",
+   "max": 220,
+   "quality": 82,
+   "placeholder": {
+    "shape": "tower",
+    "color": "#ffd23a",
+    "barrel": "up",
+    "level": 2
+   }
+  },
+  {
+   "name": "slow1",
+   "src": "assets/raw/slow1.png",
+   "max": 200,
+   "quality": 82,
+   "placeholder": {
+    "shape": "tower",
+    "color": "#7fe0ff",
+    "barrel": "dome"
+   }
+  },
+  {
+   "name": "slow2",
+   "src": "assets/raw/slow2.png",
+   "max": 230,
+   "quality": 82,
+   "placeholder": {
+    "shape": "tower",
+    "color": "#b8f1ff",
+    "barrel": "dome",
+    "level": 2
+   }
+  },
+  {
+   "name": "spike1",
+   "src": "assets/raw/spike1.png",
+   "max": 200,
+   "quality": 82,
+   "placeholder": {
+    "shape": "tower",
+    "color": "#7cff6b",
+    "barrel": "spikes"
+   }
+  },
+  {
+   "name": "spike2",
+   "src": "assets/raw/spike2.png",
+   "max": 230,
+   "quality": 82,
+   "placeholder": {
+    "shape": "tower",
+    "color": "#c6ff6b",
+    "barrel": "spikes",
+    "level": 2
+   }
+  },
+  {
+   "name": "coin",
+   "src": "assets/raw/coin.png",
+   "max": 64,
+   "quality": 85,
+   "placeholder": {
+    "shape": "coin",
+    "color": "#ffd23a"
+   }
+  },
+  {
+   "name": "heart",
+   "src": "assets/raw/heart.png",
+   "max": 64,
+   "quality": 85,
+   "placeholder": {
+    "shape": "heart",
+    "color": "#ff4f6d"
+   }
+  },
+  {
+   "name": "logo",
+   "src": "intake/logo.png",
+   "key": true,
+   "key_tol": 48,
+   "max": 560,
+   "quality": 82,
+   "placeholder": {
+    "shape": "logo",
+    "color": "#0b5261",
+    "text": "GAME NAME"
+   }
+  }
+ ],
+ "sheets": [],
+ "audio": [
+  {
+   "name": "shot",
+   "src": "assets/raw/shot.wav",
+   "trim": true,
+   "max_s": 0.3,
+   "fade_s": 0.08,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "shot"
+   }
+  },
+  {
+   "name": "pop",
+   "src": "assets/raw/pop.wav",
+   "trim": true,
+   "max_s": 0.35,
+   "fade_s": 0.08,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "pop"
+   }
+  },
+  {
+   "name": "build",
+   "src": "assets/raw/build.wav",
+   "trim": true,
+   "max_s": 0.7,
+   "fade_s": 0.15,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "build"
+   }
+  },
+  {
+   "name": "upgrade",
+   "src": "assets/raw/upgrade.wav",
+   "trim": true,
+   "max_s": 1.0,
+   "fade_s": 0.2,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "chime"
+   }
+  },
+  {
+   "name": "boss",
+   "src": "assets/raw/boss.wav",
+   "trim": true,
+   "max_s": 1.5,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "stomp"
+   }
+  },
+  {
+   "name": "hit",
+   "src": "assets/raw/hit.wav",
+   "trim": true,
+   "max_s": 0.45,
+   "fade_s": 0.1,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "thud"
+   }
+  },
+  {
+   "name": "win",
+   "src": "assets/raw/win.wav",
+   "trim": true,
+   "max_s": 2.0,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "boost_db": 12,
+   "placeholder": {
+    "tone": "win"
+   }
+  },
+  {
+   "name": "close",
+   "src": "assets/raw/close.wav",
+   "trim": true,
+   "max_s": 1.5,
+   "fade_s": 0.3,
+   "bitrate": "48k",
+   "placeholder": {
+    "tone": "fail"
+   }
+  },
+  {
+   "name": "music",
+   "src": "assets/raw/music.mp3",
+   "bitrate": "40k",
+   "placeholder": {
+    "tone": "music"
+   }
+  }
+ ],
+ "fonts": [
+  {
+   "name": "font",
+   "src": "assets/raw/hud-font.ttf",
+   "wght": 700,
+   "text": " !%'+-./0123456789:?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  }
+ ]
+}

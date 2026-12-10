@@ -1,0 +1,95 @@
+{
+  "method": "esbuild 0.27.0, bundle+minify, iife, target es2018; minimal hello-world entry per library; measured 2026-12-01",
+  "rows": [
+    {
+      "name": "vanilla",
+      "raw": 330,
+      "gzip": 244,
+      "brotli": 191
+    },
+    {
+      "name": "pixi",
+      "raw": 589686,
+      "gzip": 173120,
+      "brotli": 141863
+    },
+    {
+      "name": "pixi-optimized",
+      "raw": 493090,
+      "gzip": 144986,
+      "brotli": 121489
+    },
+    {
+      "name": "pixi-gsap",
+      "raw": 565451,
+      "gzip": 173437,
+      "brotli": 146796
+    },
+    {
+      "name": "phaser3",
+      "raw": 1216062,
+      "gzip": 331998,
+      "brotli": 265751
+    },
+    {
+      "name": "phaser",
+      "raw": 1395622,
+      "gzip": 371187,
+      "brotli": 297413
+    },
+    {
+      "name": "three",
+      "raw": 534050,
+      "gzip": 134603,
+      "brotli": 110489
+    },
+    {
+      "name": "three-gltf",
+      "raw": 623646,
+      "gzip": 158308,
+      "brotli": 129902
+    },
+    {
+      "name": "three-meshopt",
+      "raw": 650147,
+      "gzip": 165760,
+      "brotli": 135927
+    },
+    {
+      "name": "babylon",
+      "raw": 1648721,
+      "gzip": 395019,
+      "brotli": 302353
+    },
+    {
+      "name": "playcanvas",
+      "raw": 2195205,
+      "gzip": 573990,
+      "brotli": 442683
+    },
+    {
+      "name": "playcanvas-optimized",
+      "raw": 1165253,
+      "gzip": 308190,
+      "brotli": 235646
+    },
+    {
+      "name": "gsap",
+      "raw": 72208,
+      "gzip": 28533,
+      "brotli": 25680
+    },
+    {
+      "name": "lottie",
+      "raw": 309225,
+      "gzip": 79086,
+      "brotli": 65957
+    },
+    {
+      "name": "smoudsdk",
+      "raw": 9879,
+      "gzip": 3403,
+      "brotli": 3017
+    }
+  ]
+}

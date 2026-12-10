@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Tile Match - concept</title>
+<style>
+html,body{margin:0;height:100%;background:#1d2a3a;overflow:hidden;font-family:system-ui,sans-serif;touch-action:none;user-select:none;color:#fff}
+canvas{display:block;width:100%;height:100%}
+#toast{position:fixed;top:12%;left:0;right:0;text-align:center;font-size:22px;font-weight:800;pointer-events:none;text-shadow:0 2px 8px #000}
+#end{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(8,14,24,.88);text-align:center;padding:16px}
+#end.show{display:flex}
+#head{font-size:34px;font-weight:900}
+#stat{font-size:18px;opacity:.9}
+.btn{border:0;border-radius:999px;padding:16px 40px;font-size:22px;font-weight:800;background:#ffc53d;color:#222;cursor:pointer;animation:pulse .9s infinite alternate}
+@keyframes pulse{to{transform:scale(1.07)}}
+#replay{background:none;color:#aab;border:0;font-size:16px;cursor:pointer;padding:8px}
+#mute{position:fixed;top:10px;right:10px;background:#0007;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:16px}
+#hud{position:fixed;top:10px;left:12px;font-size:16px;font-weight:700;opacity:.9}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud"></div>
+<div id="toast"></div>
+<button id="mute">sound on</button>
+<div id="end">
+  <div id="head"></div>
+  <div id="stat"></div>
+  <button class="btn" id="install">INSTALL - play the full game</button>
+  <button id="replay">Replay</button>
+</div>
+<script>
+// CONCEPT PROTOTYPE of the tap-to-slot tile-match loop. Not packaged, no network adapter.
+const CFG={COLS:6,ROWS:6,TYPES:6,BAR:7,CAP:35,IDLE:10,HINT_AFTER:2.5,RESULT_MS:1500,WIN_MATCHES:12};
+const SYM=['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#c77dff','#ff9f43'];
+const SHAPE=['circle','square','tri','diamond','star','hex'];
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W,H,S,hint=null,particles=[],muted=false,ac=null,cell,bx,by,barY,boardRect;
+
+function resize(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  cell=Math.min(W*0.84/CFG.COLS,H*0.46/CFG.ROWS);bx=(W-CFG.COLS*cell)/2;by=H*0.14;barY=H*0.78;}
+addEventListener('resize',resize);
+
+function beep(f){if(muted)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.15);
+  o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.16)}catch(e){}}
+
+function reset(){
+  // 6 types x 6 = 36 tiles; every type count is a multiple of 3, so the board always clears
+  const pool=[];for(let t=0;t<CFG.TYPES;t++)for(let k=0;k<CFG.COLS;k++)pool.push(t);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  S={tiles:pool.map((t,i)=>({t,x:i%CFG.COLS,y:Math.floor(i/CFG.COLS),gone:false})),bar:[],score:0,matches:0,
+     time:0,idle:0,phase:'wait',placed:0};
+  hint=null;particles=[];document.getElementById('end').classList.remove('show');document.getElementById('toast').textContent='';
+}
+function showToast(t){const el=document.getElementById('toast');el.textContent=t;clearTimeout(showToast.t);
+  showToast.t=setTimeout(()=>el.textContent='',900)}
+function burst(x,y,color,n){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*380,vy:(Math.random()-.8)*380,life:.6,color})}
+
+function tileCenter(t){return{x:bx+(t.x+.5)*cell,y:by+(t.y+.5)*cell}}
+function barSlot(i){const slot=Math.min(cell*1.05,(W*0.92)/CFG.BAR);const total=slot*CFG.BAR;const sx=(W-total)/2;
+  return{x:sx+(i+.5)*slot,y:barY,s:slot}}
+
+function tap(t){
+  if(t.gone)return;
+  t.gone=true;S.placed++;hint=null;beep(520);
+  // insert into bar grouped by type
+  let at=S.bar.length;for(let i=S.bar.length-1;i>=0;i--){if(S.bar[i].t===t.t){at=i+1;break}}
+  S.bar.splice(at,0,{t:t.t});
+  // clear any 3 of a kind
+  const cnt=S.bar.filter(b=>b.t===t.t).length;
+  if(cnt>=3){
+    const bi=S.bar.map((b,i)=>b.t===t.t?i:-1).filter(i=>i>=0);
+    bi.forEach(i=>{const p=barSlot(i);burst(p.x,p.y,SYM[t.t],4)});
+    S.bar=S.bar.filter(b=>b.t!==t.t);S.matches++;S.score+=30*(S.matches);
+    showToast('Match! +'+30*S.matches);beep(880);
+    if(S.matches>=CFG.WIN_MATCHES||S.tiles.every(x=>x.gone))return finish('win');
+  }
+  if(S.bar.length>=CFG.BAR)return finish('full');
+}
+function finish(o){
+  if(S.phase==='result'||S.phase==='end')return;
+  S.phase='result';S.outcome=o;hint=null;
+  const left=S.tiles.filter(t=>!t.gone).length;let line;
+  if(o==='win')line='Board cleared! Next: the frozen level';
+  else if(o==='full')line=left<=6?'Bar full. Only '+left+' tiles were left':'Bar full with '+left+' tiles left';
+  else if(o==='cap')line="Time's up: "+S.matches+' matches';
+  else line='Still there? '+S.matches+' matches';
+  showToast(line);setTimeout(()=>showEnd(o),CFG.RESULT_MS);
+}
+function showEnd(o){S.phase='end';
+  document.getElementById('head').textContent={win:'BOARD CLEARED',full:'BAR FULL',cap:"TIME'S UP",idle:'STILL THERE?'}[o];
+  document.getElementById('stat').textContent=S.placed===0?'':'Matches '+S.matches+'  ·  Score '+S.score;
+  document.getElementById('end').classList.add('show');}
+
+function bestTile(){
+  // a tile of a type already in the bar, else any free tile
+  for(const b of S.bar){const t=S.tiles.find(x=>!x.gone&&x.t===b.t);if(t)return t}
+  return S.tiles.find(x=>!x.gone)||null;
+}
+
+cv.addEventListener('pointerdown',e=>{
+  if(S.phase==='result'||S.phase==='end')return;
+  if(S.phase==='wait')S.phase='play';
+  S.idle=0;hint=null;
+  const rx=e.clientX,ry=e.clientY;
+  for(const t of S.tiles){if(t.gone)continue;const c=tileCenter(t);
+    if(Math.abs(rx-c.x)<cell/2&&Math.abs(ry-c.y)<cell/2){tap(t);return}}
+});
+
+document.getElementById('mute').onclick=e=>{muted=!muted;e.target.textContent=muted?'sound off':'sound on'};
+document.getElementById('replay').onclick=()=>reset();
+document.getElementById('install').onclick=()=>console.log('install() - concept stub');
+
+function drawSym(t,x,y,r){
+  ctx.fillStyle=SYM[t];ctx.beginPath();
+  switch(SHAPE[t]){
+    case 'circle':ctx.arc(x,y,r,0,Math.PI*2);break;
+    case 'square':ctx.rect(x-r*.8,y-r*.8,r*1.6,r*1.6);break;
+    case 'tri':ctx.moveTo(x,y-r);ctx.lineTo(x+r,y+r*.8);ctx.lineTo(x-r,y+r*.8);ctx.closePath();break;
+    case 'diamond':ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();break;
+    case 'star':for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath();break;
+    case 'hex':for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}ctx.closePath();break;
+  }
+  ctx.fill();
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2b4159');g.addColorStop(1,'#132030');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // board well
+  ctx.fillStyle='rgba(255,255,255,.06)';ctx.beginPath();ctx.roundRect(bx-8,by-8,CFG.COLS*cell+16,CFG.ROWS*cell+16,16);ctx.fill();
+  for(const t of S.tiles){if(t.gone)continue;const c=tileCenter(t);
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.beginPath();ctx.roundRect(c.x-cell/2+3,c.y-cell/2+3,cell-6,cell-6,cell*.2);ctx.fill();
+    drawSym(t.t,c.x,c.y,cell*.3);}
+  // bar
+  const total=Math.min(cell*1.05,(W*0.92)/CFG.BAR)*CFG.BAR,sx=(W-total)/2,slot=total/CFG.BAR;
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.roundRect(sx-6,barY-slot/2-6,total+12,slot+12,16);ctx.fill();
+  for(let i=0;i<CFG.BAR;i++){const p=barSlot(i);
+    ctx.fillStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.roundRect(p.x-slot/2+3,barY-slot/2+3,slot-6,slot-6,slot*.2);ctx.fill();
+    if(S.bar[i])drawSym(S.bar[i].t,p.x,barY,slot*.3);}
+  // hint: a tile of a type already in the bar, with a pulsing ring
+  const showHint=S.phase==='wait'||(S.phase==='play'&&S.idle>CFG.HINT_AFTER);
+  if(showHint&&S.phase!=='result'){
+    if(!hint)hint=bestTile();
+    if(hint){const c=tileCenter(hint);const pulse=(performance.now()/1000%1.2)/1.2;
+      const hx=c.x,hy=c.y-cell*.15-pulse*cell*.3;
+      ctx.strokeStyle='rgba(255,197,61,'+(1-pulse)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(c.x,c.y,cell*.55*(1+pulse*.3),0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(hx,hy,cell*.14,0,Math.PI*2);ctx.fill();}
+  }
+  if(S.phase==='wait'){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='700 '+Math.round(W*0.045)+'px system-ui';
+    ctx.textAlign='center';ctx.fillText('Tap a tile. Get 3 alike.',W/2,H*0.08);}
+  particles.forEach(q=>{ctx.globalAlpha=Math.max(0,q.life/.6);ctx.fillStyle=q.color;ctx.fillRect(q.x,q.y,6,6)});
+  ctx.globalAlpha=1;
+  document.getElementById('hud').textContent='Matches '+S.matches+' / '+CFG.WIN_MATCHES+'  ·  bar '+S.bar.length+'/'+CFG.BAR;
+}
+
+let last=performance.now();
+function frame(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(S.phase==='play'){S.time+=dt;S.idle+=dt;
+    if(S.time>=CFG.CAP)finish('cap');else if(S.idle>CFG.IDLE)finish('idle');}
+  particles.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=600*dt;q.life-=dt});
+  particles=particles.filter(q=>q.life>0);
+  if(S.phase!=='end')draw();
+  requestAnimationFrame(frame);
+}
+resize();reset();requestAnimationFrame(frame);
+</script></body></html>

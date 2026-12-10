@@ -1,0 +1,11 @@
+{
+  "390x844": {
+    "frames": 50,
+    "tier": "high",
+    "calls": 34,
+    "triangles": 112092,
+    "textures": 29,
+    "geometries": 63,
+    "errors": []
+  }
+}
