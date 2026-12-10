@@ -57,20 +57,6 @@ async function boot(): Promise<void> {
   const pedestal = measured('pedestal', () => new Pedestal());
   const egg = measured('egg', () => new Egg(view.renderer, CONFIG.quality[view.tier].marbleSize));
   scene.add(env.root, pedestal.root, egg.root);
-  const fracture = measured('fracture-build', () => new Fracture(egg));
-  const puffs = measured('contact-puffs', () => new ContactPuffs(1));
-  scene.add(puffs.points);
-  const iceFx = measured('ice-fx', () => new IceFx());
-  scene.add(iceFx.points);
-  const vfx = measured('vfx', () => new Vfx(fracture, CONFIG.quality[view.tier].slimeRes));
-  const contact = new Vector3();
-  // Dust from the rim of the egg's base, where the camera can see it.
-  const baseR = egg.profile.r(CONFIG.egg.height * 0.07) + 0.06;
-  egg.onContact = (x, side, power) => {
-    contact.set(x * 0.3, CONFIG.pedestal.seatY + 0.06, 0);
-    puffs.emit(contact, baseR, side, power);
-  };
-
   // Floor reflection: mirrored clones (shared geometry and materials) drawn in the background
   // pass, so they come out blurred like a glossy floor and cost no extra full-resolution pass.
   const mirror = new Group();
@@ -98,6 +84,27 @@ async function boot(): Promise<void> {
   };
   view.onTierChange = applyTier;
   applyTier(view.tier);
+
+  // Start opening-shader compilation as soon as the visible core exists. The constructor work
+  // below (fracture geometry, tools, VFX pools) then overlaps parallel driver compilation instead
+  // of sitting ahead of it on the critical path. compile() enumerates synchronously, so objects
+  // constructed after this point are intentionally absent from the opening batch.
+  const compileStart = performance.now();
+  const openingCompile = view.compileAsync([env.root, mirror]);
+
+  const fracture = measured('fracture-build', () => new Fracture(egg));
+  const puffs = measured('contact-puffs', () => new ContactPuffs(1));
+  scene.add(puffs.points);
+  const iceFx = measured('ice-fx', () => new IceFx());
+  scene.add(iceFx.points);
+  const vfx = measured('vfx', () => new Vfx(fracture, CONFIG.quality[view.tier].slimeRes));
+  const contact = new Vector3();
+  // Dust from the rim of the egg's base, where the camera can see it.
+  const baseR = egg.profile.r(CONFIG.egg.height * 0.07) + 0.06;
+  egg.onContact = (x, side, power) => {
+    contact.set(x * 0.3, CONFIG.pedestal.seatY + 0.06, 0);
+    puffs.emit(contact, baseR, side, power);
+  };
 
   // Tools: real 3D models; the tray shows icons rendered from the same models.
   const tools = measured('tools-build', () => createTools(view.tier === 'high'));
@@ -274,7 +281,9 @@ async function boot(): Promise<void> {
   });
   const programDebug: { afterCompile?: unknown; afterFirst?: unknown; afterDeferred?: unknown } = {};
   (window as unknown as { __programDebug: unknown }).__programDebug = programDebug;
-  await measuredAsync('shader-compile-opening', () => view.compileAsync([env.root, mirror]));
+  (window as unknown as { __compileDebug: () => unknown }).__compileDebug = () => view.lastCompileDebug;
+  await openingCompile;
+  perfBoot.push({ name: 'shader-compile-opening', ms: performance.now() - compileStart, start: compileStart });
   programDebug.afterCompile = programSnapshot();
 
   // The gameplay graph is tiny to construct; do it after the opening batch so the tools are
@@ -292,6 +301,7 @@ async function boot(): Promise<void> {
   let frames = 0;
   let running = true;
   let firstRenderMarked = false;
+  let shadowTimer = 0;
   const frameSamples: number[] = [];
   const updateSamples: number[] = [];
   const renderSamples: number[] = [];
@@ -318,7 +328,7 @@ async function boot(): Promise<void> {
   (window as unknown as { __perfFrame: () => unknown }).__perfFrame = perfFrame;
   const generateIcons = () => measuredAsync('tool-icons-progressive', async () => {
     await renderIcons(view.renderer, scene.environment, toolList, 160, {
-      hdr: view.settings.bloom || view.settings.dof,
+      hdr: true,
       onIcon: (id, url) => {
         const img = tray.querySelector<HTMLImageElement>(`[data-tool="${id}"] img`);
         if (img) img.src = url;
@@ -347,6 +357,14 @@ async function boot(): Promise<void> {
     cam.apply(dt);
     const f1 = performance.now();
     const r = view.renderer;
+    // Egg and tools move continuously, but their shadows are large soft forms. Refreshing the
+    // shadow map at 30 Hz is visually indistinguishable here and halves that render pass.
+    r.shadowMap.autoUpdate = false;
+    shadowTimer -= dt;
+    if (shadowTimer <= 0) {
+      r.shadowMap.needsUpdate = true;
+      shadowTimer = 1 / 30;
+    }
     r.info.autoReset = false;
     r.info.reset();
     if (fit) { r.render(scene, fit.cam); } else { view.render(); }

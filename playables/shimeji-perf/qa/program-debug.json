@@ -2,73 +2,73 @@
   "stages": [
     {
       "name": "renderer",
-      "ms": 14.600000001490116,
-      "start": 118.69999999925494
+      "ms": 66.90000000223517,
+      "start": 152.5
     },
     {
       "name": "lighting+pmrem",
-      "ms": 459.3999999985099,
-      "start": 133.30000000074506
+      "ms": 498,
+      "start": 219.40000000223517
     },
     {
       "name": "environment",
-      "ms": 37.399999998509884,
-      "start": 592.6999999992549
+      "ms": 84.59999999776483,
+      "start": 717.4000000022352
     },
     {
       "name": "pedestal",
-      "ms": 32.100000001490116,
-      "start": 630.0999999977648
+      "ms": 45.80000000074506,
+      "start": 802
     },
     {
       "name": "egg",
-      "ms": 135.19999999925494,
-      "start": 662.1999999992549
+      "ms": 195.69999999925494,
+      "start": 847.8000000007451
     },
     {
       "name": "fracture-build",
-      "ms": 58.19999999925494,
-      "start": 797.3999999985099
+      "ms": 93,
+      "start": 1043.5
     },
     {
       "name": "contact-puffs",
-      "ms": 0.5,
-      "start": 855.6999999992549
+      "ms": 0.19999999925494194,
+      "start": 1136.5
     },
     {
       "name": "ice-fx",
-      "ms": 0.19999999925494194,
-      "start": 856.1999999992549
+      "ms": 0.20000000298023224,
+      "start": 1136.699999999255
     },
     {
       "name": "vfx",
-      "ms": 9.199999999254942,
-      "start": 856.3999999985099
+      "ms": 19.599999997764826,
+      "start": 1136.9000000022352
     },
     {
       "name": "tools-build",
-      "ms": 29.400000002235174,
-      "start": 866.8999999985099
+      "ms": 46.600000001490116,
+      "start": 1158.5
+    },
+    {
+      "name": "shader-compile-opening",
+      "ms": 3368.10000000149,
+      "start": 1338.800000000745
     },
     {
       "name": "game-view",
-      "ms": 1.4000000022351742,
-      "start": 897.5999999977648
-    },
-    {
-      "name": "shader-compile-async",
-      "ms": 2584.300000000745,
-      "start": 984.8999999985099
+      "ms": 4,
+      "start": 4708.900000002235
     },
     {
       "name": "first-frame-render",
-      "ms": 178.10000000149012,
-      "start": 3584.599999997765
+      "ms": 373.1000000014901,
+      "start": 4717.699999999255
     },
     {
       "name": "first-frame-total",
-      "ms": 181.19999999925494,
-      "start": 3581.5
+      "ms": 376.8999999985099,
+      "start": 4713.900000002235
     }
   ],
   "d": {
@@ -99,56 +99,56 @@
       },
       {
         "name": "",
-        "hash": -664106001,
-        "key": "8,9,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 804113106,
+        "key": "8,9,NUM_MIPS,5,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1686030134,
-        "key": "10,11,NUM_MIPS,5,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": -1633959827,
+        "key": "10,11,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8389120,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": 1609558317,
-        "key": "12,13,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8389120,srgb,onBeforeCompile(){}",
+        "hash": -78614369,
+        "key": "8,12,KERNEL_PAIRS,3,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1721314940,
-        "key": "10,14,KERNEL_PAIRS,3,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 487919265,
+        "key": "8,12,KERNEL_PAIRS,5,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1154781306,
-        "key": "10,14,KERNEL_PAIRS,5,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 1054452899,
+        "key": "8,12,KERNEL_PAIRS,7,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -588247672,
-        "key": "10,14,KERNEL_PAIRS,7,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 1620986533,
+        "key": "8,12,KERNEL_PAIRS,9,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -21714038,
-        "key": "10,14,KERNEL_PAIRS,9,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 1775652168,
+        "key": "8,12,KERNEL_PAIRS,11,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1903425277,
-        "key": "10,14,KERNEL_PAIRS,11,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 2008308612,
+        "key": "13,14,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388608,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1886656892,
-        "key": "6,15,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 392877170,
+        "key": "13,15,highp,srgb,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
@@ -231,8 +231,8 @@
       },
       {
         "name": "",
-        "hash": 1318197341,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388752,8519683,srgb,f=>{Object.assign(f.uniforms,i),f.vertexShader=f.vertexShader.replace(\"void main() {\",`varying vec3 vObj;\nattribute vec4 aObj;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvObj = aObj.w > 1.5 ? aObj.xyz : position;`),f.fragmentShader=f.fragmentShader.replace(\"void main() {\",`${ia}\n${A_}\nvoid main() {\n  ShellState st = shellState(vObj);`).replace(\"#include <map_fragment>\",`#include <map_fragment>\n// Rime is white and opaque-ish; thick ice is cold blue glass with the shell faintly beneath.\nvec3 rimeC = mix(vec3(0.80, 0.88, 0.98), vec3(0.97, 0.99, 1.0), st.frostHi);\nvec3 iceC = mix(diffuseColor.rgb * vec3(0.5, 0.7, 0.95) + vec3(0.06, 0.13, 0.24), vec3(0.6, 0.8, 0.98), 0.55);\n// Thin frost is a translucent veil over the marble; it only turns opaque as it thickens.\ndiffuseColor.rgb = mix(diffuseColor.rgb, mix(rimeC, iceC, st.thick), st.frost * mix(0.3, 0.95, smoothstep(0.12, 0.75, st.ice)));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.98, 1.0), st.frostCrack * 0.85);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.04, 0.05), st.soot);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.32, 0.17, 0.1), st.crackEdge * 0.85);`).replace(\"#include <roughnessmap_fragment>\",`#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, mix(0.72, 0.05, st.thick), st.frost);\nroughnessFactor = mix(roughnessFactor, 0.9, st.soot);`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nif (st.frost > 0.0) {\n  // Crystal facets: a faceted normal jitter that catches the light as tiny reflections.\n  vec3 fq = floor(vObj * 26.0);\n  vec3 fj = iceHash(fq) - 0.5;\n  normal = normalize(normal + fj * st.frost * mix(0.5, 0.22, st.thick));\n}`).replace(\"#include <lights_physical_fragment>\",`#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoatRoughness = mix(material.clearcoatRoughness, mix(0.55, 0.015, st.thick), st.frost);\n#endif`).replace(\"#include <emissivemap_fragment>\",`#include <emissivemap_fragment>\ntotalEmissiveRadiance += st.glow;`).replace(\"#include <opaque_fragment>\",`float fr = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${wt.rim.power.toFixed(2)});\noutgoingLight += uRim * fr * (1.0 - st.soot);\noutgoingLight += vec3(0.6, 0.85, 1.0) * fr * st.frost * (0.35 + 0.9 * st.thick);\n#include <opaque_fragment>`)}",
+        "hash": 1386428523,
+        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388752,8519683,srgb,p=>{Object.assign(p.uniforms,r),p.vertexShader=p.vertexShader.replace(\"void main() {\",`varying vec3 vObj;\nattribute vec4 aObj;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvObj = aObj.w > 1.5 ? aObj.xyz : position;`),p.fragmentShader=p.fragmentShader.replace(\"void main() {\",`${ia}\n${E_}\nvoid main() {\n  ShellState st = shellState(vObj);`).replace(\"#include <map_fragment>\",`#include <map_fragment>\n// Rime is white and opaque-ish; thick ice is cold blue glass with the shell faintly beneath.\nvec3 rimeC = mix(vec3(0.80, 0.88, 0.98), vec3(0.97, 0.99, 1.0), st.frostHi);\nvec3 iceC = mix(diffuseColor.rgb * vec3(0.5, 0.7, 0.95) + vec3(0.06, 0.13, 0.24), vec3(0.6, 0.8, 0.98), 0.55);\n// Thin frost is a translucent veil over the marble; it only turns opaque as it thickens.\ndiffuseColor.rgb = mix(diffuseColor.rgb, mix(rimeC, iceC, st.thick), st.frost * mix(0.3, 0.95, smoothstep(0.12, 0.75, st.ice)));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.98, 1.0), st.frostCrack * 0.85);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.04, 0.05), st.soot);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.32, 0.17, 0.1), st.crackEdge * 0.85);`).replace(\"#include <roughnessmap_fragment>\",`#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, mix(0.72, 0.05, st.thick), st.frost);\nroughnessFactor = mix(roughnessFactor, 0.9, st.soot);`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nif (st.frost > 0.0) {\n  // Crystal facets: a faceted normal jitter that catches the light as tiny reflections.\n  vec3 fq = floor(vObj * 26.0);\n  vec3 fj = iceHash(fq) - 0.5;\n  normal = normalize(normal + fj * st.frost * mix(0.5, 0.22, st.thick));\n}`).replace(\"#include <lights_physical_fragment>\",`#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoatRoughness = mix(material.clearcoatRoughness, mix(0.55, 0.015, st.thick), st.frost);\n#endif`).replace(\"#include <emissivemap_fragment>\",`#include <emissivemap_fragment>\ntotalEmissiveRadiance += st.glow;`).replace(\"#include <opaque_fragment>\",`float fr = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${Tt.rim.power.toFixed(2)});\noutgoingLight += uRim * fr * (1.0 - st.soot);\noutgoingLight += vec3(0.6, 0.85, 1.0) * fr * st.frost * (0.35 + 0.9 * st.thick);\n#include <opaque_fragment>`)}",
         "usedTimes": 1
       },
       {
@@ -243,8 +243,8 @@
       },
       {
         "name": "",
-        "hash": -908031405,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388752,8388611,srgb,f=>{Object.assign(f.uniforms,i),f.vertexShader=f.vertexShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvIce = position;\nfloat lump = 0.65 + 0.35 * snoise(position * 2.3) + 0.15 * snoise(position * 6.0);\ntransformed += normal * uEncase * (0.03 + 0.085 * lump);`),f.fragmentShader=f.fragmentShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nnormal = normalize(normal + (vec3(snoise(vIce * 4.0), snoise(vIce * 4.0 + 5.0), snoise(vIce * 4.0 + 9.0))) * 0.12);`).replace(\"#include <opaque_fragment>\",`float fe = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0);\nfloat streak = smoothstep(0.55, 0.95, abs(snoise(vIce * vec3(3.0, 9.0, 3.0))));\ndiffuseColor.a = uEncase * (0.14 + 0.62 * fe + 0.12 * streak);\noutgoingLight += vec3(0.55, 0.82, 1.0) * (fe * 0.55 + streak * 0.12) * uEncase;\n#include <opaque_fragment>`)}",
+        "hash": -575393976,
+        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388752,8388611,srgb,p=>{Object.assign(p.uniforms,r),p.vertexShader=p.vertexShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvIce = position;\nfloat lump = 0.65 + 0.35 * snoise(position * 2.3) + 0.15 * snoise(position * 6.0);\ntransformed += normal * uEncase * (0.03 + 0.085 * lump);`),p.fragmentShader=p.fragmentShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nnormal = normalize(normal + (vec3(snoise(vIce * 4.0), snoise(vIce * 4.0 + 5.0), snoise(vIce * 4.0 + 9.0))) * 0.12);`).replace(\"#include <opaque_fragment>\",`float fe = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0);\nfloat streak = smoothstep(0.55, 0.95, abs(snoise(vIce * vec3(3.0, 9.0, 3.0))));\ndiffuseColor.a = uEncase * (0.14 + 0.62 * fe + 0.12 * streak);\noutgoingLight += vec3(0.55, 0.82, 1.0) * (fe * 0.55 + streak * 0.12) * uEncase;\n#include <opaque_fragment>`)}",
         "usedTimes": 1
       },
       {
@@ -275,19 +275,19 @@
         "name": "",
         "hash": 231336954,
         "key": "physical,STANDARD,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388624,8520707,srgb,onBeforeCompile(){}",
-        "usedTimes": 14
+        "usedTimes": 7
       },
       {
         "name": "",
         "hash": 850112224,
         "key": "physical,STANDARD,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388627,8522755,srgb,onBeforeCompile(){}",
-        "usedTimes": 2
+        "usedTimes": 1
       },
       {
         "name": "",
         "hash": -987154345,
         "key": "physical,STANDARD,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388627,8520707,srgb,onBeforeCompile(){}",
-        "usedTimes": 2
+        "usedTimes": 1
       },
       {
         "name": "",
@@ -311,7 +311,7 @@
         "name": "",
         "hash": -149845160,
         "key": "physical,STANDARD,,highp,srgb-linear,301,true,5,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388624,8520707,srgb,onBeforeCompile(){}",
-        "usedTimes": 2
+        "usedTimes": 1
       },
       {
         "name": "",
@@ -327,20 +327,20 @@
       },
       {
         "name": "",
-        "hash": -1990940326,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8520707,srgb,f=>{Object.assign(f.uniforms,i),f.vertexShader=f.vertexShader.replace(\"void main() {\",`varying vec3 vObj;\nattribute vec4 aObj;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvObj = aObj.w > 1.5 ? aObj.xyz : position;`),f.fragmentShader=f.fragmentShader.replace(\"void main() {\",`${ia}\n${A_}\nvoid main() {\n  ShellState st = shellState(vObj);`).replace(\"#include <map_fragment>\",`#include <map_fragment>\n// Rime is white and opaque-ish; thick ice is cold blue glass with the shell faintly beneath.\nvec3 rimeC = mix(vec3(0.80, 0.88, 0.98), vec3(0.97, 0.99, 1.0), st.frostHi);\nvec3 iceC = mix(diffuseColor.rgb * vec3(0.5, 0.7, 0.95) + vec3(0.06, 0.13, 0.24), vec3(0.6, 0.8, 0.98), 0.55);\n// Thin frost is a translucent veil over the marble; it only turns opaque as it thickens.\ndiffuseColor.rgb = mix(diffuseColor.rgb, mix(rimeC, iceC, st.thick), st.frost * mix(0.3, 0.95, smoothstep(0.12, 0.75, st.ice)));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.98, 1.0), st.frostCrack * 0.85);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.04, 0.05), st.soot);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.32, 0.17, 0.1), st.crackEdge * 0.85);`).replace(\"#include <roughnessmap_fragment>\",`#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, mix(0.72, 0.05, st.thick), st.frost);\nroughnessFactor = mix(roughnessFactor, 0.9, st.soot);`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nif (st.frost > 0.0) {\n  // Crystal facets: a faceted normal jitter that catches the light as tiny reflections.\n  vec3 fq = floor(vObj * 26.0);\n  vec3 fj = iceHash(fq) - 0.5;\n  normal = normalize(normal + fj * st.frost * mix(0.5, 0.22, st.thick));\n}`).replace(\"#include <lights_physical_fragment>\",`#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoatRoughness = mix(material.clearcoatRoughness, mix(0.55, 0.015, st.thick), st.frost);\n#endif`).replace(\"#include <emissivemap_fragment>\",`#include <emissivemap_fragment>\ntotalEmissiveRadiance += st.glow;`).replace(\"#include <opaque_fragment>\",`float fr = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${wt.rim.power.toFixed(2)});\noutgoingLight += uRim * fr * (1.0 - st.soot);\noutgoingLight += vec3(0.6, 0.85, 1.0) * fr * st.frost * (0.35 + 0.9 * st.thick);\n#include <opaque_fragment>`)}",
+        "hash": -1922709144,
+        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8520707,srgb,p=>{Object.assign(p.uniforms,r),p.vertexShader=p.vertexShader.replace(\"void main() {\",`varying vec3 vObj;\nattribute vec4 aObj;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvObj = aObj.w > 1.5 ? aObj.xyz : position;`),p.fragmentShader=p.fragmentShader.replace(\"void main() {\",`${ia}\n${E_}\nvoid main() {\n  ShellState st = shellState(vObj);`).replace(\"#include <map_fragment>\",`#include <map_fragment>\n// Rime is white and opaque-ish; thick ice is cold blue glass with the shell faintly beneath.\nvec3 rimeC = mix(vec3(0.80, 0.88, 0.98), vec3(0.97, 0.99, 1.0), st.frostHi);\nvec3 iceC = mix(diffuseColor.rgb * vec3(0.5, 0.7, 0.95) + vec3(0.06, 0.13, 0.24), vec3(0.6, 0.8, 0.98), 0.55);\n// Thin frost is a translucent veil over the marble; it only turns opaque as it thickens.\ndiffuseColor.rgb = mix(diffuseColor.rgb, mix(rimeC, iceC, st.thick), st.frost * mix(0.3, 0.95, smoothstep(0.12, 0.75, st.ice)));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.98, 1.0), st.frostCrack * 0.85);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.04, 0.05), st.soot);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.32, 0.17, 0.1), st.crackEdge * 0.85);`).replace(\"#include <roughnessmap_fragment>\",`#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, mix(0.72, 0.05, st.thick), st.frost);\nroughnessFactor = mix(roughnessFactor, 0.9, st.soot);`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nif (st.frost > 0.0) {\n  // Crystal facets: a faceted normal jitter that catches the light as tiny reflections.\n  vec3 fq = floor(vObj * 26.0);\n  vec3 fj = iceHash(fq) - 0.5;\n  normal = normalize(normal + fj * st.frost * mix(0.5, 0.22, st.thick));\n}`).replace(\"#include <lights_physical_fragment>\",`#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoatRoughness = mix(material.clearcoatRoughness, mix(0.55, 0.015, st.thick), st.frost);\n#endif`).replace(\"#include <emissivemap_fragment>\",`#include <emissivemap_fragment>\ntotalEmissiveRadiance += st.glow;`).replace(\"#include <opaque_fragment>\",`float fr = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${Tt.rim.power.toFixed(2)});\noutgoingLight += uRim * fr * (1.0 - st.soot);\noutgoingLight += vec3(0.6, 0.85, 1.0) * fr * st.frost * (0.35 + 0.9 * st.thick);\n#include <opaque_fragment>`)}",
         "usedTimes": 1
       },
       {
         "name": "",
         "hash": 271429415,
         "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8520707,srgb,onBeforeCompile(){}",
-        "usedTimes": 5
+        "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1289862790,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8389635,srgb,f=>{Object.assign(f.uniforms,i),f.vertexShader=f.vertexShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvIce = position;\nfloat lump = 0.65 + 0.35 * snoise(position * 2.3) + 0.15 * snoise(position * 6.0);\ntransformed += normal * uEncase * (0.03 + 0.085 * lump);`),f.fragmentShader=f.fragmentShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nnormal = normalize(normal + (vec3(snoise(vIce * 4.0), snoise(vIce * 4.0 + 5.0), snoise(vIce * 4.0 + 9.0))) * 0.12);`).replace(\"#include <opaque_fragment>\",`float fe = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0);\nfloat streak = smoothstep(0.55, 0.95, abs(snoise(vIce * vec3(3.0, 9.0, 3.0))));\ndiffuseColor.a = uEncase * (0.14 + 0.62 * fe + 0.12 * streak);\noutgoingLight += vec3(0.55, 0.82, 1.0) * (fe * 0.55 + streak * 0.12) * uEncase;\n#include <opaque_fragment>`)}",
+        "hash": -957225361,
+        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8389635,srgb,p=>{Object.assign(p.uniforms,r),p.vertexShader=p.vertexShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvIce = position;\nfloat lump = 0.65 + 0.35 * snoise(position * 2.3) + 0.15 * snoise(position * 6.0);\ntransformed += normal * uEncase * (0.03 + 0.085 * lump);`),p.fragmentShader=p.fragmentShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nnormal = normalize(normal + (vec3(snoise(vIce * 4.0), snoise(vIce * 4.0 + 5.0), snoise(vIce * 4.0 + 9.0))) * 0.12);`).replace(\"#include <opaque_fragment>\",`float fe = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0);\nfloat streak = smoothstep(0.55, 0.95, abs(snoise(vIce * vec3(3.0, 9.0, 3.0))));\ndiffuseColor.a = uEncase * (0.14 + 0.62 * fe + 0.12 * streak);\noutgoingLight += vec3(0.55, 0.82, 1.0) * (fe * 0.55 + streak * 0.12) * uEncase;\n#include <opaque_fragment>`)}",
         "usedTimes": 1
       },
       {
@@ -353,84 +353,6 @@
         "name": "",
         "hash": -200414015,
         "key": "24,25,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,8389633,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 1101652461,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8520707,srgb,i=>{i.fragmentShader=i.fragmentShader.replace(\"#include <emissivemap_fragment>\",`#include <emissivemap_fragment>\nfloat slimeF = 1.0 - abs(dot(normal, normalize(vViewPosition)));\n// Thick core: deeper, more saturated green; thin edges: light passing through.\ndiffuseColor.rgb *= mix(0.55, 1.05, slimeF);\ntotalEmissiveRadiance += vec3(0.42, 0.95, 0.12) * pow(slimeF, 2.2) * 0.75;`)}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": -317411764,
-        "key": "26,27,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388608,8391681,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 853060417,
-        "key": "28,29,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,8389633,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 394881899,
-        "key": "28,30,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,8389633,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 1740636106,
-        "key": "28,31,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,8389633,srgb,onBeforeCompile(){}",
-        "usedTimes": 2
-      },
-      {
-        "name": "",
-        "hash": -1978756411,
-        "key": "26,32,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,8391681,srgb,onBeforeCompile(){}",
-        "usedTimes": 3
-      },
-      {
-        "name": "",
-        "hash": -993947563,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8520707,srgb,r=>{r.uniforms.uRimC={value:i},r.fragmentShader=r.fragmentShader.replace(\"void main() {\",`uniform vec3 uRimC;\nvoid main() {`).replace(\"#include <opaque_fragment>\",`outgoingLight += uRimC * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${n.toFixed(2)});\n#include <opaque_fragment>`)}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": -875054038,
-        "key": "sprite,highp,srgb-linear,false,false,,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,8389635,srgb,onBeforeCompile(){}",
-        "usedTimes": 3
-      },
-      {
-        "name": "",
-        "hash": 1960536249,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388624,8588291,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 1253297208,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8389648,8588291,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 323153505,
-        "key": "physical,STANDARD,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388624,8389635,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 1348645504,
-        "key": "physical,STANDARD,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388625,8389635,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 538982281,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8553475,srgb,r=>{r.uniforms.uRimC={value:i},r.fragmentShader=r.fragmentShader.replace(\"void main() {\",`uniform vec3 uRimC;\nvoid main() {`).replace(\"#include <opaque_fragment>\",`outgoingLight += uRimC * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${n.toFixed(2)});\n#include <opaque_fragment>`)}",
         "usedTimes": 1
       }
     ],
@@ -461,56 +383,56 @@
       },
       {
         "name": "",
-        "hash": -664106001,
-        "key": "8,9,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 804113106,
+        "key": "8,9,NUM_MIPS,5,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1686030134,
-        "key": "10,11,NUM_MIPS,5,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": -1633959827,
+        "key": "10,11,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8389120,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": 1609558317,
-        "key": "12,13,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8389120,srgb,onBeforeCompile(){}",
+        "hash": -78614369,
+        "key": "8,12,KERNEL_PAIRS,3,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1721314940,
-        "key": "10,14,KERNEL_PAIRS,3,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 487919265,
+        "key": "8,12,KERNEL_PAIRS,5,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1154781306,
-        "key": "10,14,KERNEL_PAIRS,5,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 1054452899,
+        "key": "8,12,KERNEL_PAIRS,7,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -588247672,
-        "key": "10,14,KERNEL_PAIRS,7,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 1620986533,
+        "key": "8,12,KERNEL_PAIRS,9,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -21714038,
-        "key": "10,14,KERNEL_PAIRS,9,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 1775652168,
+        "key": "8,12,KERNEL_PAIRS,11,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1903425277,
-        "key": "10,14,KERNEL_PAIRS,11,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 2008308612,
+        "key": "13,14,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388608,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1886656892,
-        "key": "6,15,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
+        "hash": 392877170,
+        "key": "13,15,highp,srgb,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
@@ -593,8 +515,8 @@
       },
       {
         "name": "",
-        "hash": 1318197341,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388752,8519683,srgb,f=>{Object.assign(f.uniforms,i),f.vertexShader=f.vertexShader.replace(\"void main() {\",`varying vec3 vObj;\nattribute vec4 aObj;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvObj = aObj.w > 1.5 ? aObj.xyz : position;`),f.fragmentShader=f.fragmentShader.replace(\"void main() {\",`${ia}\n${A_}\nvoid main() {\n  ShellState st = shellState(vObj);`).replace(\"#include <map_fragment>\",`#include <map_fragment>\n// Rime is white and opaque-ish; thick ice is cold blue glass with the shell faintly beneath.\nvec3 rimeC = mix(vec3(0.80, 0.88, 0.98), vec3(0.97, 0.99, 1.0), st.frostHi);\nvec3 iceC = mix(diffuseColor.rgb * vec3(0.5, 0.7, 0.95) + vec3(0.06, 0.13, 0.24), vec3(0.6, 0.8, 0.98), 0.55);\n// Thin frost is a translucent veil over the marble; it only turns opaque as it thickens.\ndiffuseColor.rgb = mix(diffuseColor.rgb, mix(rimeC, iceC, st.thick), st.frost * mix(0.3, 0.95, smoothstep(0.12, 0.75, st.ice)));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.98, 1.0), st.frostCrack * 0.85);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.04, 0.05), st.soot);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.32, 0.17, 0.1), st.crackEdge * 0.85);`).replace(\"#include <roughnessmap_fragment>\",`#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, mix(0.72, 0.05, st.thick), st.frost);\nroughnessFactor = mix(roughnessFactor, 0.9, st.soot);`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nif (st.frost > 0.0) {\n  // Crystal facets: a faceted normal jitter that catches the light as tiny reflections.\n  vec3 fq = floor(vObj * 26.0);\n  vec3 fj = iceHash(fq) - 0.5;\n  normal = normalize(normal + fj * st.frost * mix(0.5, 0.22, st.thick));\n}`).replace(\"#include <lights_physical_fragment>\",`#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoatRoughness = mix(material.clearcoatRoughness, mix(0.55, 0.015, st.thick), st.frost);\n#endif`).replace(\"#include <emissivemap_fragment>\",`#include <emissivemap_fragment>\ntotalEmissiveRadiance += st.glow;`).replace(\"#include <opaque_fragment>\",`float fr = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${wt.rim.power.toFixed(2)});\noutgoingLight += uRim * fr * (1.0 - st.soot);\noutgoingLight += vec3(0.6, 0.85, 1.0) * fr * st.frost * (0.35 + 0.9 * st.thick);\n#include <opaque_fragment>`)}",
+        "hash": 1386428523,
+        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388752,8519683,srgb,p=>{Object.assign(p.uniforms,r),p.vertexShader=p.vertexShader.replace(\"void main() {\",`varying vec3 vObj;\nattribute vec4 aObj;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvObj = aObj.w > 1.5 ? aObj.xyz : position;`),p.fragmentShader=p.fragmentShader.replace(\"void main() {\",`${ia}\n${E_}\nvoid main() {\n  ShellState st = shellState(vObj);`).replace(\"#include <map_fragment>\",`#include <map_fragment>\n// Rime is white and opaque-ish; thick ice is cold blue glass with the shell faintly beneath.\nvec3 rimeC = mix(vec3(0.80, 0.88, 0.98), vec3(0.97, 0.99, 1.0), st.frostHi);\nvec3 iceC = mix(diffuseColor.rgb * vec3(0.5, 0.7, 0.95) + vec3(0.06, 0.13, 0.24), vec3(0.6, 0.8, 0.98), 0.55);\n// Thin frost is a translucent veil over the marble; it only turns opaque as it thickens.\ndiffuseColor.rgb = mix(diffuseColor.rgb, mix(rimeC, iceC, st.thick), st.frost * mix(0.3, 0.95, smoothstep(0.12, 0.75, st.ice)));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.98, 1.0), st.frostCrack * 0.85);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.04, 0.05), st.soot);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.32, 0.17, 0.1), st.crackEdge * 0.85);`).replace(\"#include <roughnessmap_fragment>\",`#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, mix(0.72, 0.05, st.thick), st.frost);\nroughnessFactor = mix(roughnessFactor, 0.9, st.soot);`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nif (st.frost > 0.0) {\n  // Crystal facets: a faceted normal jitter that catches the light as tiny reflections.\n  vec3 fq = floor(vObj * 26.0);\n  vec3 fj = iceHash(fq) - 0.5;\n  normal = normalize(normal + fj * st.frost * mix(0.5, 0.22, st.thick));\n}`).replace(\"#include <lights_physical_fragment>\",`#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoatRoughness = mix(material.clearcoatRoughness, mix(0.55, 0.015, st.thick), st.frost);\n#endif`).replace(\"#include <emissivemap_fragment>\",`#include <emissivemap_fragment>\ntotalEmissiveRadiance += st.glow;`).replace(\"#include <opaque_fragment>\",`float fr = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${Tt.rim.power.toFixed(2)});\noutgoingLight += uRim * fr * (1.0 - st.soot);\noutgoingLight += vec3(0.6, 0.85, 1.0) * fr * st.frost * (0.35 + 0.9 * st.thick);\n#include <opaque_fragment>`)}",
         "usedTimes": 1
       },
       {
@@ -605,8 +527,8 @@
       },
       {
         "name": "",
-        "hash": -908031405,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388752,8388611,srgb,f=>{Object.assign(f.uniforms,i),f.vertexShader=f.vertexShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvIce = position;\nfloat lump = 0.65 + 0.35 * snoise(position * 2.3) + 0.15 * snoise(position * 6.0);\ntransformed += normal * uEncase * (0.03 + 0.085 * lump);`),f.fragmentShader=f.fragmentShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nnormal = normalize(normal + (vec3(snoise(vIce * 4.0), snoise(vIce * 4.0 + 5.0), snoise(vIce * 4.0 + 9.0))) * 0.12);`).replace(\"#include <opaque_fragment>\",`float fe = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0);\nfloat streak = smoothstep(0.55, 0.95, abs(snoise(vIce * vec3(3.0, 9.0, 3.0))));\ndiffuseColor.a = uEncase * (0.14 + 0.62 * fe + 0.12 * streak);\noutgoingLight += vec3(0.55, 0.82, 1.0) * (fe * 0.55 + streak * 0.12) * uEncase;\n#include <opaque_fragment>`)}",
+        "hash": -575393976,
+        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388752,8388611,srgb,p=>{Object.assign(p.uniforms,r),p.vertexShader=p.vertexShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvIce = position;\nfloat lump = 0.65 + 0.35 * snoise(position * 2.3) + 0.15 * snoise(position * 6.0);\ntransformed += normal * uEncase * (0.03 + 0.085 * lump);`),p.fragmentShader=p.fragmentShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nnormal = normalize(normal + (vec3(snoise(vIce * 4.0), snoise(vIce * 4.0 + 5.0), snoise(vIce * 4.0 + 9.0))) * 0.12);`).replace(\"#include <opaque_fragment>\",`float fe = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0);\nfloat streak = smoothstep(0.55, 0.95, abs(snoise(vIce * vec3(3.0, 9.0, 3.0))));\ndiffuseColor.a = uEncase * (0.14 + 0.62 * fe + 0.12 * streak);\noutgoingLight += vec3(0.55, 0.82, 1.0) * (fe * 0.55 + streak * 0.12) * uEncase;\n#include <opaque_fragment>`)}",
         "usedTimes": 1
       },
       {
@@ -637,7 +559,7 @@
         "name": "",
         "hash": 231336954,
         "key": "physical,STANDARD,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388624,8520707,srgb,onBeforeCompile(){}",
-        "usedTimes": 14
+        "usedTimes": 7
       },
       {
         "name": "",
@@ -649,7 +571,7 @@
         "name": "",
         "hash": -987154345,
         "key": "physical,STANDARD,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388627,8520707,srgb,onBeforeCompile(){}",
-        "usedTimes": 2
+        "usedTimes": 1
       },
       {
         "name": "",
@@ -673,7 +595,7 @@
         "name": "",
         "hash": -149845160,
         "key": "physical,STANDARD,,highp,srgb-linear,301,true,5,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388624,8520707,srgb,onBeforeCompile(){}",
-        "usedTimes": 2
+        "usedTimes": 1
       },
       {
         "name": "",
@@ -689,20 +611,20 @@
       },
       {
         "name": "",
-        "hash": -1990940326,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8520707,srgb,f=>{Object.assign(f.uniforms,i),f.vertexShader=f.vertexShader.replace(\"void main() {\",`varying vec3 vObj;\nattribute vec4 aObj;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvObj = aObj.w > 1.5 ? aObj.xyz : position;`),f.fragmentShader=f.fragmentShader.replace(\"void main() {\",`${ia}\n${A_}\nvoid main() {\n  ShellState st = shellState(vObj);`).replace(\"#include <map_fragment>\",`#include <map_fragment>\n// Rime is white and opaque-ish; thick ice is cold blue glass with the shell faintly beneath.\nvec3 rimeC = mix(vec3(0.80, 0.88, 0.98), vec3(0.97, 0.99, 1.0), st.frostHi);\nvec3 iceC = mix(diffuseColor.rgb * vec3(0.5, 0.7, 0.95) + vec3(0.06, 0.13, 0.24), vec3(0.6, 0.8, 0.98), 0.55);\n// Thin frost is a translucent veil over the marble; it only turns opaque as it thickens.\ndiffuseColor.rgb = mix(diffuseColor.rgb, mix(rimeC, iceC, st.thick), st.frost * mix(0.3, 0.95, smoothstep(0.12, 0.75, st.ice)));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.98, 1.0), st.frostCrack * 0.85);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.04, 0.05), st.soot);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.32, 0.17, 0.1), st.crackEdge * 0.85);`).replace(\"#include <roughnessmap_fragment>\",`#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, mix(0.72, 0.05, st.thick), st.frost);\nroughnessFactor = mix(roughnessFactor, 0.9, st.soot);`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nif (st.frost > 0.0) {\n  // Crystal facets: a faceted normal jitter that catches the light as tiny reflections.\n  vec3 fq = floor(vObj * 26.0);\n  vec3 fj = iceHash(fq) - 0.5;\n  normal = normalize(normal + fj * st.frost * mix(0.5, 0.22, st.thick));\n}`).replace(\"#include <lights_physical_fragment>\",`#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoatRoughness = mix(material.clearcoatRoughness, mix(0.55, 0.015, st.thick), st.frost);\n#endif`).replace(\"#include <emissivemap_fragment>\",`#include <emissivemap_fragment>\ntotalEmissiveRadiance += st.glow;`).replace(\"#include <opaque_fragment>\",`float fr = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${wt.rim.power.toFixed(2)});\noutgoingLight += uRim * fr * (1.0 - st.soot);\noutgoingLight += vec3(0.6, 0.85, 1.0) * fr * st.frost * (0.35 + 0.9 * st.thick);\n#include <opaque_fragment>`)}",
+        "hash": -1922709144,
+        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8520707,srgb,p=>{Object.assign(p.uniforms,r),p.vertexShader=p.vertexShader.replace(\"void main() {\",`varying vec3 vObj;\nattribute vec4 aObj;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvObj = aObj.w > 1.5 ? aObj.xyz : position;`),p.fragmentShader=p.fragmentShader.replace(\"void main() {\",`${ia}\n${E_}\nvoid main() {\n  ShellState st = shellState(vObj);`).replace(\"#include <map_fragment>\",`#include <map_fragment>\n// Rime is white and opaque-ish; thick ice is cold blue glass with the shell faintly beneath.\nvec3 rimeC = mix(vec3(0.80, 0.88, 0.98), vec3(0.97, 0.99, 1.0), st.frostHi);\nvec3 iceC = mix(diffuseColor.rgb * vec3(0.5, 0.7, 0.95) + vec3(0.06, 0.13, 0.24), vec3(0.6, 0.8, 0.98), 0.55);\n// Thin frost is a translucent veil over the marble; it only turns opaque as it thickens.\ndiffuseColor.rgb = mix(diffuseColor.rgb, mix(rimeC, iceC, st.thick), st.frost * mix(0.3, 0.95, smoothstep(0.12, 0.75, st.ice)));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.98, 1.0), st.frostCrack * 0.85);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.04, 0.05), st.soot);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.32, 0.17, 0.1), st.crackEdge * 0.85);`).replace(\"#include <roughnessmap_fragment>\",`#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, mix(0.72, 0.05, st.thick), st.frost);\nroughnessFactor = mix(roughnessFactor, 0.9, st.soot);`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nif (st.frost > 0.0) {\n  // Crystal facets: a faceted normal jitter that catches the light as tiny reflections.\n  vec3 fq = floor(vObj * 26.0);\n  vec3 fj = iceHash(fq) - 0.5;\n  normal = normalize(normal + fj * st.frost * mix(0.5, 0.22, st.thick));\n}`).replace(\"#include <lights_physical_fragment>\",`#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoatRoughness = mix(material.clearcoatRoughness, mix(0.55, 0.015, st.thick), st.frost);\n#endif`).replace(\"#include <emissivemap_fragment>\",`#include <emissivemap_fragment>\ntotalEmissiveRadiance += st.glow;`).replace(\"#include <opaque_fragment>\",`float fr = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${Tt.rim.power.toFixed(2)});\noutgoingLight += uRim * fr * (1.0 - st.soot);\noutgoingLight += vec3(0.6, 0.85, 1.0) * fr * st.frost * (0.35 + 0.9 * st.thick);\n#include <opaque_fragment>`)}",
         "usedTimes": 1
       },
       {
         "name": "",
         "hash": 271429415,
         "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8520707,srgb,onBeforeCompile(){}",
-        "usedTimes": 5
+        "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -1289862790,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8389635,srgb,f=>{Object.assign(f.uniforms,i),f.vertexShader=f.vertexShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvIce = position;\nfloat lump = 0.65 + 0.35 * snoise(position * 2.3) + 0.15 * snoise(position * 6.0);\ntransformed += normal * uEncase * (0.03 + 0.085 * lump);`),f.fragmentShader=f.fragmentShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nnormal = normalize(normal + (vec3(snoise(vIce * 4.0), snoise(vIce * 4.0 + 5.0), snoise(vIce * 4.0 + 9.0))) * 0.12);`).replace(\"#include <opaque_fragment>\",`float fe = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0);\nfloat streak = smoothstep(0.55, 0.95, abs(snoise(vIce * vec3(3.0, 9.0, 3.0))));\ndiffuseColor.a = uEncase * (0.14 + 0.62 * fe + 0.12 * streak);\noutgoingLight += vec3(0.55, 0.82, 1.0) * (fe * 0.55 + streak * 0.12) * uEncase;\n#include <opaque_fragment>`)}",
+        "hash": -957225361,
+        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8389635,srgb,p=>{Object.assign(p.uniforms,r),p.vertexShader=p.vertexShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <begin_vertex>\",`#include <begin_vertex>\nvIce = position;\nfloat lump = 0.65 + 0.35 * snoise(position * 2.3) + 0.15 * snoise(position * 6.0);\ntransformed += normal * uEncase * (0.03 + 0.085 * lump);`),p.fragmentShader=p.fragmentShader.replace(\"void main() {\",`uniform float uEncase;\n${ia}\nvarying vec3 vIce;\nvoid main() {`).replace(\"#include <normal_fragment_maps>\",`#include <normal_fragment_maps>\nnormal = normalize(normal + (vec3(snoise(vIce * 4.0), snoise(vIce * 4.0 + 5.0), snoise(vIce * 4.0 + 9.0))) * 0.12);`).replace(\"#include <opaque_fragment>\",`float fe = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0);\nfloat streak = smoothstep(0.55, 0.95, abs(snoise(vIce * vec3(3.0, 9.0, 3.0))));\ndiffuseColor.a = uEncase * (0.14 + 0.62 * fe + 0.12 * streak);\noutgoingLight += vec3(0.55, 0.82, 1.0) * (fe * 0.55 + streak * 0.12) * uEncase;\n#include <opaque_fragment>`)}",
         "usedTimes": 1
       },
       {
@@ -719,14 +641,20 @@
       },
       {
         "name": "",
-        "hash": 1101652461,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8520707,srgb,i=>{i.fragmentShader=i.fragmentShader.replace(\"#include <emissivemap_fragment>\",`#include <emissivemap_fragment>\nfloat slimeF = 1.0 - abs(dot(normal, normalize(vViewPosition)));\n// Thick core: deeper, more saturated green; thin edges: light passing through.\ndiffuseColor.rgb *= mix(0.55, 1.05, slimeF);\ntotalEmissiveRadiance += vec3(0.42, 0.95, 0.12) * pow(slimeF, 2.2) * 0.75;`)}",
+        "hash": 399610886,
+        "key": "depth,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8532992,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
         "name": "",
-        "hash": -317411764,
-        "key": "26,27,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388608,8391681,srgb,onBeforeCompile(){}",
+        "hash": 1699315813,
+        "key": "depth,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388611,8530944,srgb,onBeforeCompile(){}",
+        "usedTimes": 1
+      },
+      {
+        "name": "BackgroundMaterial",
+        "hash": -438640778,
+        "key": "26,27,highp,srgb-linear,false,false,,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,8520705,srgb,onBeforeCompile(){}",
         "usedTimes": 1
       },
       {
@@ -746,84 +674,6 @@
         "hash": 1740636106,
         "key": "28,31,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,8389633,srgb,onBeforeCompile(){}",
         "usedTimes": 2
-      },
-      {
-        "name": "",
-        "hash": -1978756411,
-        "key": "26,32,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,8391681,srgb,onBeforeCompile(){}",
-        "usedTimes": 3
-      },
-      {
-        "name": "",
-        "hash": -993947563,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8520707,srgb,r=>{r.uniforms.uRimC={value:i},r.fragmentShader=r.fragmentShader.replace(\"void main() {\",`uniform vec3 uRimC;\nvoid main() {`).replace(\"#include <opaque_fragment>\",`outgoingLight += uRimC * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${n.toFixed(2)});\n#include <opaque_fragment>`)}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": -875054038,
-        "key": "sprite,highp,srgb-linear,false,false,,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,8389635,srgb,onBeforeCompile(){}",
-        "usedTimes": 3
-      },
-      {
-        "name": "",
-        "hash": 1960536249,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388624,8588291,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 1253297208,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8389648,8588291,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 323153505,
-        "key": "physical,STANDARD,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388624,8389635,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 1348645504,
-        "key": "physical,STANDARD,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388625,8389635,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 538982281,
-        "key": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,301,true,5,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,8388752,8553475,srgb,r=>{r.uniforms.uRimC={value:i},r.fragmentShader=r.fragmentShader.replace(\"void main() {\",`uniform vec3 uRimC;\nvoid main() {`).replace(\"#include <opaque_fragment>\",`outgoingLight += uRimC * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${n.toFixed(2)});\n#include <opaque_fragment>`)}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": -1619454415,
-        "key": "6,15,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388608,8519680,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 399610886,
-        "key": "depth,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8532992,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": 1699315813,
-        "key": "depth,highp,srgb-linear,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388611,8530944,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "BackgroundMaterial",
-        "hash": 429365750,
-        "key": "33,34,highp,srgb-linear,false,false,,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,0,3,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,8520705,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
-      },
-      {
-        "name": "",
-        "hash": -588806017,
-        "key": "6,7,highp,srgb,false,false,,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8519680,srgb,onBeforeCompile(){}",
-        "usedTimes": 1
       }
     ]
   }

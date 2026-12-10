@@ -143,6 +143,7 @@ function leafGeometry(): BufferGeometry {
 export class Environment {
   readonly root = new Group();
   private sparkMat: ShaderMaterial;
+  private cloudT = -1;
   private clouds: InstancedMesh;
   private cloudBase: { pos: Vector3; s: number; ph: number }[] = [];
   private tmp = new Object3D();
@@ -364,6 +365,10 @@ export class Environment {
 
   update(t: number): void {
     this.sparkMat.uniforms.uTime.value = t;
+    // Cloud drift is extremely slow; 15 Hz matrix writes are visually continuous here and
+    // avoid uploading 81 instance matrices on every display frame.
+    if (this.cloudT >= 0 && t - this.cloudT < 1 / 15) return;
+    this.cloudT = t;
     for (let i = 0; i < this.cloudBase.length; i++) {
       const c = this.cloudBase[i];
       this.tmp.position.set(c.pos.x + Math.sin(t * 0.05 + c.ph) * 0.3, c.pos.y + Math.sin(t * 0.3 + c.ph) * 0.05, c.pos.z);

@@ -81,13 +81,13 @@ const runs = {
     await t.page.waitForSelector('.cta-box.show', { timeout: 30000 });
     const cta = await t.page.locator('.cta').boundingBox();
     await t.click(cta.x + cta.width / 2, cta.y + cta.height / 2);
-    await t.click(cta.x + cta.width / 2, cta.y + cta.height / 2);
     q = await t.g();
     check('success: INSTALL NOW calls the store exactly once', q.installs === 1 && q.state === 'STORE_REDIRECT', `installs=${q.installs}`);
     check('success: after INSTALL NOW, return screen is the big mystery egg',
       (await t.page.locator('.mystery.show .mys-egg').count()) === 1 &&
       (await t.page.locator('.mystery.show .mys-img').count()) === 5 &&
-      !(await t.page.locator('.cta-box.show').count()) &&
+      (await t.page.locator('.cta-box.show .cta').textContent() || '').includes('INSTALL NOW') &&
+      (await t.page.locator('.cta-box.show .cta2').isHidden()) &&
       (await t.page.locator('.banner .txt').textContent() || '').includes('DISCOVER MORE'));
     const a = q.analytics;
     check('analytics: the hammer path is logged', ['first_interaction', 'hammer_selected', 'interaction_started', 'hatch_success', 'common_character_unlocked', 'end_card_view', 'install_clicked', 'store_redirect_requested'].every((n) => a.includes(n)));
@@ -111,8 +111,12 @@ const runs = {
     const retry = await t.page.locator('.cta').boundingBox();
     await t.click(retry.x + retry.width / 2, retry.y + retry.height / 2);
     await t.state('TOOL_SELECTION');
+    await t.frames(30);
     q = await t.g();
     check('TRY AGAIN: back to tools, failureCount still 1, no redirect', q.session.failureCount === 1 && q.installs === 0 && q.visibleTools.length === 0);
+    check('hint: after replay it points away from the failed tool',
+      q.hintTool !== 'axe' && ['hammer', 'wand', 'feather'].includes(q.hintTool),
+      `failed=axe hint=${q.hintTool}`);
     check('TRY AGAIN: axe slot crossed out', await t.page.locator('[data-tool="axe"].used').count() === 1);
     // Bomb: drag straight out of its slot onto the egg.
     await dragFrom(t, q.slots.bomb, [q.egg.x, q.egg.y], 10);

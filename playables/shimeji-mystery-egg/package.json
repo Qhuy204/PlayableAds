@@ -9,6 +9,7 @@
     "dev": "node tools/build.mjs && node tools/serve.mjs",
     "shots": "node qa/shots.mjs",
     "sim": "node tools/play.mjs",
+    "qa:network": "node qa/network.mjs",
     "export": "node ../../.devin/skills/playable-core/scripts/export-playable.mjs dist/index.html --name shimeji-mystery-egg --out dist --networks meta,google,tiktok --orientation both"
   },
   "devDependencies": {

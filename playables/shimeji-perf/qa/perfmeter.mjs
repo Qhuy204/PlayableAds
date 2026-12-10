@@ -84,6 +84,11 @@ async function openPage(tier, scenario) {
     };
   });
   boot.wallNow = Date.now() - nav0;
+  // Frame numbers are steady-state measurements. The boot measurement above is captured first;
+  // then wait until the deferred interaction shader batch and progressive tray icons finish,
+  // so their one-time warmup work is not mistaken for ordinary gameplay frame cost.
+  await page.waitForFunction(() => window.__perfBoot?.some((x) => x.name === 'shader-compile-interactions')
+    && window.__perfBoot?.some((x) => x.name === 'tool-icons-progressive'), null, { timeout: 120000, polling: 100 });
 
   const g = () => page.evaluate(() => window.__game());
   const qa = () => page.evaluate(() => window.__qa());

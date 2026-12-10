@@ -8,8 +8,8 @@
  * The low tier renders everything sharp in one plain pass. Tiers follow measured frame time.
  */
 import {
-  ACESFilmicToneMapping, BufferGeometry, Camera, Float32BufferAttribute, HalfFloatType, Mesh, PCFShadowMap, PerspectiveCamera, PlaneGeometry, SRGBColorSpace,
-  Scene, ShaderMaterial, Vector2, WebGLRenderTarget, WebGLRenderer, type Object3D, type Texture,
+  ACESFilmicToneMapping, BufferGeometry, Camera, Float32BufferAttribute, HalfFloatType, Mesh, MeshDepthMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, SRGBColorSpace,
+  Scene, ShaderMaterial, Vector2, BackSide, DoubleSide, FrontSide, WebGLRenderTarget, WebGLRenderer, type Object3D, type Texture,
 } from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -170,6 +170,26 @@ function trimBloomMips(bloom: UnrealBloomPass, activeMips: number): void {
 }
 
 
+/** Create the same MeshDepthMaterial program variants the shadow map will later use, without
+ * drawing the shadow map during shader warmup (drawing would force immediate compilation). */
+function compileShadowDepthVariants(renderer: WebGLRenderer, scene: Scene, camera: PerspectiveCamera): void {
+  const depthBack = new MeshDepthMaterial({ side: BackSide });
+  const depthFront = new MeshDepthMaterial({ side: FrontSide });
+  const depthDouble = new MeshDepthMaterial({ side: DoubleSide });
+  const swapped: { mesh: Mesh; material: Mesh['material'] }[] = [];
+  scene.traverse((object) => {
+    const mesh = object as Mesh;
+    if (!mesh.isMesh || !mesh.castShadow || Array.isArray(mesh.material)) return;
+    const side = mesh.material.side;
+    swapped.push({ mesh, material: mesh.material });
+    mesh.material = side === DoubleSide ? depthDouble : side === BackSide ? depthFront : depthBack;
+  });
+  renderer.compile(scene, camera);
+  for (const { mesh, material } of swapped) mesh.material = material;
+  depthBack.dispose(); depthFront.dispose(); depthDouble.dispose();
+}
+
+
 export class Renderer {
   readonly renderer: WebGLRenderer;
   readonly canvas: HTMLCanvasElement;
@@ -183,19 +203,22 @@ export class Renderer {
   private quadCam = new Camera();
   tier: QualityTier;
   private locked: boolean;
+  private pendingTier: QualityTier | null = null;
   private acc = 0;
   private frames = 0;
   private sinceChange = 0;
   private w = 1;
   private h = 1;
   onTierChange: (t: QualityTier) => void = () => {};
+  lastCompileDebug: { issueMs: number; waitMs: number; programs: number } | null = null;
 
   constructor(container: HTMLElement, private scene: Scene, private camera: PerspectiveCamera, forced: QualityTier | null) {
     this.canvas = document.createElement('canvas');
     this.canvas.id = 'gl';
-    // Low tier renders straight to the canvas, so canvas MSAA is its cheap anti-aliasing path.
-    // On tiered mobile GPUs this is far cheaper than raising pixelRatio or adding an FXAA pass.
-    this.renderer = new WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance', stencil: false });
+    // Never pay for default-framebuffer MSAA: medium/high already use an MSAA composer
+    // target, and low uses the same target without bloom/DOF. Canvas AA would double-pay on
+    // every composer frame (a costly mistake on tiled mobile GPUs).
+    this.renderer = new WebGLRenderer({ canvas: this.canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
     container.prepend(this.canvas);
     const r = this.renderer;
     r.outputColorSpace = SRGBColorSpace;
@@ -253,7 +276,7 @@ export class Renderer {
     this.composer.setSize(w, h);
     // Bloom at half resolution is visually identical and a quarter of the fill cost.
     this.bloom.resolution.set(Math.round((w * pr) / 2), Math.round((h * pr) / 2));
-    const bw = Math.max(2, Math.round(w * pr * CONFIG.dof.scale)), bh = Math.max(2, Math.round(h * pr * CONFIG.dof.scale));
+    const bw = Math.max(2, Math.round(w * pr * this.settings.dofScale)), bh = Math.max(2, Math.round(h * pr * this.settings.dofScale));
     this.bgA.setSize(bw, bh);
     this.bgB.setSize(bw, bh);
   }
@@ -267,11 +290,18 @@ export class Renderer {
 
   render(): void {
     const r = this.renderer, cam = this.camera, s = this.settings;
+    this.bloom.enabled = s.bloom;
+    // The low tier used to render straight to the canvas, which made AA impossible without a
+    // costly supersample or a multisampled default framebuffer. It now uses the same MSAA HDR
+    // target with bloom disabled and the cosmetic grade neutralized, preserving the old low-tier
+    // look while smoothing geometry edges.
+    this.finishMaterial.uniforms.uVig.value = s.dof ? 0.42 : 0;
+    this.finishMaterial.uniforms.uSat.value = s.dof ? 1.08 : 1;
     if (!s.dof) {
       cam.layers.set(0);
       cam.layers.enable(LAYER_BG);
       this.scene.background = null;
-      if (s.bloom) this.composer.render(); else r.render(this.scene, cam);
+      this.composer.render();
       return;
     }
     // 1. Background, blurred.
@@ -286,13 +316,15 @@ export class Renderer {
     const k = CONFIG.dof.spread;
     this.blurPass(this.bgA, this.bgB, k, 0);
     this.blurPass(this.bgB, this.bgA, 0, k);
-    this.blurPass(this.bgA, this.bgB, k * 2.2, 0);
-    this.blurPass(this.bgB, this.bgA, 0, k * 2.2);
+    if (s.dofPasses >= 4) {
+      this.blurPass(this.bgA, this.bgB, k * 2.2, 0);
+      this.blurPass(this.bgB, this.bgA, 0, k * 2.2);
+    }
     r.setRenderTarget(null);
     // 2-3. Sharp foreground over it.
     this.scene.background = this.bgA.texture;
     cam.layers.set(0);
-    if (s.bloom) this.composer.render(); else r.render(this.scene, cam);
+    this.composer.render();
   }
 
   /**
@@ -300,7 +332,7 @@ export class Renderer {
    * Hidden gameplay objects are temporarily made visible by the caller before invoking this:
    * compile() uses visibility traversal, but no pixels are drawn here.
    */
-  async compileAsync(backgroundObjects: Object3D[] = []): Promise<void> {
+  async compileAsync(backgroundObjects: Object3D[] = [], tier: QualityTier = this.tier): Promise<void> {
     const postScene = new Scene();
     // Same position/uv-only triangle shape as three.js' internal FullscreenTriangleGeometry:
     // even an unused normal attribute would produce different program cache keys.
@@ -337,16 +369,19 @@ export class Renderer {
     // Material programs differ when rendering into an HDR target: tone mapping is only in the
     // null-target variant. compile() inherits the current target, so compile the variant the
     // active tier will really use; otherwise the first composer frame recompiles everything.
+    const compileT0 = performance.now();
     const previousTarget = this.renderer.getRenderTarget();
     const previousShadows = this.renderer.shadowMap.enabled;
-    if (this.settings.bloom || this.settings.dof) this.renderer.setRenderTarget(this.composer.readBuffer);
+    const compileSettings = CONFIG.quality[tier];
+    // Every tier now renders the scene into the composer's HDR MSAA target.
+    this.renderer.setRenderTarget(this.composer.readBuffer);
     try {
       this.renderer.compile(postScene, this.quadCam);
       const hdrTarget = this.renderer.getRenderTarget();
       this.renderer.setRenderTarget(null);
       this.renderer.compile(screenScene, this.quadCam);
       this.renderer.setRenderTarget(hdrTarget);
-      if (this.settings.dof && this.settings.shadows) {
+      if (compileSettings.dof && compileSettings.shadows) {
         // The depth-of-field background pass looks through a camera limited to LAYER_BG. The
         // light rig is on layer 0, so those materials are unlit, shadowless program variants.
         const layerMask = this.camera.layers.mask;
@@ -356,22 +391,31 @@ export class Renderer {
         this.camera.layers.mask = layerMask;
         this.renderer.shadowMap.enabled = true;
         this.renderer.compile(this.scene, this.camera);
+        compileShadowDepthVariants(this.renderer, this.scene, this.camera);
       } else {
         this.renderer.compile(this.scene, this.camera);
+        if (compileSettings.shadows) compileShadowDepthVariants(this.renderer, this.scene, this.camera);
       }
 
+      const compileIssueMs = performance.now() - compileT0;
       // compileAsync() cannot be used for both shadow variants: materialProperties.currentProgram
       // is overwritten by the second variant, so the first batch would no longer be tracked.
       // WebGLProgram.isReady() is non-blocking with KHR_parallel_shader_compile. Wait for every
       // program in the renderer cache; at boot all of them belong to this compile batch.
+      const waitT0 = performance.now();
       await new Promise<void>((resolve) => {
         const check = () => {
-          const programs = this.renderer.info.programs as unknown as { isReady?: () => boolean }[];
+          const programs = (this.renderer.info.programs ?? []) as unknown as { isReady?: () => boolean }[];
           if (programs.every((p) => !p.isReady || p.isReady())) resolve();
           else setTimeout(check, 10);
         };
         check();
       });
+      this.lastCompileDebug = {
+        issueMs: compileIssueMs,
+        waitMs: performance.now() - waitT0,
+        programs: (this.renderer.info.programs ?? []).length,
+      };
     } finally {
       this.renderer.shadowMap.enabled = previousShadows;
       this.renderer.setRenderTarget(previousTarget);
@@ -393,15 +437,24 @@ export class Renderer {
     const avg = this.acc / this.frames;
     this.acc = 0;
     this.frames = 0;
-    if (this.sinceChange < 3000) return;
+    if (this.sinceChange < 3000 || this.pendingTier) return;
     const order: QualityTier[] = ['low', 'medium', 'high'];
     let i = order.indexOf(this.tier);
     if (avg > CONFIG.quality.downgradeAboveMs && i > 0) i--;
     else if (avg < CONFIG.quality.upgradeBelowMs && i < 2) i++;
     else return;
-    this.tier = order[i];
-    this.sinceChange = 0;
-    this.setSize(this.w, this.h);
-    this.onTierChange(this.tier);
+    // Compile the destination variant before switching. Low renders to the null target while
+    // medium/high render into HDR targets; switching first would otherwise turn the adaptation
+    // itself into a multi-hundred-millisecond shader-compile hitch.
+    const next = order[i];
+    this.pendingTier = next;
+    void this.compileAsync([], next).then(() => {
+      if (this.pendingTier !== next) return;
+      this.pendingTier = null;
+      this.tier = next;
+      this.sinceChange = 0;
+      this.setSize(this.w, this.h);
+      this.onTierChange(this.tier);
+    }, () => { this.pendingTier = null; });
   }
 }

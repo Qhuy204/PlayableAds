@@ -198,11 +198,11 @@ export class Hud {
   }
 
   /** The small secondary button under store CTAs also opens the store (it is not a replay). */
-  showCta(label: string, kind: 'install' | 'retry' | 'continue'): void {
+  showCta(label: string, kind: 'install' | 'retry' | 'continue' | 'postinstall'): void {
     this.cta.textContent = label;
     this.cta.dataset.kind = kind;
     this.cta2.textContent = COPY.fail1.cta;
-    this.cta2.hidden = kind === 'retry';
+    this.cta2.hidden = kind === 'retry' || kind === 'postinstall';
     this.ctaBox.classList.add('show');
   }
 }

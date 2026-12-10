@@ -230,8 +230,8 @@ function boot(): void {
   const installs: number[] = [];
   const ad = createAdapter({
     store: {
-      ios: 'https://apps.apple.com/search?term=Pocket%20Shimeji',
-      android: 'https://play.google.com/store/apps/details?id=com.screenpet.shimeji.buddy',
+      ios: 'https://apps.apple.com/search?term=Mooshi%20Shimeji',
+      android: 'https://play.google.com/store/apps/details?id=com.androidapp.mooshi.ah_shimeji.my_screen_pet',
     },
     onPause: () => setRunning(false),
     onResume: () => setRunning(true),

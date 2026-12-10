@@ -31,9 +31,16 @@ for (const net of networks) {
   const cta = await page.locator('.cta-box.show .cta').boundingBox();
   await page.mouse.click(cta.x + cta.width / 2, cta.y + cta.height / 2);
   await page.waitForTimeout(100);
-  const calls = await page.evaluate(() => window.__adCalls ?? []);
   const expected = net === 'meta' ? 'FbPlayableAd.onCTAClick' : net === 'google' ? 'ExitApi.exit' : 'openAppStore';
-  const ok = calls.includes(expected) && errors.length === 0 && unexpected.length === 0;
+  const returned = await page.locator('.cta-box.show .cta').textContent().catch(() => '');
+  const mystery = await page.locator('.mystery.show .mys-img').count();
+  await page.waitForTimeout(600);
+  const cta2 = await page.locator('.cta-box.show .cta').boundingBox();
+  if (cta2) await page.mouse.click(cta2.x + cta2.width / 2, cta2.y + cta2.height / 2);
+  await page.waitForTimeout(100);
+  const calls = await page.evaluate(() => window.__adCalls ?? []);
+  const ok = calls.filter((c) => c === expected).length === 2 &&
+    returned?.includes('INSTALL NOW') && mystery === 5 && errors.length === 0 && unexpected.length === 0;
   if (!ok) failed++;
   console.log(`${ok ? 'PASS' : 'FAIL'} ${net} CTA=${calls.includes(expected)} console=${errors.length} requests=${unexpected.length}${errors[0] ? ` err=${errors[0]}` : ''}`);
   await ctx.close();

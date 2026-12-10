@@ -25,8 +25,8 @@
 | M4 | 6 gameplay branches, state machine, Node sim + bots (+ real shell fracture, pulled from M6) | accepted |
 | M5 | Characters: the app's real Shimeji sprites + ported PetStateMachine (3D sculpts dropped) | accepted |
 | M6 | Animation + physics + VFX (fracture, slime, smoke, frost, confetti) | done, awaiting review |
-| M7 | Success / first fail / second fail / replay / CTA | done, awaiting review |
-| M8 | Adapter, optimization, export, QA, reports | |
+| M7 | Success / first fail / second fail / replay / CTA | done; post-install mystery screen added |
+| M8 | Adapter, optimization, export, QA, reports | network packages + local QA done; mobile profiling in progress |
 
 ## M1 decisions (second pass, after the references)
 
@@ -266,19 +266,21 @@ Port trung thành PetStateMachine.kt (D:/Shimeji) sang đĩa 3D: walk vận tố
   Hidden on the first-failure card, where TRY AGAIN is the real replay.
 - **Success:** unified top ribbon for all rarities (the pill at 72% collided with the taller CTA
   column) with a second line: character name + rarity chip (common green / rare blue / secret
-  gold). Above INSTALL NOW a tease row: black silhouettes of the two undiscovered characters +
-  "Discover more characters!". Uses the already-bundled pet frames at zero extra size.
+  gold). Above INSTALL NOW a tease row: a compact mystery egg with the five trending silhouettes
+  plus "Discover more characters!".
 - **First failure:** "Wrong tool! Try another one!" line under the ribbon.
 - **Final card** (second failure / idle / timeout): the mystery tease — an egg-shaped gold-rimmed
   portal, black character silhouettes crossfading every 2.3 s. The silhouettes are the app's real
   trending characters chosen by the user: Goku SSJ Blue (catalog 131), Chiikawa (517), Stickman
   Orange (509), Zenitsu (85), Luffy (473) — thumbs pulled from BunnyCDN, alpha-trimmed, RGB flattened
   to black (they only ever render as silhouettes) by `tools/prep_trending.py` into
-  `src/assets/trending/` (~22 KB total). The success-card tease still uses the three in-game pets,
-  since it means "the ones YOU didn't hatch". A gold "?" badge straddling the rim (the silhouettes clip in an inner
+  `src/assets/trending/` (~22 KB total). A gold "?" badge straddles the rim (the silhouettes clip in an inner
   wrapper so the badge can overlap), sparkle dots, sway animation. "Can you discover what's
   inside?" + "More eggs. More characters. More surprises." The scene dims behind it but the
   player's own aftermath (slime/scorch/frost) stays visible.
+- **Post-install return:** INSTALL NOW shows the big Discover More mystery egg before invoking the
+  network adapter, so a container returning to the same webview lands on that screen. It retains an
+  INSTALL NOW button wired directly through the adapter for another store visit.
 - **Replay:** a white flash masks the reset pop (0.55 at start, 0.4 mid-way).
 - CSS in `src/ui/controls.css` (`.endcard-dim`, `.mystery`, `.fail-sub`, `.banner .sub`, chip,
   `.cta-tease`). Review preset `?ui=final` shows the mystery card; `success`/`rare`/`retry`

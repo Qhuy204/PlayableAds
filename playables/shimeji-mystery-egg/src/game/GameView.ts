@@ -124,6 +124,7 @@ export class GameView {
   private dragging = false;
   private toolBusy = false;
   private hintKey = '';
+  private hintTarget: ToolId | null = null;
   private flash: HTMLElement;
   private crackOrigin = new Vector3(-0.85, EH * 0.55, 0.15);
   private hoverT = 0;
@@ -237,10 +238,12 @@ export class GameView {
     // The end-card button: TRY AGAIN replays, INSTALL / CONTINUE IN APP go to the store (sim-guarded, once).
     this.d.hud.cta.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (this.d.hud.cta.dataset.kind === 'retry') {
+      const kind = this.d.hud.cta.dataset.kind;
+      if (kind === 'retry') {
         this.d.retry();
         this.sim.replay();
       }
+      else if (kind === 'postinstall') this.d.install();
       else this.sim.cta();
     });
     this.d.hud.cta2.addEventListener('click', (e) => { e.stopPropagation(); this.sim.cta(); });
@@ -473,6 +476,7 @@ export class GameView {
     this.hideCharacters();
     hud.showBanner('DISCOVER MORE!', 'title');
     hud.showMystery(TRENDING_FRAMES, COPY.fail2.sub, COPY.fail2.line);
+    hud.showCta(COPY.success.cta, 'postinstall');
     if (!cam.landscape) {
       this.tweens.add(0.45, (k) => { egg.root.scale.setScalar(Math.max(0.001, 1 - k)); }, { ease: ease.inOutCubic });
     }
@@ -764,17 +768,25 @@ export class GameView {
     const sim = this.sim, hud = this.d.hud;
     const show = sim.hintVisible && !this.dragging && this.pointerId === null;
     const id = sim.session.selectedTool;
-    const key = show ? `${sim.state === 'INTERACTION' || sim.state === 'TOOL_SELECTED' ? id : 'tray'}` : '';
+    const trayTarget = TOOL_ORDER.find((tool) => !!TOOL_RULES[tool].character && sim.available(tool))
+      ?? TOOL_ORDER.find((tool) => sim.available(tool))
+      ?? 'hammer';
+    const key = show
+      ? sim.state === 'INTERACTION' || sim.state === 'TOOL_SELECTED' ? `${id}` : `tray:${trayTarget}`
+      : '';
     if (key === this.hintKey) return;
     this.hintKey = key;
-    if (!show) { hud.hideHand(); return; }
+    if (!show) { this.hintTarget = null; hud.hideHand(); return; }
     const r = this.eggRect();
     const ex = r.x + r.w / 2, ey = r.y + r.h * 0.5;
-    if (key === 'tray') {
-      const [sx, sy] = this.slotCenter('wand');
+    if (key.startsWith('tray:')) {
+      const target = key.slice(5) as ToolId;
+      this.hintTarget = target;
+      const [sx, sy] = this.slotCenter(target);
       hud.showHand('point', sx + 8, sy - 18);
       return;
     }
+    this.hintTarget = id;
     const m = TOOL_RULES[id!].mechanic;
     if (m === 'tap') hud.showHand('tap', ex + r.w * 0.12, ey + r.h * 0.05);
     if (m === 'hold') hud.showHand('hold', ex + r.w * 0.1, ey);
@@ -795,7 +807,7 @@ export class GameView {
     return {
       state: sim.state, session: { ...sim.session, previousFailedTools: [...sim.session.previousFailedTools] }, endReason: sim.endReason,
       egg: { x: r.x + r.w / 2, y: r.y + r.h / 2, w: r.w, h: r.h, top: r.y }, slots,
-      tool: id ? this.toolScreen(id) : null, hint: sim.hintVisible, steps: sim.steps,
+      tool: id ? this.toolScreen(id) : null, hint: sim.hintVisible, hintTool: this.hintTarget, steps: sim.steps,
       visibleTools: TOOL_ORDER.filter((t) => this.rigs[t].visible),
       contactWorst: this.contact.worst,
       floorWorst: this.contact.floorWorst,
