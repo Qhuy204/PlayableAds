@@ -92,6 +92,24 @@ Checks, per built network unless noted:
 After the checks pass, open the screenshots. A passing run with an unreadable banner or a button
 under the notch is still a broken ad.
 
+### Practical lessons from shipped QA runs
+
+- **Check alignment on frame 1, not only after transitions settle.** Percentage-based offsets or
+  slide-in transitions can push a hint glove off-screen or shift a centered prompt on its first
+  visible frame. Also re-measure positions after an orientation switch once sliding trays finish
+  moving.
+- **Capture multi-frame filmstrips for reveals and animated payoffs.** Take 5-6 sequential frames
+  (anticipation -> impact -> emerge -> hero) into one contact sheet and judge aesthetics by eye.
+  Pass/fail assertions will not tell you a 2D burst looks cheap or a clip is undersized.
+- **Verify exported ZIPs have zero leaked store URLs on platform-managed networks.** Google
+  (`ExitApi.exit()`), Meta (`FbPlayableAd.onCTAClick()`) and TikTok (`openAppStore()`) resolve
+  the store destination from the campaign — keep hardcoded store URLs only in `preview` / `mraid`
+  builds, and remove or isolate obsolete ZIPs from delivery bundles.
+- **Desktop GPU Chromium != iPhone.** Running headless Chromium with the desktop GPU (e.g. D3D11
+  on Windows) speeds up 3D QA dramatically, but it hides Apple Metal shader bugs (`pow()` `NaN`
+  under bloom) and iOS multi-WebGL-context tearing. Always run a real iPhone pass when shaders or
+  video are involved.
+
 ## 4. The network's own tool
 
 Links are in [networks.md](networks.md). Upload a neutral build first when the tool is public

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "v01",
+    "memes": {
+      "hammer": "scream-marmot",
+      "wand": "cat-clapping",
+      "feather": "cat-dance-crew"
+    }
+  },
+  {
+    "id": "v02",
+    "memes": {
+      "hammer": "dancing-dog",
+      "wand": "cat-dance-crew",
+      "feather": "cat-clapping"
+    }
+  },
+  {
+    "id": "v03",
+    "memes": {
+      "hammer": "cat-clapping",
+      "wand": "kitten-squad",
+      "feather": "cat-dance-crew"
+    }
+  },
+  {
+    "id": "v04",
+    "memes": {
+      "hammer": "kitten-squad",
+      "wand": "cat-clapping",
+      "feather": "empty-bowl"
+    }
+  },
+  {
+    "id": "v05",
+    "memes": {
+      "hammer": "empty-bowl",
+      "wand": "cat-dance-crew",
+      "feather": "dancing-dog"
+    }
+  },
+  {
+    "id": "v06",
+    "memes": {
+      "hammer": "empty-bowl",
+      "wand": "scream-marmot",
+      "feather": "kitten-squad"
+    }
+  },
+  {
+    "id": "v07",
+    "memes": {
+      "hammer": "cat-clapping",
+      "wand": "scream-marmot",
+      "feather": "dancing-dog"
+    }
+  },
+  {
+    "id": "v08",
+    "memes": {
+      "hammer": "kitten-squad",
+      "wand": "empty-bowl",
+      "feather": "dancing-dog"
+    }
+  },
+  {
+    "id": "v09",
+    "memes": {
+      "hammer": "kitten-squad",
+      "wand": "scream-marmot",
+      "feather": "dancing-dog"
+    }
+  },
+  {
+    "id": "v10",
+    "memes": {
+      "hammer": "cat-dance-crew",
+      "wand": "empty-bowl",
+      "feather": "scream-marmot"
+    }
+  }
+]

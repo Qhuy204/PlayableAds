@@ -24,7 +24,7 @@ class Ribbon {
   trail: Vector3[] = Array.from({ length: M }, () => new Vector3());
   primed = false;
   private pos = new Float32Array(M * 2 * 3);
-  private side = new Vector3(); private tan = new Vector3(); private view = new Vector3();
+  private side = new Vector3(); private prevSide = new Vector3(1, 0, 0); private tan = new Vector3(); private view = new Vector3();
 
   constructor(a: Color, b: Color) {
     const g = new BufferGeometry();
@@ -44,11 +44,15 @@ class Ribbon {
       fragmentShader: /* glsl */ `
         uniform vec3 uA; uniform vec3 uB; uniform float uAlpha; uniform float uTime; varying vec2 vUv;
         void main(){
-          float u = vUv.x;                       // 0 at the head, 1 at the tail
-          float across = 1.0 - pow(abs(vUv.y * 2.0 - 1.0), 2.0);
-          float core = pow(across, 6.0);         // a hot thin core inside a soft band
+          float u = clamp(vUv.x, 0.0, 1.0);      // 0 at the head, 1 at the tail
+          float vy = clamp(vUv.y, 0.0, 1.0) * 2.0 - 1.0;
+          float across = max(0.0, 1.0 - vy * vy);
+          float a2 = across * across;
+          float core = a2 * a2 * a2;             // a hot thin core inside a soft band
           float shimmer = 0.75 + 0.25 * sin(u * 40.0 - uTime * 12.0);
-          float a = uAlpha * pow(max(0.0, 1.0 - u), 1.1) * (across * 0.8 + core * 0.7) * shimmer;
+          float tail = max(0.0, 1.0 - u);
+          float fade = tail * pow(max(tail, 1e-4), 0.1);
+          float a = uAlpha * fade * (across * 0.8 + core * 0.7) * shimmer;
           vec3 c = mix(uA, uB, u) * (1.1 + core * 1.8) + core * 0.35;
           gl_FragColor = vec4(c, clamp(a, 0.0, 1.0));
         }`,
@@ -71,7 +75,9 @@ class Ribbon {
       this.tan.subVectors(a, b);
       if (this.tan.lengthSq() < 1e-10) this.tan.set(1, 0, 0);
       this.view.subVectors(camPos, t[i]);
-      this.side.crossVectors(this.tan, this.view).normalize();
+      this.side.crossVectors(this.tan, this.view);
+      if (this.side.lengthSq() < 1e-10) this.side.copy(this.prevSide);
+      else { this.side.normalize(); this.prevSide.copy(this.side); }
       const w = width * (1 - (i / (M - 1)) * 0.75);
       this.pos.set([t[i].x + this.side.x * w, t[i].y + this.side.y * w, t[i].z + this.side.z * w,
         t[i].x - this.side.x * w, t[i].y - this.side.y * w, t[i].z - this.side.z * w], i * 6);
@@ -119,11 +125,30 @@ export class Magic {
   /** The egg hatches: the ribbons fling outward and burst into glitter. */
   release(): void {
     this.fling = 0;
+    this.burst(this.center, 70);
+  }
+
+  /** Delicate 3D light motes drawn gently inward toward the cracking egg before hatch. */
+  implode(origin: Vector3, count = 26): void {
     const r = this.r;
-    for (let i = 0; i < 70; i++) {
-      const a = r() * Math.PI * 2, e = (r() - 0.3) * 1.6, sp = 1.5 + r() * 2.5;
-      this.v.set(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e) * 0.5).multiplyScalar(sp);
-      this.sparkles.spawn({ p: this.center, v: this.v, color: this.cols[i % 3], size: 0.06 + r() * 0.06, ttl: 0.7 + r() * 0.8, drag: 1.6, gravity: 0.6 });
+    const p = new Vector3();
+    const palette = [new Color(0xfff4d6), new Color(0xffdf9a), new Color(0xe7d2ff)];
+    for (let i = 0; i < count; i++) {
+      const a = r() * Math.PI * 2, e = (r() - 0.45) * 1.5, rad = 1.05 + r() * 0.85;
+      p.set(Math.cos(a) * Math.cos(e), Math.sin(e) * 0.85, Math.sin(a) * Math.cos(e) * 0.45).multiplyScalar(rad).add(origin);
+      this.v.copy(origin).sub(p).multiplyScalar(2.3 + r() * 0.9);
+      this.sparkles.spawn({ p, v: this.v, color: palette[i % 3], size: 0.028 + r() * 0.036, ttl: 0.36 + r() * 0.16, drag: 0.5, gravity: 0 });
+    }
+  }
+
+  /** Refined champagne-gold & pearl 3D sparkle fountain for any winning hatch. */
+  burst(origin: Vector3, count = 58): void {
+    const r = this.r;
+    const palette = [new Color(0xfff6dc), new Color(0xffe09a), new Color(0xebd4ff)];
+    for (let i = 0; i < count; i++) {
+      const a = r() * Math.PI * 2, e = -0.15 + r() * 1.45, sp = 1.1 + r() * 2.3;
+      this.v.set(Math.cos(a) * Math.cos(e), Math.sin(e) + 0.35, Math.sin(a) * Math.cos(e) * 0.45).multiplyScalar(sp);
+      this.sparkles.spawn({ p: origin, v: this.v, color: palette[i % 3], size: 0.032 + r() * 0.048, ttl: 0.75 + r() * 0.85, drag: 2.0, gravity: 0.35 });
     }
   }
 

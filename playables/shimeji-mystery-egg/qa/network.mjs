@@ -1,9 +1,11 @@
 // Smoke-test one real gameplay success and CTA per exported network using container fakes.
 import { pathToFileURL } from 'node:url';
+import fs from 'node:fs';
 import path from 'node:path';
 import { launch as launchBrowser } from './browser.mjs';
 import { EXTERNAL_STUBS, EXITAPI_URL, TIKTOK_SDK_URL, fakeContainerScript } from '../../../.devin/skills/playable-core/assets/fake-containers.mjs';
-const networks = ['meta', 'google', 'tiktok'];
+// Only the networks this playable exports (package.json's export --networks).
+const networks = ['meta', 'google', 'tiktok'].filter((n) => fs.existsSync(path.resolve('dist', n, 'index.html')));
 const allowed = { google: [EXITAPI_URL], tiktok: [TIKTOK_SDK_URL] };
 const browser = await launchBrowser();
 let failed = 0;

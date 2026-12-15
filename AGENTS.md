@@ -39,6 +39,11 @@ Workspace for producing HTML5 playable ads (2D; utility-app demos and game slice
   (`design/brief.md` has the status table). Review views: `?view=tools`, `?ui=<preset>`.
 - `playables/star-sprint/`: validated 3D pilot (three.js lane runner, 117/117 browser QA, concept
   only — not for a real game). `playables/pet-fusion/` is the production 2D fusion playable.
+- `templates/egg-reveal/`: canonical unified egg-reveal template supporting both `mode: 'shimeji'`
+  and `mode: 'video'` (1 or 3 green-screen MP4s) via a single `src/config/creative.ts`.
+  - Sync shared engine changes to all 5 egg projects: `node tools/sync-egg-core.mjs`
+  - Scaffold a new Shimeji creative: `node tools/new-egg-creative.mjs <slug> --shimeji [--tabby <dir> --husky <dir> --penguin <dir>] [--names "A,B,C"] [--hint hammer|wand|feather]`
+  - Scaffold a new Video creative (auto-crops & auto-sizes): `node tools/new-egg-creative.mjs <slug> --video <clip.mp4> [--title "..."] [--subtitle "..."] [--hint hammer|wand|feather]`
 
 ## Generating images with the machine's ChatGPT subscription (codex image_gen)
 

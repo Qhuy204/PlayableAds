@@ -10,6 +10,7 @@ import { Euler, Group, Plane, Quaternion, Raycaster, Vector2, Vector3, type Scen
 import { COPY } from '../config/copy.ts';
 import { TRENDING_FRAMES } from '../assets/trending/index.ts';
 import { CONFIG } from '../config/spec.ts';
+import { PREFERRED_HINT_TOOL } from '../config/hint.ts';
 import { GAME, TOOL_ORDER, TOOL_RULES, type ToolId } from '../config/tools.ts';
 import type { CameraManager } from '../core/CameraManager.ts';
 import { Tweens, ease } from '../core/Tween.ts';
@@ -23,9 +24,13 @@ import type { Pedestal } from '../world/Pedestal.ts';
 import type { Tool } from '../world/Tools.ts';
 import { Analytics } from '../analytics/Analytics.ts';
 import { PetOverlay } from '../ui/PetOverlay.ts';
-import type { CharacterId } from '../characters/Character.ts';
 import { Sim, type SimEvent, type State } from './sim.ts';
 import { ShellContact } from './contact.ts';
+import type { CharacterId } from '../characters/Character.ts';
+import type { SoundFx } from '../audio/SoundFx.ts';
+import { HatchVideo } from './HatchVideo.ts';
+import { CREATIVE } from '../config/creative.ts';
+import type { SuccessTool } from '../config/creative-types.ts';
 
 interface Pose { x: number; y: number; z: number; rz: number; ry?: number }
 type Rect = { x: number; y: number; w: number; h: number };
@@ -102,6 +107,8 @@ export interface ViewDeps {
   interaction: () => void;
   finish: () => void;
   retry: () => void;
+  sound: SoundFx;
+  hatchVideo: HatchVideo;
 }
 
 export class GameView {
@@ -124,6 +131,9 @@ export class GameView {
   private dragging = false;
   private toolBusy = false;
   private hintKey = '';
+  /** The axe already chopped during this press (it fires mid-move). */
+  private swiped = false;
+  private lureClock = 0;
   private hintTarget: ToolId | null = null;
   private flash: HTMLElement;
   private crackOrigin = new Vector3(-0.85, EH * 0.55, 0.15);
@@ -168,7 +178,7 @@ export class GameView {
     this.flash = document.createElement('div');
     this.flash.className = 'flash';
     d.hud.root.appendChild(this.flash);
-    this.pet = new PetOverlay(d.stage, d.hud.root, d.hud.ctaBox);
+    this.pet = new PetOverlay(d.stage, d.hud.root, d.hud.ctaBox, CREATIVE.mode === 'shimeji' ? CREATIVE.frames : {});
     this.pet.onGrab = () => this.sim.characterInteraction('drag');
     this.bindInput();
     d.hud.showHeadline(true);
@@ -197,6 +207,8 @@ export class GameView {
     const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
     return ((x - cx) / (r.w / 2 * k)) ** 2 + ((y - cy) / (r.h / 2 * k)) ** 2 <= 1;
   }
+  private petFloor(): number { return this.toScreen(0, SEAT, 0.9)[1]; }
+
   private toPlane(x: number, y: number, z: number): Vector3 {
     const W = this.d.stage.clientWidth, H = this.d.stage.clientHeight;
     this.ndc.set((x / W) * 2 - 1, -(y / H) * 2 + 1);
@@ -204,6 +216,11 @@ export class GameView {
     this.plane.constant = -z;
     this.ray.ray.intersectPlane(this.plane, this.hit);
     return this.hit;
+  }
+  /** Whether a stage y (CSS px) is over the tool tray. */
+  private overTray(y: number): boolean {
+    const t = this.d.tray.getBoundingClientRect(), s = this.d.stage.getBoundingClientRect();
+    return y >= t.top - s.top;
   }
   slotCenter(id: ToolId): [number, number] {
     const b = this.d.tray.querySelector<HTMLElement>(`[data-tool="${id}"]`)!.getBoundingClientRect();
@@ -225,6 +242,7 @@ export class GameView {
       e.stopPropagation();
       e.preventDefault();
       const id = slot.dataset.tool as ToolId;
+      this.d.sound.unlock();
       if (!this.sim.selectTool(id)) return;
       this.d.interaction();
       // A drag tool can be dragged straight out of its slot.
@@ -235,7 +253,7 @@ export class GameView {
         this.startPointer(e.clientX - s.left, e.clientY - s.top, true);
       }
     });
-    // The end-card button: TRY AGAIN replays, INSTALL / CONTINUE IN APP go to the store (sim-guarded, once).
+    // The end-card button: TRY AGAIN replays, INSTALL NOW goes to the store (sim-guarded, once).
     this.d.hud.cta.addEventListener('click', (e) => {
       e.stopPropagation();
       const kind = this.d.hud.cta.dataset.kind;
@@ -246,7 +264,13 @@ export class GameView {
       else if (kind === 'postinstall') this.d.install();
       else this.sim.cta();
     });
-    this.d.hud.cta2.addEventListener('click', (e) => { e.stopPropagation(); this.sim.cta(); });
+    // The small TRY AGAIN under the final card's store button replays; it never opens the store.
+    this.d.hud.cta2.addEventListener('click', (e) => { e.stopPropagation(); this.d.retry(); this.sim.replay(); });
+    // iOS Safari: with a page (or the page around an iframe) that can still scroll, bounce, zoom
+    // or open the long-press callout, it takes over a drag, swipe or hold and sends pointercancel.
+    // Cancelling the touch events (not on buttons: that would cancel their click) stops it.
+    const noScroll = (e: TouchEvent) => { if (!(e.target as HTMLElement).closest('button')) e.preventDefault(); };
+    for (const t of ['touchstart', 'touchmove'] as const) stage.addEventListener(t, noScroll, { passive: false });
     stage.addEventListener('pointerdown', (e) => {
       if ((e.target as HTMLElement).closest('button, .slot')) return;
       if (this.pointerId !== null) return;
@@ -273,15 +297,19 @@ export class GameView {
 
   private startPointer(x: number, y: number, fromSlot: boolean): void {
     const sim = this.sim;
+    this.d.sound.unlock();
     if (!fromSlot) this.d.interaction();
     this.down = { x, y, t: sim.time, onEgg: this.onEgg(x, y) };
     this.last = { x, y };
     this.rub = { len: 0, dir: 0 };
+    this.swiped = false;
     const id = sim.session.selectedTool;
+    if (!fromSlot && !id) sim.pokePlayable();
     if (!id || (sim.state !== 'INTERACTION' && sim.state !== 'TOOL_SELECTED')) return;
     const m = TOOL_RULES[id].mechanic;
-    if (m === 'tap') sim.tap(this.down.onEgg);
-    if (m === 'hold') sim.hold(true, this.onEgg(x, y, 1.35));
+    // Touch anywhere: a gesture on the stage counts wherever it lands, not only on the egg.
+    if (m === 'tap') sim.tap(true);
+    if (m === 'hold') sim.hold(true, true);
     if (m === 'drag' || m === 'rub') {
       this.dragging = true;
       this.tweens.clear();
@@ -294,43 +322,53 @@ export class GameView {
     const sim = this.sim;
     const id = sim.session.selectedTool;
     const dx = x - this.last.x;
+    const playing = sim.state === 'INTERACTION' || sim.state === 'TOOL_SELECTED';
     if (this.dragging && id) {
       this.followPointer(x, y, false);
-      if (TOOL_RULES[id].mechanic === 'rub' && (sim.state === 'INTERACTION' || sim.state === 'TOOL_SELECTED')) {
-        // A stroke ends where the horizontal direction reverses, or when it leaves the egg.
-        const on = this.onEgg(x, y, 1.15);
-        const dir = Math.sign(dx);
-        if (on && Math.abs(dx) > 0.5) {
-          if (this.rub.dir !== 0 && dir !== this.rub.dir) this.flushRub();
-          this.rub.dir = dir;
-          this.rub.len += Math.hypot(dx, y - this.last.y);
-        } else if (!on) this.flushRub();
+      if (TOOL_RULES[id].mechanic === 'rub' && playing) {
+        // Rubbing counts in any direction, anywhere on the stage: every stroke length of finger
+        // travel is one stroke (back-and-forth, up-and-down, circles all work).
+        this.rub.len += Math.hypot(dx, y - this.last.y);
+        const stroke = GAME.rubStrokeMinVh * this.d.stage.clientHeight * 1.05;
+        if (this.rub.len >= stroke) { this.sim.rubStroke(this.rub.len / this.d.stage.clientHeight); this.rub = { len: 0, dir: 0 }; }
+      }
+    }
+    // The axe chops the moment the finger has travelled far enough, without waiting for the lift.
+    if (id && playing && !this.swiped && TOOL_RULES[id].mechanic === 'swipe' && this.pointerId !== null) {
+      const H = this.d.stage.clientHeight;
+      if (Math.hypot(x - this.down.x, y - this.down.y) >= GAME.swipeMinVh * H) {
+        this.swiped = true;
+        sim.swipe((x - this.down.x) / H, (y - this.down.y) / H, true);
       }
     }
     this.last = { x, y };
   }
 
   private flushRub(): void {
-    if (this.rub.len > 0) this.sim.rubStroke(this.rub.len / this.d.stage.clientHeight);
+    // A leftover shorter than a stroke is dropped quietly (no jitter rejection to log).
+    if (this.rub.len >= GAME.rubStrokeMinVh * this.d.stage.clientHeight) this.sim.rubStroke(this.rub.len / this.d.stage.clientHeight);
     this.rub = { len: 0, dir: 0 };
   }
 
   private endPointer(x: number, y: number, cancel: boolean): void {
     const sim = this.sim;
+    // The system took the touch (pointercancel) after the finger had clearly moved: the player
+    // meant the gesture, so finish it where the finger last was instead of throwing it away.
+    if (cancel && Math.hypot(this.last.x - this.down.x, this.last.y - this.down.y) > 24) { x = this.last.x; y = this.last.y; cancel = false; }
     const id = sim.session.selectedTool;
     if (!id) { this.dragging = false; return; }
     const m = TOOL_RULES[id].mechanic;
     const H = this.d.stage.clientHeight;
     if (m === 'hold') sim.hold(false);
     const playing = sim.state === 'INTERACTION' || sim.state === 'TOOL_SELECTED';
-    if (!cancel && m === 'swipe' && playing) {
-      const r = this.eggRect();
-      const near = this.down.x > r.x - r.w * 0.5 && this.down.x < r.x + r.w * 1.5 && this.down.y < r.y + r.h * 0.75;
-      sim.swipe((x - this.down.x) / H, (y - this.down.y) / H, near);
+    if (!cancel && m === 'swipe' && playing && !this.swiped) {
+      sim.swipe((x - this.down.x) / H, (y - this.down.y) / H, true);
     }
     if (m === 'rub') { if (!cancel) this.flushRub(); }
     if (m === 'drag' && playing && this.dragging) {
-      if (!cancel) sim.drop(this.onEgg(x, y, 1.3));
+      // Released anywhere on the stage counts. Released back over the tray (a tap on the slot,
+      // or a drag that ends on the tray) does not: the tool floats back to its hover spot.
+      if (!cancel && !this.overTray(y)) sim.drop(true);
       // A miss (or a cancelled drag) floats the tool back to its hover spot.
       if (sim.state === 'INTERACTION' || sim.state === 'TOOL_SELECTED') this.toPose(id, this.P.hover[id], 0.3);
     }
@@ -423,8 +461,13 @@ export class GameView {
 
   private onEvent(ev: SimEvent): void {
     this.analytics.consume(ev, this.sim);
-    const { hud, egg, cam, tray, pedestal } = this.d;
+    const { hud, egg, tray, pedestal } = this.d;
     if (ev.type === 'tool_selected') {
+      if (ev.tool === 'hammer' || ev.tool === 'wand' || ev.tool === 'feather') {
+        if (CREATIVE.mode === 'video') this.d.hatchVideo.prepare(CREATIVE.clips[ev.tool].key);
+        else { const id = GameView.HATCH[ev.tool]; if (id) this.pet.prepare(id); }
+      }
+      this.d.sound.select(ev.tool);
       hud.showHeadline(false);
       hud.hideAll();
       tray.querySelectorAll<HTMLElement>('.slot').forEach((s) => s.classList.toggle('selected', s.dataset.tool === ev.tool));
@@ -437,7 +480,10 @@ export class GameView {
     if (ev.type === 'interaction_started') tray.classList.add('locked');
     if (ev.type === 'interaction_progress') {
       const tool = ev.tool;
-      if (tool === 'hammer') this.swing('hammer', () => this.hammerHit(ev.step), ev.step >= TOOL_RULES.hammer.required);
+      if (tool === 'hammer') {
+        this.d.sound.tap(ev.step);
+        this.swing('hammer', () => this.hammerHit(ev.step), ev.step >= TOOL_RULES.hammer.required);
+      }
       if (tool === 'feather') {
         egg.kick(1.2 + ev.step * 0.45, ev.step % 2 ? 1 : -1);
         egg.setCrack(ev.step >= 3 ? (ev.step - 2) * 0.15 : 0, new Vector3(0.6, EH * 0.6, 0.6));
@@ -448,13 +494,20 @@ export class GameView {
     if (ev.type === 'interaction_completed') this.resolveAnimation(ev.tool);
     if (ev.type === 'state') this.onState(ev.to);
     if (ev.type === 'hatch_success') {
+      this.d.sound.success(ev.rarity === 'secret');
       hud.hideAll();
-      const ch = ev.character, rar = ev.rarity;
-      const sub = `${COPY.charName[ch]} <span class="chip ${rar}">${COPY.rarity[rar]}</span>`;
-      hud.showBanner(COPY.result[ev.tool], 'title', sub);
-      cam.push = 1;
+      if (CREATIVE.mode === 'video') {
+        this.d.sound.duckMusic(true);
+        const clip = CREATIVE.clips[ev.tool as SuccessTool];
+        hud.showBanner(clip.title, 'title', clip.subtitle, true);
+      } else {
+        const ch = ev.character, rar = ev.rarity;
+        const sub = `${COPY.charName[ch]} <span class="chip ${rar}">${COPY.rarity[rar]}</span>`;
+        hud.showBanner(COPY.result[ev.tool], 'title', sub, true);
+      }
     }
     if (ev.type === 'hatch_failure') {
+      this.d.sound.fail();
       hud.hideAll();
       hud.showBurst(COPY.result[ev.tool]);
       tray.querySelector(`[data-tool="${ev.tool}"]`)?.classList.add('used');
@@ -469,7 +522,11 @@ export class GameView {
   }
 
   private showPostInstallDiscovery(): void {
-    const { hud, egg, cam } = this.d;
+    const { hud, egg, cam, pedestal } = this.d;
+    this.d.hatchVideo.stop();
+    pedestal.setBeam(0);
+    pedestal.setWave(0);
+    this.d.sound.duckMusic(false);
     cam.push = 0;
     hud.hideAll();
     hud.showHeadline(false);
@@ -489,21 +546,48 @@ export class GameView {
     hud.setProgress(null);
     hud.hideHand();
     if (tool === 'hammer' || tool === 'feather' || tool === 'wand') {
-      // Success build-up: the egg shakes harder, cracks spread, light pours out.
-      this.tweens.add(T, (k) => {
+      // Cinematic anticipation: camera leans in, egg trembles & glows, 3D light motes draw inward,
+      // and the pedestal's 3D volumetric light column rises smoothly.
+      this.tweens.add(T * 0.9, (k) => {
         egg.shake = 0.3 + k * 0.9;
         egg.setCrack(0.6 + k * 0.4, this.crackOrigin);
-        egg.uniforms.uCrackGlow.value = CONFIG.egg.crack.glow * (1 + k * 1.6);
-        pedestal.ringMaterial.uniforms.uPower.value = 1 + k * 1.5;
-      }, { ease: ease.inCubic });
+        egg.uniforms.uCrackGlow.value = CONFIG.egg.crack.glow * (1 + k * 2.3);
+        pedestal.ringMaterial.uniforms.uPower.value = 1 + k * 2.1;
+        cam.push = 0.55 * k;
+        if (k > 0.48) pedestal.setBeam(((k - 0.48) / 0.52) * 0.62);
+      }, { ease: ease.inOutCubic });
+      this.tweens.after(T * 0.46, () => {
+        this.d.vfx.magic.implode(this.v3.set(0, SEAT + EH * 0.62, 0.1), 28);
+      });
       this.tweens.after(T * 0.92, () => {
-        this.doFlash(0.6);
-        cam.shake(0.06);
+        this.d.tray.classList.add('away');
+        this.doFlash(0.55);
+        cam.shake(0.065);
         egg.shake = 0;
+        cam.push = 1.15;
+        this.tweens.add(0.68, (k) => { cam.push = 1.15 - 0.15 * k; }, { ease: ease.outCubic });
+        pedestal.setBeam(1.65);
+        this.tweens.add(1.25, (k) => { pedestal.setBeam(1.65 - 1.02 * k); }, { ease: ease.outCubic });
+        this.tweens.add(0.62, (k) => { pedestal.setWave(k); }, { ease: ease.outCubic, done: () => pedestal.setWave(0) });
+        this.tweens.add(0.95, (k) => { pedestal.ringMaterial.uniforms.uPower.value = 3.5 - 2.1 * k; }, { ease: ease.outCubic });
         this.d.fracture.breakOut(tool === 'wand' ? 'magic' : 'hatch');
+        const burstPos = this.v3.set(0, SEAT + EH * 0.82, 0.1);
         if (tool === 'wand') this.d.vfx.magic.release();
-        this.d.vfx.confetti.burst(this.v3.set(0, SEAT + EH * 0.85, 0.1), tool === 'hammer' ? 'common' : tool === 'wand' ? 'rare' : 'secret');
-        this.revealCharacter(tool);
+        else this.d.vfx.magic.burst(burstPos, 60);
+        this.d.vfx.confetti.burst(burstPos, 'secret');
+        this.tweens.after(0.28, () => this.d.vfx.confetti.burst(this.v3.set(0, SEAT + EH * 1.05, 0.15), 'rare'));
+        this.hideCharacters();
+        const r = this.eggRect(), st = this.d.stage;
+        if (CREATIVE.mode === 'video') {
+          const clip = CREATIVE.clips[tool];
+          const bottom = clip.bottom ?? 39;
+          const riseFrom = r.y + r.h * 0.68 - st.clientHeight * (1 - bottom / 100);
+          void this.d.hatchVideo.play(clip.key, riseFrom);
+          this.tweens.after(2.8, () => this.d.fracture.dissolve());
+        } else {
+          this.d.hatchVideo.markReveal();
+          this.revealCharacter(tool);
+        }
       });
     }
     if (tool === 'axe') {
@@ -571,10 +655,7 @@ export class GameView {
   /** Which pet hatches for each success tool (Shimeji catalog: common, rare, secret). */
   private static readonly HATCH: Partial<Record<ToolId, CharacterId>> = { hammer: 'tabby', wand: 'husky', feather: 'penguin' };
 
-  /** Floor line for the pet (CSS px): the top of the nest, a little in front of the egg. */
-  private petFloor(): number { return this.toScreen(0, SEAT, 0.9)[1]; }
-
-  /** The hatching moment: the pet pops out of the shell, rises to the middle of the screen,
+  /** The hatching moment (Shimeji mode): the pet pops out of the shell, rises to the hero spot,
    *  then the app's state machine drops it to the floor and it lives there like on a phone. */
   private revealCharacter(tool: ToolId): void {
     const id = GameView.HATCH[tool];
@@ -582,10 +663,6 @@ export class GameView {
     this.charShown = true;
     const r = this.eggRect();
     this.pet.hatch(id, r.x + r.w / 2, r.y + r.h * 0.55, this.petFloor());
-    // The energy ring steps back so the pet is the brightest thing on screen.
-    const ring = this.d.pedestal.ringMaterial.uniforms.uPower, p0 = ring.value as number;
-    this.tweens.add(1.2, (k) => { ring.value = p0 + (0.22 - p0) * k; }, { ease: ease.outCubic, delay: 0.3 });
-    // The shell melts away once the pet is down.
     this.tweens.after(2.8, () => this.d.fracture.dissolve());
   }
 
@@ -609,7 +686,7 @@ export class GameView {
       this.d.finish();
     }
     if (to === 'INITIAL') { hud.showHeadline(true); hud.showBubble(COPY.chooseTool); }
-    const endCard = to === 'CHARACTER_INTERACTION' || to === 'FIRST_FAILURE_END_CARD' || to === 'FINAL_END_CARD' || to === 'STORE_REDIRECT';
+    const endCard = to === 'HATCH_SUCCESS' || to === 'CHARACTER_INTERACTION' || to === 'FIRST_FAILURE_END_CARD' || to === 'FINAL_END_CARD' || to === 'STORE_REDIRECT';
     tray.classList.toggle('away', endCard);
     // End cards: the tool in hand bows out (scales away), the scene belongs to the result.
     const held = this.sim.session.selectedTool;
@@ -641,11 +718,14 @@ export class GameView {
       // Portrait: the mystery egg stands in for the real egg, which would otherwise poke out
       // underneath it — shrink the real one away. Landscape keeps it: the mystery sits beside it.
       if (!cam.landscape) this.tweens.add(0.5, (k) => { egg.root.scale.setScalar(Math.max(0.001, 1 - k)); }, { ease: ease.inOutCubic });
-      hud.showCta(r === 'second_failure' ? COPY.fail2.cta : COPY.success.cta, r === 'second_failure' ? 'continue' : 'install');
+      hud.showCta(r === 'second_failure' ? COPY.fail2.cta : COPY.success.cta, r === 'second_failure' ? 'continue' : 'install', true);
       tray.classList.add('locked');
     }
     if (to === 'REPLAY_RESET') {
       hud.hideAll();
+      hud.showHeadline(false);
+      this.d.hatchVideo.stop();
+      this.d.sound.duckMusic(false);
       this.tweens.clear();
       this.doFlash(0.55);
       this.tweens.after(GAME.replaySec * 0.55, () => this.doFlash(0.4));
@@ -658,6 +738,8 @@ export class GameView {
         egg.shake = 0; egg.lift = 0; egg.motion = 1;
         egg.uniforms.uCrackGlow.value = CONFIG.egg.crack.glow;
         pedestal.ringMaterial.uniforms.uPower.value = 1;
+        pedestal.setBeam(0);
+        pedestal.setWave(0);
         for (const t of TOOL_ORDER) this.rigs[t].visible = false;
         cam.push = 0;
       });
@@ -670,6 +752,9 @@ export class GameView {
   }
 
   // ------------------------------------------------------------------ frame
+
+  /** Something is moving fast (a tween, a drag, a held tool): render at the active frame rate. */
+  get busy(): boolean { return this.tweens.size > 0 || this.dragging || this.pointerId !== null; }
 
   update(dt: number): void {
     const sim = this.sim;
@@ -759,31 +844,58 @@ export class GameView {
       if (key !== this.petLayoutKey) { this.petLayoutKey = key; this.pet.layout(this.petFloor()); }
     }
     this.pet.update(dt);
-    this.updateHint();
+    this.updateHint(dt);
     void hud;
   }
 
-  /** The glove: one gesture demo per state and tool, placed on the real targets. */
-  private updateHint(): void {
+  /** Idle egg motion starts with a gentle wobble and escalates at stage 4, independently of the glove. */
+  private updateLure(dt: number, stage: number, key: string, prevStage: number): void {
+    if (!key.startsWith('tray:') || stage < 2) { this.lureClock = 0; return; }
+    if (stage >= 4 && prevStage < 4) this.lureClock = 0;
+    const was = this.lureClock;
+    this.lureClock += dt;
+    const per = stage >= 4 ? 0.75 : 1.7;
+    const beat = Math.floor(this.lureClock / per);
+    if (was === 0 || Math.floor(was / per) !== beat) this.d.egg.kick(stage >= 4 ? 1.25 : 0.45, beat % 2 ? 1 : -1);
+  }
+
+  /** Point at one tray slot while idle; teach the specific gesture only after a pick. */
+  private updateHint(dt: number): void {
     const sim = this.sim, hud = this.d.hud;
     const show = sim.hintVisible && !this.dragging && this.pointerId === null;
     const id = sim.session.selectedTool;
-    const trayTarget = TOOL_ORDER.find((tool) => !!TOOL_RULES[tool].character && sim.available(tool))
-      ?? TOOL_ORDER.find((tool) => sim.available(tool))
-      ?? 'hammer';
+    const trayTarget = sim.available(PREFERRED_HINT_TOOL) ? PREFERRED_HINT_TOOL
+      : TOOL_ORDER.find((tool) => !!TOOL_RULES[tool].character && sim.available(tool));
+    const stage = sim.idleStage;
+    // The resize event can switch the tray to two rows after the viewport dimensions change.
+    const layout = `${window.innerWidth}x${window.innerHeight}:${this.d.cam.landscape}`;
     const key = show
-      ? sim.state === 'INTERACTION' || sim.state === 'TOOL_SELECTED' ? `${id}` : `tray:${trayTarget}`
+      ? id ? `${id}` : trayTarget ? `tray:${trayTarget}:${layout}:${stage}` : ''
       : '';
+    const prevStage = Number(/^tray:.*:(\d)$/.exec(this.hintKey)?.[1] ?? 0);
+    this.updateLure(dt, stage, key, prevStage);
     if (key === this.hintKey) return;
     this.hintKey = key;
-    if (!show) { this.hintTarget = null; hud.hideHand(); return; }
+    const onTray = !!trayTarget && key.startsWith('tray:');
+    this.d.tray.classList.toggle('idle-pointing', onTray && stage > 0);
+    // Stage 3+: highlight the suggested tool. Stage 5 adds the tease above the same prompt.
+    const nudging = onTray && stage >= 3;
+    this.d.tray.classList.toggle('nudge', nudging);
+    this.d.tray.querySelectorAll<HTMLElement>('.slot').forEach((s) => s.classList.toggle('lure', nudging && s.dataset.tool === trayTarget));
+    if (nudging) hud.showIdlePrompt(stage >= 5, this.d.stage.clientHeight - this.d.tray.offsetTop);
     const r = this.eggRect();
+    const hidden = TOOL_ORDER.map((t) => TOOL_RULES[t].character).filter((c): c is NonNullable<typeof c> => !!c);
+    hud.showLure(onTray && stage >= 5 ? 2 : onTray && stage >= 4 ? 1 : 0, hidden, r.x, r.y, r.w, r.h);
+    if (!key) { this.hintTarget = null; hud.hideHand(); return; }
     const ex = r.x + r.w / 2, ey = r.y + r.h * 0.5;
-    if (key.startsWith('tray:')) {
-      const target = key.slice(5) as ToolId;
-      this.hintTarget = target;
-      const [sx, sy] = this.slotCenter(target);
-      hud.showHand('point', sx + 8, sy - 18);
+    if (onTray && trayTarget) {
+      this.hintTarget = trayTarget;
+      const { tray, stage: stageEl } = this.d;
+      const slot = tray.querySelector<HTMLElement>(`[data-tool="${trayTarget}"]`)!;
+      const t = tray.getBoundingClientRect(), s = stageEl.getBoundingClientRect();
+      // Use the slot's layout box so its glow animation cannot nudge the glove.
+      hud.showHand('point', t.left - s.left + tray.clientLeft + slot.offsetLeft + slot.offsetWidth / 2,
+        t.top - s.top + tray.clientTop + slot.offsetTop + slot.offsetHeight * 0.28);
       return;
     }
     this.hintTarget = id;
@@ -808,6 +920,7 @@ export class GameView {
       state: sim.state, session: { ...sim.session, previousFailedTools: [...sim.session.previousFailedTools] }, endReason: sim.endReason,
       egg: { x: r.x + r.w / 2, y: r.y + r.h / 2, w: r.w, h: r.h, top: r.y }, slots,
       tool: id ? this.toolScreen(id) : null, hint: sim.hintVisible, hintTool: this.hintTarget, steps: sim.steps,
+      hatchVideo: this.d.hatchVideo.debug(),
       visibleTools: TOOL_ORDER.filter((t) => this.rigs[t].visible),
       contactWorst: this.contact.worst,
       floorWorst: this.contact.floorWorst,

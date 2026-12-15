@@ -35,6 +35,7 @@ export class Confetti {
     this.mesh = new InstancedMesh(new PlaneGeometry(0.12, 0.17), mat, N);
     this.mesh.frustumCulled = false;
     this.mesh.count = 0;
+    this.mesh.visible = false;
     this.mesh.castShadow = true;
     for (let i = 0; i < N; i++) {
       this.ps.push({ p: new Vector3(), v: new Vector3(), q: new Quaternion(), w: new Vector3(), on: false, landed: false, phase: 0, flat: new Quaternion() });
@@ -50,6 +51,7 @@ export class Confetti {
     for (const s of [-1, 1]) this.pending.push({ t: 0.18, at: new Vector3(s * 1.55, at.y - 1.5, 0.7), n: rarity === 'common' ? 30 : 38, rarity, dir: -s });
     if (rarity !== 'common') this.pending.push({ t: 0.45, at: at.clone(), n: 40, rarity, dir: 0 });
     this.active = true;
+    this.mesh.visible = true;
   }
 
   /** `dir` 0: a fountain straight up; -1/1: a popper aimed up and across toward that side. */
@@ -115,6 +117,7 @@ export class Confetti {
     for (const c of this.ps) c.on = false;
     this.pending = [];
     this.mesh.count = 0;
+    this.mesh.visible = false;
     this.active = false;
   }
 }

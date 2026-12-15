@@ -57,6 +57,11 @@ export class Hud {
   readonly dim: HTMLElement;
   readonly mystery: HTMLElement;
   readonly failSub: HTMLElement;
+  /** Idle attract mode over the egg: a warm glow from inside, then a silhouette behind the shell. */
+  private lureGlow: HTMLElement;
+  private lurePeek: HTMLElement;
+  private lureLevel = 0;
+  private peekTimer = 0;
   private mysImgs: HTMLImageElement[] = [];
   private mysTimer = 0;
   private teaseTimer = 0;
@@ -70,6 +75,8 @@ export class Hud {
     this.root = root;
     this.headline = root.querySelector('#headline')!;
     this.bubble = el('div', 'bubble', root);
+    this.lureGlow = el('div', 'lure-glow', root);
+    this.lurePeek = el('div', 'lure-peek', root);
     this.hand = el('div', 'hand', root, GLOVE_SVG);
     this.progress = el('div', 'progress', root, '<div class="progress-fill"><i></i></div>');
     this.progressFill = this.progress.querySelector('.progress-fill')!;
@@ -100,7 +107,9 @@ export class Hud {
 
   hideAll(): void {
     for (const e of [this.bubble, this.hand, this.progress, this.banner, this.burst, this.ctaBox, this.dim, this.mystery, this.failSub]) e.classList.remove('show');
+    this.banner.classList.remove('reveal-pop');
     this.ctaTease.classList.remove('show');
+    this.showLure(0, [], 0, 0, 0, 0);
     if (this.mysTimer) { clearInterval(this.mysTimer); this.mysTimer = 0; }
     if (this.teaseTimer) { clearInterval(this.teaseTimer); this.teaseTimer = 0; }
   }
@@ -111,9 +120,17 @@ export class Hud {
    *  hold progress bar, 'top' hangs under the headline for the tap/swipe/drag tool instructions. */
   showBubble(text: string, pos: 'top' | 'mid' | 'low' = 'low'): void {
     this.bubble.innerHTML = richText(text);
+    this.bubble.classList.remove('idle');
     this.bubble.classList.toggle('top', pos === 'top');
     this.bubble.classList.toggle('mid', pos === 'mid');
     this.bubble.classList.add('show');
+  }
+
+  showIdlePrompt(tease: boolean, trayBottomInset: number): void {
+    this.bubble.innerHTML = `${tease ? `<span>${richText(COPY.idleTease)}</span>` : ''}<span class="idle-action">${richText(COPY.idleNudge)}</span>`;
+    this.bubble.style.setProperty('--tray-top-inset', `${trayBottomInset}px`);
+    this.bubble.classList.remove('top', 'mid');
+    this.bubble.classList.add('idle', 'show');
   }
 
   /** The glove demonstrates `g` at screen point (x, y) in CSS px; (dx, dy) is the travel for drags and swipes. */
@@ -134,12 +151,13 @@ export class Hud {
   }
 
   /** Big pill (successes) or comic burst (failures). `sub` adds a second line inside the plaque. */
-  showBanner(text: string, kind: 'pill' | 'title' = 'pill', sub = ''): void {
+  showBanner(text: string, kind: 'pill' | 'title' = 'pill', sub = '', pop = false): void {
     this.banner.innerHTML = `<span class="star l">${STAR_SVG}</span><span class="face"><span class="txt">${richText(text)}</span>${sub ? `<span class="sub">${sub}</span>` : ''}</span><span class="star r">${STAR_SVG}</span>`;
     this.banner.dataset.kind = kind;
     // The fail-sub line lives inside the banner so it anchors to the ribbon's bottom edge
     // (top: 100%) instead of a fixed viewport height that the tall failure ribbon overruns.
     this.banner.appendChild(this.failSub);
+    this.banner.classList.toggle('reveal-pop', pop);
     this.banner.classList.add('show');
   }
 
@@ -197,13 +215,35 @@ export class Hud {
     this.burst.classList.add('show');
   }
 
-  /** The small secondary button under store CTAs also opens the store (it is not a replay). */
-  showCta(label: string, kind: 'install' | 'retry' | 'continue' | 'postinstall'): void {
+  /** `retry`: a small TRY AGAIN under the store button, which replays (it never opens the store:
+   *  a replay label that redirects is a deceptive-redirect rejection on Unity and AppLovin). */
+  showCta(label: string, kind: 'install' | 'retry' | 'continue' | 'postinstall', retry = false): void {
     this.cta.textContent = label;
     this.cta.dataset.kind = kind;
     this.cta2.textContent = COPY.fail1.cta;
-    this.cta2.hidden = kind === 'retry' || kind === 'postinstall';
+    this.cta2.hidden = !retry || kind === 'retry' || kind === 'postinstall';
     this.ctaBox.classList.add('show');
+  }
+
+  /** Idle attract mode on the egg rect (CSS px): level 1 a pulsing glow from inside the shell,
+   *  level 2 adds the hidden characters' silhouettes taking turns behind it. 0 hides both. */
+  showLure(level: 0 | 1 | 2, chars: string[], x: number, y: number, w: number, h: number): void {
+    if (level === this.lureLevel) return;
+    this.lureLevel = level;
+    for (const e of [this.lureGlow, this.lurePeek]) {
+      e.style.left = `${x + w / 2}px`;
+      e.style.top = `${y + h / 2}px`;
+      e.style.width = `${w}px`;
+      e.style.height = `${h}px`;
+    }
+    this.lureGlow.classList.toggle('show', level >= 1);
+    if (this.peekTimer) { clearInterval(this.peekTimer); this.peekTimer = 0; }
+    if (level < 2) { this.lurePeek.classList.remove('show'); return; }
+    this.lurePeek.innerHTML = chars.map((c, i) => `<img class="${i === 0 ? 'on' : ''}" src="${PET_FRAMES[c][1]}" alt=""/>`).join('');
+    const imgs = [...this.lurePeek.querySelectorAll('img')];
+    let i = 0;
+    if (imgs.length > 1) this.peekTimer = window.setInterval(() => { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 2300);
+    this.lurePeek.classList.add('show');
   }
 }
 

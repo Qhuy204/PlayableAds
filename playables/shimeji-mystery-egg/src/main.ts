@@ -12,6 +12,7 @@ import { ContactPuffs } from './effects/ContactPuffs.ts';
 import { Pedestal } from './world/Pedestal.ts';
 import { Fracture } from './world/Fracture.ts';
 import { renderIcons } from './world/IconRenderer.ts';
+import { BAKED_ICONS } from './assets/icons/index.ts';
 import { TOOL_ORDER, createTools } from './world/Tools.ts';
 import { buildTray } from './ui/Tray.ts';
 import { Hud } from './ui/Hud.ts';
@@ -21,15 +22,26 @@ import { GameView } from './game/GameView.ts';
 import { Character, type ClipName } from './characters/Character.ts';
 import { setupFit, type FitState } from './characters/fitmode.ts';
 import { createAdapter } from './ad/adapter.ts';
+import { SoundFx } from './audio/SoundFx.ts';
+import { HatchVideo } from './game/HatchVideo.ts';
+import { CREATIVE } from './config/creative.ts';
+import { hideLoader, nextPaint, setLoad } from './ui/Loader.ts';
 
+/** Boot phase timestamps (ms since navigation), read by qa/bootprof.mjs. */
+const bootMarks: Record<string, number> = ((window as unknown as { __bootMarks?: Record<string, number> }).__bootMarks ??= {});
+const mark = (name: string) => { bootMarks[name] = Math.round(performance.now()); };
+mark('script');
 const stage = document.getElementById('stage')!;
 const params = new URLSearchParams(location.search);
 /** QA only: run the game clock faster (software WebGL renders a frame or two per second). */
 const simSpeed = Math.min(8, Math.max(1, Number(params.get('simspeed')) || 1));
 const forced = (['high', 'medium', 'low'] as const).find((q) => q === params.get('q')) ?? null;
 
-function boot(): void {
+async function boot(): Promise<void> {
+  // Let the loading screen paint before the scene is built: everything below is CPU-heavy.
+  await nextPaint(2);
   if (!webglAvailable()) {
+    hideLoader();
     document.getElementById('fallback')!.hidden = false;
     return;
   }
@@ -37,26 +49,19 @@ function boot(): void {
   const cam = new CameraManager();
   cam.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const view = new Renderer(stage, scene, cam.camera, forced);
+  mark('renderer');
+  setLoad(0.15);
+  await nextPaint();
   const lights = new Lighting(scene, view.renderer);
+  mark('lights');
   const env = new Environment(scene, view.renderer, CONFIG.quality[view.tier].particles);
   const pedestal = new Pedestal();
-  const egg = new Egg(view.renderer);
+  mark('env');
+  const egg = new Egg(view.renderer, CONFIG.quality[view.tier].marbleSize);
+  mark('egg');
+  setLoad(0.4);
+  await nextPaint();
   scene.add(env.root, pedestal.root, egg.root);
-  const fracture = new Fracture(egg);
-  scene.add(fracture.group);
-  const puffs = new ContactPuffs(1);
-  scene.add(puffs.points);
-  const iceFx = new IceFx();
-  scene.add(iceFx.points);
-  const vfx = new Vfx(fracture);
-  scene.add(vfx.root);
-  const contact = new Vector3();
-  // Dust from the rim of the egg's base, where the camera can see it.
-  const baseR = egg.profile.r(CONFIG.egg.height * 0.07) + 0.06;
-  egg.onContact = (x, side, power) => {
-    contact.set(x * 0.3, CONFIG.pedestal.seatY + 0.06, 0);
-    puffs.emit(contact, baseR, side, power);
-  };
 
   // Floor reflection: mirrored clones (shared geometry and materials) drawn in the background
   // pass, so they come out blurred like a glossy floor and cost no extra full-resolution pass.
@@ -77,6 +82,27 @@ function boot(): void {
     }
   };
 
+  // Start compiling the opening shaders as soon as the visible core exists. Fracture geometry,
+  // tools and VFX pools are then built while the driver compiles in parallel
+  // (KHR_parallel_shader_compile), instead of one long synchronous stall in the first frame.
+  const openingCompile = view.compileAsync([env.root, mirror]);
+  mark('compileStart');
+  setLoad(0.5);
+  await nextPaint();
+  const fracture = new Fracture(egg);
+  const puffs = new ContactPuffs(1);
+  scene.add(puffs.points);
+  const iceFx = new IceFx();
+  scene.add(iceFx.points);
+  const vfx = new Vfx(fracture, CONFIG.quality[view.tier].slimeRes);
+  const contact = new Vector3();
+  // Dust from the rim of the egg's base, where the camera can see it.
+  const baseR = egg.profile.r(CONFIG.egg.height * 0.07) + 0.06;
+  egg.onContact = (x, side, power) => {
+    contact.set(x * 0.3, CONFIG.pedestal.seatY + 0.06, 0);
+    puffs.emit(contact, baseR, side, power);
+  };
+
   const applyTier = (t: QualityTier) => {
     const q = CONFIG.quality[t];
     lights.setShadows(q.shadows, q.shadowMap);
@@ -87,14 +113,22 @@ function boot(): void {
   applyTier(view.tier);
 
   // Tools: real 3D models; the tray shows icons rendered from the same models.
+  mark('fx');
   const tools = createTools(view.tier === 'high');
+  mark('tools');
+  setLoad(0.7);
+  await nextPaint();
   const toolList = TOOL_ORDER.map((id) => tools[id]);
   const showcase = params.get('view') === 'tools';
   const preset = params.get('ui');
   const charView = params.get('view') === 'chars';
   const fitMode = params.get('view') === 'fit';
   const review = showcase || preset !== null || charView || fitMode;
-  const icons = renderIcons(view.renderer, scene.environment, toolList, 160);
+  // The tray icons are baked from these same models (qa/bakeicons.mjs), so the tray is complete
+  // on the first frame and boot spends no GPU time on icons. ?icons=live renders them again.
+  const liveIcons = params.get('icons') === 'live';
+  const placeholderIcon = 'data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=';
+  const icons: Record<string, string> = liveIcons ? Object.fromEntries(TOOL_ORDER.map((id) => [id, placeholderIcon])) : BAKED_ICONS;
   const shelf = new Group();
   scene.add(shelf);
   if (review) toolList.forEach((tool, i) => {
@@ -111,6 +145,19 @@ function boot(): void {
   if (showcase) { egg.root.visible = false; eggClone.visible = false; document.getElementById('headline')!.hidden = true; }
   const tray = buildTray(document.getElementById('hud')!, icons);
   const hud = new Hud(document.getElementById('hud')!);
+  const sound = new SoundFx();
+  const clipMap = CREATIVE.mode === 'video' ? Object.fromEntries(Object.values(CREATIVE.clips).map((c) => [c.key, c])) : {};
+  const hatchVideo = new HatchVideo(hud.root, view.renderer, clipMap);
+  hatchVideo.compile();
+  const VIDEO_BY_TOOL_INFO = CREATIVE.mode === 'video'
+    ? Object.fromEntries(Object.entries(CREATIVE.clips).map(([t, c]) => [t, { key: c.key, title: c.title, subtitle: c.subtitle, size: c.size ?? 28, bottom: c.bottom ?? 39 }]))
+    : null;
+  (window as unknown as { __soundDebug: () => unknown }).__soundDebug = () => sound.debug();
+  hud.onMute = (muted) => {
+    sound.setMuted(muted);
+    hatchVideo.setMuted(muted);
+    if (!muted) { sound.unlock(); sound.preview(); }
+  };
   (window as unknown as { __toolTris: () => unknown }).__toolTris = () => Object.fromEntries(toolList.map((tl) => {
     let n = 0, calls = 0;
     tl.root.traverse((o) => { const m = o as unknown as { isMesh?: boolean; isInstancedMesh?: boolean; count?: number; geometry?: { index: { count: number } | null; attributes: { position: { count: number } } } }; if (!m.isMesh || !m.geometry) return; calls++; n += ((m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3) * (m.isInstancedMesh ? m.count! : 1); });
@@ -183,7 +230,7 @@ function boot(): void {
     if (preset === 'fail') { egg.setScorch(1); hud.showBurst(COPY.result.bomb); }
     if (preset === 'frozen') { egg.setFrost(1, leftSide); hud.showBurst(COPY.result.ice); }
     if (preset === 'retry') { egg.setCrack(0.6, leftSide); hud.showBurst(COPY.result.axe); hud.showFailSub(COPY.fail1.sub); hud.showCta(COPY.fail1.cta, 'retry'); tray.querySelector('[data-tool="axe"]')!.classList.add('used'); }
-    if (preset === 'final') { egg.setScorch(1); hud.showBanner(COPY.fail2.title.replace('CLOSE!', '*CLOSE!*'), 'title'); hud.showMystery(['tabby', 'husky', 'penguin'], COPY.fail2.sub, COPY.fail2.line); hud.showCta(COPY.fail2.cta, 'continue'); }
+    if (preset === 'final') { egg.setScorch(1); hud.showBanner(COPY.fail2.title.replace('CLOSE!', '*CLOSE!*'), 'title'); hud.showMystery(['tabby', 'husky', 'penguin'], COPY.fail2.sub, COPY.fail2.line); hud.showCta(COPY.fail2.cta, 'continue', true); }
   };
   for (const k of ['crack', 'frost', 'scorch'] as const) {
     const v = params.get(k);
@@ -229,19 +276,36 @@ function boot(): void {
   // Gameplay (the default): the sim decides, GameView moves things.
   const installs: number[] = [];
   const ad = createAdapter({
-    store: {
-      ios: 'https://apps.apple.com/search?term=Mooshi%20Shimeji',
-      android: 'https://play.google.com/store/apps/details?id=com.androidapp.mooshi.ah_shimeji.my_screen_pet',
-    },
-    onPause: () => setRunning(false),
-    onResume: () => setRunning(true),
+    // Only preview and MRAID open a store link themselves; Meta, Google and TikTok send the viewer
+    // to the campaign's destination, and their bundles must carry no store URL (written this way so
+    // esbuild drops the strings from those bundles).
+    store:
+      typeof __PLAYABLE_BUILD__ !== 'string' ||
+      __PLAYABLE_BUILD__ === 'preview' ||
+      __PLAYABLE_BUILD__ === 'applovin' ||
+      __PLAYABLE_BUILD__ === 'unity' ||
+      __PLAYABLE_BUILD__ === 'mraid'
+        ? {
+            ios: 'https://apps.apple.com/search?term=Mooshi%20Shimeji',
+            android: 'https://play.google.com/store/apps/details?id=com.androidapp.mooshi.ah_shimeji.my_screen_pet',
+          }
+        : { ios: '', android: '' },
+    onPause: () => { setRunning(false); sound.suspend(); },
+    onResume: () => { setRunning(true); sound.resume(); },
   });
+  mark('beforeAwait');
+  await openingCompile;
+  mark('compiled');
+  setLoad(0.9);
+  scene.add(fracture.group, vfx.root);
   const game = review ? null : new GameView({
     scene, cam, egg, pedestal, tools, puffs, iceFx, vfx, fracture, hud, tray, stage,
     install: () => { installs.push(performance.now()); ad.install(); },
     interaction: () => ad.interaction(),
     finish: () => ad.finish(),
     retry: () => ad.retry(),
+    sound,
+    hatchVideo,
   });
 
   const resize = () => {
@@ -255,14 +319,61 @@ function boot(): void {
     document.documentElement.classList.toggle('landscape', cam.landscape);
   };
   resize();
-  window.addEventListener('resize', () => { resize(); applyPreset(); });
+  let running = false;
+  let resizePending = false;
+  window.addEventListener('resize', () => {
+    if (running) resizePending = true;
+    else { resize(); applyPreset(); view.render(); }
+  });
   applyPreset();
 
   const clock = new Timer();
   let t = 0;
   let frames = 0;
-  let running = false;
-  const frame = () => {
+  let shadowTimer = 0;
+  // ---- Frame pacing. Never above 60 fps (ProMotion displays tick at 120 Hz), and 30 fps while
+  // the scene is calm: no touch for a moment, no tween, no drag. The calm scene only has slow
+  // idle motion (egg wobble, clouds, sparkles), so halving its frames is invisible but halves
+  // the GPU load, which is what heats a phone.
+  let lastInput = -1e9, pointersDown = 0, lastFrameAt = 0;
+  const onInput = () => { lastInput = performance.now(); };
+  window.addEventListener('pointerdown', () => { pointersDown++; onInput(); }, { capture: true, passive: true });
+  window.addEventListener('pointerup', () => { pointersDown = Math.max(0, pointersDown - 1); onInput(); }, { capture: true, passive: true });
+  window.addEventListener('pointercancel', () => { pointersDown = Math.max(0, pointersDown - 1); onInput(); }, { capture: true, passive: true });
+  window.addEventListener('pointermove', onInput, { capture: true, passive: true });
+  const FPS = CONFIG.fps;
+  const targetMs = (now: number) => {
+    const calm = pointersDown === 0 && now - lastInput > FPS.calmAfterInputSec * 1000 && !(game?.busy ?? false) && simSpeed === 1;
+    return 1000 / (calm ? FPS.calm : FPS.active);
+  };
+  let iconsStarted = false;
+  const generateIcons = () => {
+    if (iconsStarted) return;
+    iconsStarted = true;
+    // The tray icons come first: an empty tray reads as a broken ad. Interaction-only programs
+    // (fracture, failure VFX) then compile in the background, long before the first hit lands.
+    setTimeout(() => {
+      const icon = () => renderIcons(view.renderer, scene.environment, toolList, 160, {
+        hdr: true,
+        redraw: () => view.render(),
+        onIcon: (id, url) => {
+          const img = tray.querySelector<HTMLImageElement>(`[data-tool="${id}"] img`);
+          if (img) img.src = url;
+        },
+      }).then(() => { if (!running) view.render(); });
+      const compile = () => view.compileAsync([env.root, mirror]);
+      if (liveIcons) icon().then(compile, compile); else void compile();
+    }, 0);
+  };
+  const frame = (now: number = performance.now()) => {
+    const target = targetMs(now);
+    // 2 ms slack: rAF timestamps jitter, and a 60 Hz tick must still land a 30 fps frame.
+    if (now - lastFrameAt < target - 2) return;
+    const interval = now - lastFrameAt;
+    lastFrameAt = now;
+    if (resizePending) { resizePending = false; resize(); applyPreset(); }
+    const stable = pointersDown === 0 && now - lastInput > FPS.calmAfterInputSec * 1000 && !(game?.busy ?? false);
+    if (stable) view.applyPendingTier();
     clock.update();
     const raw = clock.getDelta();
     const dt = Math.min(raw, 1 / 20);
@@ -281,18 +392,32 @@ function boot(): void {
     env.update(t);
     lights.update(t);
     cam.apply(dt);
-    if (fit) { view.renderer.render(scene, fit.cam); } else { view.render(); }
-    view.sample(raw * 1000);
+    // Shadows are large soft forms: refreshing the shadow map at 30 Hz is indistinguishable
+    // here and halves that pass when the scene renders at 60 fps.
+    const r = view.renderer;
+    r.shadowMap.autoUpdate = false;
+    shadowTimer -= dt;
+    if (shadowTimer <= 0) { r.shadowMap.needsUpdate = true; shadowTimer = 1 / 30 - 0.002; }
+    if (fit) { r.render(scene, fit.cam); } else { view.render(); hatchVideo.render(dt); }
+    if (stable && frames > 1 && interval < 1000) view.sample(interval, target);
+    if (frames === 1) generateIcons();
   };
   const setRunning = (on: boolean) => {
     if (on === running) return;
     running = on;
     view.renderer.setAnimationLoop(on ? frame : null);
-    if (on) { clock.update(); clock.getDelta(); }
+    if (on) { clock.update(); clock.getDelta(); lastFrameAt = 0; }
   };
   // Draw one static frame so the container can preview the ad without gameplay starting.
   // The adapter releases the animation loop only when the network says the ad may run.
   view.render();
+  mark('firstRender');
+  // Keep the loader up until that frame is really on screen. The GPU can need seconds for the
+  // first scene frame (pipeline creation, texture uploads) and rAF waits for it; a timer would
+  // reveal an empty stage meanwhile. A hidden page keeps the loader until it becomes visible.
+  setLoad(0.97);
+  requestAnimationFrame(() => requestAnimationFrame(hideLoader));
+  generateIcons();
   ad.whenReady(() => setRunning(true));
   view.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setRunning(false); });
   view.canvas.addEventListener('webglcontextrestored', () => setRunning(true));
@@ -363,7 +488,7 @@ function boot(): void {
     });
     return out.sort((a, b) => b[1] - a[1]);
   };
-  (window as unknown as { __game: () => unknown }).__game = () => (game ? { ...game.qa(), installs: installs.length } : null);
+  (window as unknown as { __game: () => unknown }).__game = () => (game ? { ...game.qa(), installs: installs.length, mode: CREATIVE.mode, variant: CREATIVE.id, ...(VIDEO_BY_TOOL_INFO ? { clips: VIDEO_BY_TOOL_INFO } : {}) } : null);
   (window as unknown as { __qa: () => unknown }).__qa = () => ({
     frames,
     tier: view.tier,
@@ -373,4 +498,4 @@ function boot(): void {
   });
 }
 
-boot();
+boot().catch((e) => { hideLoader(); throw e; });

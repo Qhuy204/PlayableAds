@@ -170,6 +170,19 @@ function trimBloomMips(bloom: UnrealBloomPass, activeMips: number): void {
 }
 
 
+/** Compile only renderables whose layers match the camera pass. renderer.compile(scene) ignores
+ * object layers while enumerating materials, so using it directly creates expensive lit variants
+ * for blurred-background materials that will only ever render in the unlit background pass. */
+function compileLayerPass(renderer: WebGLRenderer, scene: Scene, camera: PerspectiveCamera): void {
+  scene.traverse((object) => {
+    const renderable = object as Mesh;
+    if (!(renderable.isMesh || (renderable as unknown as { isPoints?: boolean }).isPoints || (renderable as unknown as { isLine?: boolean }).isLine || (renderable as unknown as { isSprite?: boolean }).isSprite)) return;
+    if (!object.layers.test(camera.layers)) return;
+    renderer.compile(object, camera, scene);
+  });
+}
+
+
 /** Create the same MeshDepthMaterial program variants the shadow map will later use, without
  * drawing the shadow map during shader warmup (drawing would force immediate compilation). */
 function compileShadowDepthVariants(renderer: WebGLRenderer, scene: Scene, camera: PerspectiveCamera): void {
@@ -333,6 +346,7 @@ export class Renderer {
    * compile() uses visibility traversal, but no pixels are drawn here.
    */
   async compileAsync(backgroundObjects: Object3D[] = [], tier: QualityTier = this.tier): Promise<void> {
+    void backgroundObjects;
     const postScene = new Scene();
     // Same position/uv-only triangle shape as three.js' internal FullscreenTriangleGeometry:
     // even an unused normal attribute would produce different program cache keys.
@@ -381,21 +395,25 @@ export class Renderer {
       this.renderer.setRenderTarget(null);
       this.renderer.compile(screenScene, this.quadCam);
       this.renderer.setRenderTarget(hdrTarget);
+      const layerMask = this.camera.layers.mask;
       if (compileSettings.dof && compileSettings.shadows) {
         // The depth-of-field background pass looks through a camera limited to LAYER_BG. The
         // light rig is on layer 0, so those materials are unlit, shadowless program variants.
-        const layerMask = this.camera.layers.mask;
         this.camera.layers.set(LAYER_BG);
         this.renderer.shadowMap.enabled = false;
-        for (const object of backgroundObjects) this.renderer.compile(object, this.camera, this.scene);
-        this.camera.layers.mask = layerMask;
+        compileLayerPass(this.renderer, this.scene, this.camera);
+        this.camera.layers.set(0);
         this.renderer.shadowMap.enabled = true;
-        this.renderer.compile(this.scene, this.camera);
+        compileLayerPass(this.renderer, this.scene, this.camera);
         compileShadowDepthVariants(this.renderer, this.scene, this.camera);
       } else {
-        this.renderer.compile(this.scene, this.camera);
+        // Low renders both layers in one lit composer pass.
+        this.camera.layers.set(0);
+        this.camera.layers.enable(LAYER_BG);
+        compileLayerPass(this.renderer, this.scene, this.camera);
         if (compileSettings.shadows) compileShadowDepthVariants(this.renderer, this.scene, this.camera);
       }
+      this.camera.layers.mask = layerMask;
 
       const compileIssueMs = performance.now() - compileT0;
       // compileAsync() cannot be used for both shadow variants: materialProperties.currentProgram

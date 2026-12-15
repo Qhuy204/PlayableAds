@@ -50,7 +50,11 @@ These get an ad rejected on most networks, and they are deceptive design in any 
   phone's own interface to trigger a tap. (Showing the app's real screens inside a drawn phone
   frame is fine: it is clearly part of the ad.);
 - a button that looks like a game control and opens the store. A real control does its job; a
-  store button says what it does ("Install", "Get the app", "Play free");
+  store button says what it does ("Install", "Get the app", "Play free"). In particular, a
+  secondary "TRY AGAIN" button on a failure end card must genuinely replay — never silently open
+  the store;
+- an idle hint hand that baits the viewer into a guaranteed loss. Point at a deterministic,
+  reload-stable winning action;
 - opening the store without a tap, on the first tap (AppLovin, Unity), or from a timer;
 - a countdown that pressures the viewer and starts before they touch anything (AppLovin);
 - hiding or moving the container's own close button. Leave the top corners clear: about 50 px on
@@ -76,6 +80,12 @@ These get an ad rejected on most networks, and they are deceptive design in any 
 - Emulator and retro-console apps: never ship or show a commercial game's ROM, art or music.
 - Generated art and audio are assets like any other: the same ownership and accuracy rules apply,
   and the ad must still show what the product really does.
+- **GPS, family locator and phone tracker apps:** Google Ads (*Enabling dishonest behavior*) and
+  Meta strictly prohibit promoting covert tracking, partner/spouse surveillance or "spy without
+  consent" hooks ("catch a cheater", "track secretly", "read messages"). Frame GPS playables
+  strictly around **mutual-consent family/friends safety circles**, **parent-child safety**,
+  **finding one's own lost phone**, or **navigation/speed/route utilities**. Never fake OS
+  location-permission popups or fake emergency/stalker alerts.
 
 ## Before handover
 

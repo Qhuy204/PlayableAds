@@ -9,8 +9,21 @@
  * scripts/check-playable.mjs reads that tag to confirm a file is the build it claims to be.
  * Tests may pass createAdapter({ network }) instead.
  *
+ * Build each network's bundle on its own, with esbuild `define: { __PLAYABLE_BUILD__: '"google"' }`.
+ * The other networks' calls then fold to `false` and the minifier drops them: a Google build
+ * carries no mraid.open, no window.open and (see the store option) no store URL, which Meta's
+ * and TikTok's scanners can read as redirect code. Without the define (the self-test, or one
+ * bundle shared by every network) every branch stays.
+ *
  * Contracts and their verification status: ../references/networks.md
  */
+
+/**
+ * The network this bundle was built for, or undefined. Test it only in the inline form
+ * `typeof __PLAYABLE_BUILD__ !== 'string' || __PLAYABLE_BUILD__ === 'x'`: esbuild cannot fold it
+ * through a variable or a helper function, and the dead branch would stay in the bundle.
+ */
+declare const __PLAYABLE_BUILD__: string | undefined;
 
 export type Network =
   | 'preview'
@@ -43,7 +56,11 @@ export interface StoreUrls {
 export interface AdapterOptions {
   /** Defaults to window.__PLAYABLE_NETWORK__, then 'preview'. */
   network?: Network;
-  /** Passed to mraid.open() on MRAID networks and opened in a new tab in 'preview'. */
+  /**
+   * Passed to mraid.open() on MRAID networks and opened in a new tab in 'preview'. The other
+   * networks take the destination from the campaign: in their bundles pass empty strings, so no
+   * store link ships (see the store block in a playable's main.ts).
+   */
   store: StoreUrls;
   /** Stop the loop, tweens and audio. Called when the container or the page hides the ad. */
   onPause?: () => void;
@@ -111,6 +128,10 @@ function resolveNetwork(host: Host, explicit?: Network): Network {
     // Fail at build/QA time: a typo must not ship as a silent 'preview' build.
     throw new Error(`playable adapter: unknown network "${raw}"`);
   }
+  if (typeof __PLAYABLE_BUILD__ === 'string' && raw !== __PLAYABLE_BUILD__) {
+    // A per-network bundle has only its own network's calls: under another tag the CTA would be dead.
+    throw new Error(`playable adapter: this bundle was built for "${__PLAYABLE_BUILD__}", not "${raw}"`);
+  }
   return raw as Network;
 }
 
@@ -173,7 +194,13 @@ export function createAdapter(options: AdapterOptions): PlayableAdapter {
       }
     };
 
-    const mraid = host.mraid;
+    const mraid =
+      typeof __PLAYABLE_BUILD__ !== 'string' ||
+      __PLAYABLE_BUILD__ === 'applovin' ||
+      __PLAYABLE_BUILD__ === 'unity' ||
+      __PLAYABLE_BUILD__ === 'mraid'
+        ? host.mraid
+        : undefined;
     if (mraidFamily && mraid && typeof mraid.addEventListener === 'function') {
       const watch = (): void => {
         // MRAID 2 fires viewableChange(boolean); MRAID 3 fires exposureChange(percentage, ...).
@@ -206,7 +233,11 @@ export function createAdapter(options: AdapterOptions): PlayableAdapter {
       return;
     }
 
-    if (network === 'mintegral' && typeof host.gameReady === 'function') {
+    if (
+      (typeof __PLAYABLE_BUILD__ !== 'string' || __PLAYABLE_BUILD__ === 'mintegral') &&
+      network === 'mintegral' &&
+      typeof host.gameReady === 'function'
+    ) {
       // The container calls these. Both spellings are seen in the wild; see references/networks.md.
       host.gameStart = host.mintGameStart = () => setViewable(true);
       host.gameClose = host.mintGameClose = () => setViewable(false);
@@ -238,32 +269,42 @@ export function createAdapter(options: AdapterOptions): PlayableAdapter {
     if (now - lastInstall < INSTALL_DEBOUNCE_MS) return false;
     lastInstall = now;
 
+    // Each branch is guarded by the build, so a per-network bundle keeps only its own call.
     try {
       switch (network) {
         case 'meta':
         case 'moloco':
-          if (host.FbPlayableAd) {
+          if (
+            (typeof __PLAYABLE_BUILD__ !== 'string' || __PLAYABLE_BUILD__ === 'meta' || __PLAYABLE_BUILD__ === 'moloco') &&
+            host.FbPlayableAd
+          ) {
             log('install', 'FbPlayableAd.onCTAClick');
             host.FbPlayableAd.onCTAClick();
             return true;
           }
           break;
         case 'google':
-          if (host.ExitApi) {
+          if ((typeof __PLAYABLE_BUILD__ !== 'string' || __PLAYABLE_BUILD__ === 'google') && host.ExitApi) {
             log('install', 'ExitApi.exit');
             host.ExitApi.exit();
             return true;
           }
           break;
         case 'tiktok':
-          if (typeof host.openAppStore === 'function') {
+          if (
+            (typeof __PLAYABLE_BUILD__ !== 'string' || __PLAYABLE_BUILD__ === 'tiktok') &&
+            typeof host.openAppStore === 'function'
+          ) {
             log('install', 'openAppStore');
             host.openAppStore();
             return true;
           }
           break;
         case 'mintegral':
-          if (typeof host.install === 'function') {
+          if (
+            (typeof __PLAYABLE_BUILD__ !== 'string' || __PLAYABLE_BUILD__ === 'mintegral') &&
+            typeof host.install === 'function'
+          ) {
             log('install', 'install');
             host.install();
             return true;
@@ -272,16 +313,26 @@ export function createAdapter(options: AdapterOptions): PlayableAdapter {
         case 'applovin':
         case 'unity':
         case 'mraid':
-          if (host.mraid && typeof host.mraid.open === 'function') {
+          if (
+            (typeof __PLAYABLE_BUILD__ !== 'string' ||
+              __PLAYABLE_BUILD__ === 'applovin' ||
+              __PLAYABLE_BUILD__ === 'unity' ||
+              __PLAYABLE_BUILD__ === 'mraid') &&
+            host.mraid &&
+            typeof host.mraid.open === 'function'
+          ) {
             log('install', 'mraid.open');
             host.mraid.open(storeUrl());
             return true;
           }
           break;
         case 'preview':
-          log('install', 'window.open');
-          host.open?.(storeUrl(), '_blank');
-          return true;
+          if (typeof __PLAYABLE_BUILD__ !== 'string' || __PLAYABLE_BUILD__ === 'preview') {
+            log('install', 'window.open');
+            host.open?.(storeUrl(), '_blank');
+            return true;
+          }
+          break;
       }
     } catch (err) {
       log('install-error', err);
@@ -296,7 +347,7 @@ export function createAdapter(options: AdapterOptions): PlayableAdapter {
     if (finished) return;
     finished = true;
     log('finish');
-    if (network === 'mintegral') {
+    if ((typeof __PLAYABLE_BUILD__ !== 'string' || __PLAYABLE_BUILD__ === 'mintegral') && network === 'mintegral') {
       try {
         host.gameEnd?.();
       } catch (err) {
@@ -309,7 +360,7 @@ export function createAdapter(options: AdapterOptions): PlayableAdapter {
     if (!finished) return;
     finished = false;
     log('retry');
-    if (network === 'mintegral') {
+    if ((typeof __PLAYABLE_BUILD__ !== 'string' || __PLAYABLE_BUILD__ === 'mintegral') && network === 'mintegral') {
       try {
         host.gameRetry?.();
       } catch (err) {

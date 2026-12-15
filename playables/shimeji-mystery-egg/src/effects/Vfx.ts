@@ -13,8 +13,8 @@ export class Vfx {
   readonly magic = new Magic();
   readonly confetti = new Confetti();
 
-  constructor(fracture: Fracture) {
-    this.slime = new Slime(fracture);
+  constructor(fracture: Fracture, slimeRes?: number) {
+    this.slime = new Slime(fracture, slimeRes);
     this.root.add(this.slime.root, this.blast.root, this.magic.root, this.confetti.mesh);
   }
 

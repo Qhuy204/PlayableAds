@@ -6,6 +6,7 @@
  */
 import { Sim } from '../src/game/sim.ts';
 import { GAME, TOOL_RULES } from '../src/config/tools.ts';
+import { BEHAVIOR } from '../src/config/behavior.ts';
 
 const DT = 1 / 60;
 let passed = 0, failed = 0;
@@ -69,9 +70,24 @@ const pick = (s, tool) => { s.wait(0.3); const ok = s.selectTool(tool); s.wait(G
   pick(s, 'bomb');
   play.bomb(s);
   check('bomb: second failure reaches the final card', s.until('FINAL_END_CARD', 10) && s.endReason === 'second_failure' && s.session.failureCount === 2);
-  check('final card: no third attempt', s.selectTool('hammer') === false && s.state === 'FINAL_END_CARD');
-  check('final card: no redirect until CONTINUE IN APP', s.count('store_redirect_requested') === 0);
-  check('final card: CONTINUE IN APP redirects once', s.cta() === true && s.cta() === false && s.count('store_redirect_requested') === 1);
+  check('final card: no tool pick straight from the card', s.selectTool('hammer') === false && s.state === 'FINAL_END_CARD');
+  check('final card: no redirect until INSTALL NOW', s.count('store_redirect_requested') === 0);
+  check('final card: INSTALL NOW redirects once', s.cta() === true && s.cta() === false && s.count('store_redirect_requested') === 1);
+  check('final card: no replay after the store call', (s.replay(), s.state === 'STORE_REDIRECT'));
+}
+
+// 4a. Second failure, then TRY AGAIN: a real replay (never the store); the failed tools stay locked.
+{
+  const s = boot();
+  pick(s, 'axe'); play.axe(s); s.until('FIRST_FAILURE_END_CARD', 10);
+  s.replay(); s.until('TOOL_SELECTION', 3);
+  pick(s, 'bomb'); play.bomb(s);
+  check('retry2: at the final card', s.until('FINAL_END_CARD', 10) && s.endReason === 'second_failure');
+  s.replay();
+  check('retry2: TRY AGAIN replays', s.until('TOOL_SELECTION', 3) && s.count('store_redirect_requested') === 0);
+  check('retry2: failed tools stay locked', pick(s, 'axe') === false && pick(s, 'bomb') === false);
+  pick(s, 'hammer'); play.hammer(s);
+  check('retry2: the third attempt can still hatch', s.until('CHARACTER_INTERACTION', 10) && s.endReason === 'success');
 }
 
 // 4b. Linger on the failure card past the session cap, then replay: the second attempt must
@@ -129,14 +145,40 @@ const pick = (s, tool) => { s.wait(0.3); const ok = s.selectTool(tool); s.wait(G
   check('ice: drop on the egg fails (freeze)', s.until('FIRST_FAILURE_END_CARD', 10) && s.session.failureCount === 1);
 }
 
-// 8. Idle: neutral end card, no redirect.
+// 8. Idle: by default an untouched visit never ends itself (attract mode loops; the network's close
+// button is the way out). A network that opts in gets the neutral end card, never a redirect.
 {
   const s = boot();
-  s.wait(GAME.idleEndSec - 0.5);
-  check('idle: still waiting before the timeout', s.state === 'INITIAL');
-  s.wait(1);
-  check('idle: end card at the timeout', s.state === 'FINAL_END_CARD' && s.endReason === 'idle');
-  check('idle: never redirects by itself', s.count('store_redirect_requested') === 0);
+  check('idle: the idle end card is off by default', BEHAVIOR.idleEndCard === false && s.idleEnds === false);
+  s.wait(BEHAVIOR.idleEndCardSec * 3);
+  check('idle: untouched visit keeps playing the attract mode', s.state === 'INITIAL' && s.idleStage === 5);
+  check('idle: never redirects by itself', s.count('store_redirect_requested') === 0 && s.count('first_interaction') === 0);
+  const o = boot();
+  o.idleEnds = true;
+  o.wait(BEHAVIOR.idleEndCardSec - 0.5);
+  check('idle opt-in: still waiting before the timeout', o.state === 'INITIAL');
+  o.wait(1);
+  check('idle opt-in: neutral end card at the timeout', o.state === 'FINAL_END_CARD' && o.endReason === 'idle' && o.count('store_redirect_requested') === 0);
+}
+
+// 8b. Idle escalation (config/behavior.ts): glove, wobble, glow + text, demo, shake, silhouette.
+// A stray touch jumps to the text nudge; the first pick clears it all.
+{
+  const s = boot();
+  const at = (t) => { s.wait(t - s.idleClock); return s.idleStage; };
+  const B = BEHAVIOR;
+  check('idle: nothing before the first hint', at(B.firstHintSec - 0.2) === 0 && !s.hintVisible);
+  check('idle: the glove points after firstHintSec', at(B.firstHintSec + 0.1) === 1 && s.hintVisible);
+  check('idle: the egg wobbles after wobbleSec', at(B.wobbleSec + 0.1) === 2);
+  check('idle: glow and text after enhancedHintSec', at(B.enhancedHintSec + 0.1) === 3);
+  check('idle: still pointing at 8 seconds, with no demo', at(8.1) === 3 && s.hintVisible && s.session.selectedTool === null);
+  check('idle: shake and glow after shakeSec', at(B.shakeSec + 0.1) === 4);
+  check('idle: silhouette after teaseSec', at(B.teaseSec + 0.1) === 5 && s.state === 'INITIAL');
+  check('idle: timings rise in order', B.firstHintSec < B.wobbleSec && B.wobbleSec < B.enhancedHintSec && B.enhancedHintSec < B.shakeSec && B.shakeSec < B.teaseSec);
+  s.pokePlayable();
+  check('idle: a stray touch goes to the text nudge', s.idleStage === 3);
+  pick(s, 'hammer');
+  check('idle: the first pick clears the hint stage', s.idleStage === 0);
 }
 
 // 9-10. Rapid picks and switching.
@@ -164,7 +206,7 @@ const pick = (s, tool) => { s.wait(0.3); const ok = s.selectTool(tool); s.wait(G
   s.tap(true);
   check('hammer: two taps inside one swing count once', s.steps === 1);
   check('hint: hidden after a valid gesture', !s.hintVisible);
-  s.wait(GAME.hintAfterSec + 0.1);
+  s.wait(BEHAVIOR.gameplayIdleSec + 0.1);
   check('hint: returns after inactivity', s.hintVisible);
   s.swipe(0, 0.3, true);
   check('wrong gesture for the tool is ignored', s.steps === 1);
@@ -176,10 +218,12 @@ const pick = (s, tool) => { s.wait(0.3); const ok = s.selectTool(tool); s.wait(G
 {
   const s = boot();
   pick(s, 'axe');
-  s.swipe(0.3, 0.12, true);
   s.swipe(0.0, 0.03, true);
+  s.swipe(0.02, -0.04, true);
   s.swipe(0.0, 0.3, false);
-  check('axe: sideways, short or far-from-egg swipes are ignored', s.steps === 0 && s.state === 'INTERACTION');
+  check('axe: short flicks and far-from-egg swipes are ignored', s.steps === 0 && s.state === 'INTERACTION');
+  s.swipe(0.3, 0.05, true);
+  check('axe: a sideways slash chops', s.steps === 1);
 }
 {
   const s = boot();

@@ -95,8 +95,10 @@ thumb that fit:
    from `renderer.setAnimationLoop` with an accumulator and a clamped delta, exactly as in 2D.
 3. **No shadow maps.** Use blob shadows (a dark disc under each moving object). If a shadow map is
    truly needed: one directional light, 512-1024 map, tight frustum.
-4. **No postprocessing.** No bloom chain, no EffectComposer passes. Fake glow with additive
-   sprites. MSAA (`antialias: true`) is the one cheap luxury; keep it.
+4. **Be cautious with postprocessing.** Avoid bloom/EffectComposer by default. If a hero PBR scene
+   truly needs `UnrealBloomPass`, harden every custom shader against Apple Metal `NaN` propagation
+   (see `references/three-setup.md` -> *Apple Metal shader & bloom safety*) and never let a second
+   WebGL context run alongside it. MSAA (`antialias: true`) is the one cheap luxury; keep it.
 5. **Pause means pause.** On the adapter's `onPause`, stop the animation loop and mute; on
    `onResume`, restart. three.js never pauses itself.
 6. **Dispose on replay.** Every `geometry.dispose()`, `material.dispose()`, `texture.dispose()`.
@@ -105,9 +107,20 @@ thumb that fit:
    the loop; re-init on `webglcontextrestored`. Rare, real, and silent without the handler.
 8. **No WebGL, no crash.** If context creation fails, fall back to a still image plus the end
    card. Some inventory really lacks WebGL; the ad must still sell.
-9. **One canvas, one context.** Browsers cap the number of live WebGL contexts; never stack them.
+9. **One canvas, one context.** Browsers — especially iOS Safari/WKWebView — drop frames or tear
+   when two WebGL contexts run concurrently. Release any boot-probe context immediately, and draw
+   any overlay video (`VideoTexture` chroma-key quad) inside the main `WebGLRenderer` (`autoClear = false`)
+   rather than creating a second WebGL canvas.
 10. **Input in screen space.** Prefer mapping drags and taps to 2D logic (lane left/right, spin
     velocity). Raycast into the scene only when the viewer truly picks objects.
+11. **Keep reveals in the same 3D lighting language.** Do not slap flat 2D radial circles, 4-point
+    stars, or spinning fan spokes over a PBR 3D scene — they look cheap and clash with tone mapping.
+    Build hero reveals with low-poly 3D volumetric light columns (open flared cylinder + view-angle
+    Fresnel edge fade + HDR emissive), 3D perspective ground ripples, subtle camera lean-in/pull-back,
+    and sparse 3D light motes.
+12. **Do not resize or drop quality mid-gesture.** Changing renderer pixel ratio or canvas size
+    during an active hold clears the backbuffer unless re-rendered in the same frame, exposing the
+    page background as flashes.
 
 Setup code, resize, color space and lighting details: [references/three-setup.md](references/three-setup.md).
 
@@ -126,13 +139,16 @@ Setup code, resize, color space and lighting details: [references/three-setup.md
 
 ## QA notes for 3D
 
-- WebGL2 works in headless Chromium through SwiftShader with no extra flags (verified 1 December
-  2026, Playwright chromium-1255). Screenshots and pixel checks are valid; **frame-rate numbers
-  are not** - SwiftShader renders on CPU, 10-100x slower than a phone. Correctness in CI,
-  performance on a real device.
+- Headless Chromium can run either SwiftShader (CPU, 10-100x slower than a phone; screenshots valid
+  but frame-rate numbers are not) or the desktop machine's real GPU (e.g. Windows D3D11 with
+  `--use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist`) for fast visual/filmstrip QA. Neither
+  replaces a real iPhone test: Windows D3D11 hides Apple Metal GLSL `pow()` `NaN` bugs and iOS
+  multi-context glitches.
 - Add pixel checks to the browser QA: sample the canvas (or the screenshot) and require varied,
   non-black, non-transparent pixels in the scene area. A broken pipeline renders black without
   throwing.
+- Capture a 5-6 frame filmstrip of timed reveals (charge -> burst -> emerge -> hero) and review by
+  eye. Automated checks pass even when effects look tacky or poorly timed.
 - Test the fallback: run once with WebGL disabled (`--disable-webgl` in Chromium) and require the
   still-image end card path.
 - Everything else - bots, endings, idle timeout, fake containers, per-network export - is

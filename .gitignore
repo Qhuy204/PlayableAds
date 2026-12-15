@@ -1,1 +1,5 @@
 node_modules/
+/tmp-catalog/zips/*.zip
+/dist/
+/qa/out/
+/tmp-memes/

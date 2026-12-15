@@ -4,8 +4,20 @@
     {
       "name": "mystery-egg",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["playables/mystery-egg/tools/serve.mjs", "5178"],
+      "runtimeArgs": [
+        "playables/mystery-egg/tools/serve.mjs",
+        "5178"
+      ],
       "port": 5178
+    },
+    {
+      "name": "preview-hub",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/preview-hub.mjs",
+        "5190"
+      ],
+      "port": 5190
     }
   ]
 }

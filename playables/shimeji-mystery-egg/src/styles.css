@@ -2,6 +2,7 @@
 @font-face { font-family: 'Fredoka'; font-weight: 700; font-display: block; src: url('./assets/fonts/Fredoka-Bold.woff2') format('woff2'); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: #2a1160; }
+html, body { overscroll-behavior: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 body { font-family: 'Fredoka', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 700; user-select: none; -webkit-user-select: none; touch-action: none; }
 #stage { position: fixed; inset: 0; overflow: hidden; }
 #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -27,6 +28,28 @@ body { font-family: 'Fredoka', 'Arial Rounded MT Bold', system-ui, sans-serif; f
 .slot { aspect-ratio: 0.86; border: 2px solid rgba(255, 255, 255, 0.55); border-radius: 22%; padding: 4%; cursor: pointer;
   background: linear-gradient(#efe6ff, #c5aef6 70%, #b298ef); display: grid; place-items: center;
   box-shadow: inset 0 -0.5vh 0 rgba(90, 50, 180, 0.35), inset 0 2px 0 #fff; }
+/* Don't tween the tray between portrait and landscape under a stationary idle glove. */
+.tray.idle-pointing:not(.away) { transition-property: opacity; }
+/* Idle: the tool the glove points at glows and bounces (the rest of the tray stays still). */
+.tray.nudge .slot.lure { animation: slot-lure 1.1s ease-in-out infinite; }
+@keyframes slot-lure {
+  0%, 60%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 224, 102, 0), inset 0 2px 0 #fff; }
+  25% { transform: scale(1.14) translateY(-8%); box-shadow: 0 0 2.2vh 0.8vh rgba(255, 224, 102, 0.95), inset 0 2px 0 #fff; }
+}
+/* Idle attract mode over the egg: a warm glow from inside, then a silhouette behind the shell. */
+.lure-glow, .lure-peek { position: absolute; pointer-events: none; opacity: 0; transform: translate(-50%, -50%); transition: opacity .6s; }
+.lure-glow { border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255, 236, 170, 0.9), rgba(255, 176, 70, 0.5) 55%, rgba(255, 140, 40, 0) 100%); }
+.lure-glow.show { opacity: 1; animation: lure-pulse .8s ease-in-out infinite alternate; }
+@keyframes lure-pulse { from { opacity: .5; transform: translate(-50%, -50%) scale(.9); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } }
+.lure-peek img { position: absolute; left: 22%; top: 18%; width: 56%; height: 64%; object-fit: contain; opacity: 0; filter: brightness(0); transition: opacity .7s; }
+.lure-peek img.on { opacity: .55; }
+.lure-peek.show { opacity: 1; animation: lure-peek 2.3s ease-in-out infinite; }
+@keyframes lure-peek { 0%, 100% { transform: translate(-50%, -48%) scale(.97); } 50% { transform: translate(-50%, -53%) scale(1.02); } }
+@media (prefers-reduced-motion: reduce) {
+  .tray.nudge .slot.lure { animation: none; box-shadow: 0 0 0 3px #ffe066, inset 0 2px 0 #fff; }
+  .lure-glow.show, .lure-peek.show { animation: none; }
+}
 .slot img { width: 118%; height: 118%; object-fit: contain; filter: drop-shadow(0 0.5vh 0.4vh rgba(50, 20, 110, 0.45)); pointer-events: none; }
 html.landscape .tray { left: auto; right: 3vw; bottom: 50%; transform: translateY(50%); width: 32vw; grid-template-columns: repeat(3, 1fr); border-radius: 8%; }
 html.landscape #hud { align-items: flex-start; padding-left: 4vw; padding-top: 6vh; }
@@ -52,20 +75,29 @@ html.landscape .headline { align-items: flex-start; font-size: min(7vw, 9vh); }
 .bubble.top { top: 9%; font-size: min(7vw, 3.9vh); }
 .bubble.mid { top: 70%; }
 .bubble.top::after { display: none; }
+.bubble.idle { inset-inline: 0; top: auto; bottom: calc(var(--tray-top-inset) + 0.9em);
+  width: max-content; max-width: 92%; margin-inline: auto; text-align: center; white-space: normal;
+  animation: none; transform: none; }
+.bubble.idle > span { display: block; }
+.bubble.idle .idle-action { color: #e0359a; }
+html.landscape .bubble.idle { bottom: calc(env(safe-area-inset-bottom, 0px) + 5vh); }
 @keyframes bob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-0.18em); } }
 
 /* Tutorial glove. --x/--y: fingertip target in px; --dx/--dy: travel. */
-.hand { position: absolute; left: var(--x); top: var(--y); width: min(19vw, 10.5vh); margin-left: -38%; margin-top: -4%;
+/* The fingertip (38% across, 4% down the glove) sits on (--x, --y). The offset is in the glove's own
+   width: a % margin would be a % of the screen width and pushed the glove 150-320 px left, off screen. */
+.hand { --hw: min(19vw, 10.5vh); position: absolute; left: var(--x); top: var(--y); width: var(--hw); margin-left: calc(var(--hw) * -0.38); margin-top: calc(var(--hw) * -0.04);
   filter: drop-shadow(0 0.6vh 0.7vh rgba(40, 0, 90, 0.4)); transform-origin: 40% 10%; z-index: 5; }
 .hand svg { display: block; width: 100%; }
-.hand[data-g="point"] { animation: h-point 1.1s ease-in-out infinite; transform: rotate(-24deg); }
+.hand[data-g="point"] { --hw: min(11vw, 7vh); margin-left: calc(var(--hw) * -0.421); margin-top: calc(var(--hw) * -0.025);
+  transform-origin: 42.1% 2%; transform: rotate(-24deg); }
 .hand[data-g="tap"] { animation: h-tap 0.9s ease-in-out infinite; }
 .hand[data-g="hold"] { animation: h-hold 1.6s ease-in-out infinite; }
 .hand[data-g="swipe-down"], .hand[data-g="swipe-side"], .hand[data-g="drag"] { animation: h-move 1.5s cubic-bezier(.45, 0, .3, 1) infinite; }
-@keyframes h-point { 0%, 100% { transform: rotate(-24deg) translate(0, 0); } 50% { transform: rotate(-24deg) translate(0.6vh, 1.4vh); } }
 @keyframes h-tap { 0%, 100% { transform: rotate(-14deg) translateY(-1.6vh) scale(1); } 45% { transform: rotate(-14deg) translateY(0) scale(0.9); } 60% { transform: rotate(-14deg) translateY(0) scale(0.92); } }
 @keyframes h-hold { 0% { transform: rotate(-14deg) translateY(-1.4vh); } 25%, 85% { transform: rotate(-14deg) translateY(0) scale(0.9); } 100% { transform: rotate(-14deg) translateY(-1.4vh); } }
-@keyframes h-move { 0% { transform: rotate(-14deg) translate(0, 0) scale(0.94); opacity: 0; } 12% { opacity: 1; } 75% { transform: rotate(-14deg) translate(var(--dx), var(--dy)) scale(0.94); opacity: 1; } 100% { transform: rotate(-14deg) translate(var(--dx), var(--dy)); opacity: 0; } }
+/* Translate in screen coordinates before tilting so a gesture stays on target. */
+@keyframes h-move { 0% { transform: translate(0, 0) rotate(-14deg) scale(0.94); opacity: 0; } 12% { opacity: 1; } 75% { transform: translate(var(--dx), var(--dy)) rotate(-14deg) scale(0.94); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(-14deg); opacity: 0; } }
 .hand[data-g="hold"]::after, .hand[data-g="tap"]::after { content: ''; position: absolute; left: 22%; top: -6%; width: 46%; aspect-ratio: 1; border-radius: 50%;
   border: 0.5vh solid rgba(255, 214, 90, 0.95); box-shadow: 0 0 1.2vh rgba(255, 190, 60, 0.9); animation: ripple 0.9s ease-out infinite; }
 @keyframes ripple { 0% { transform: scale(0.4); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
@@ -116,3 +148,40 @@ html.landscape .headline { align-items: flex-start; font-size: min(7vw, 9vh); }
 .burst .txt em { font-style: normal; color: #e8262e; display: block; font-size: 1.12em; }
 @keyframes pop { from { transform: translate(-50%, -50%) rotate(-3deg) scale(0.3); } to { transform: translate(-50%, -50%) rotate(-3deg) scale(1); } }
 
+
+/* Boot loading screen: painted before the bundle runs, faded out on the first scene frame.
+   Every animation is transform/opacity only, so the compositor keeps it moving while boot blocks. */
+#loader { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(120% 70% at 50% 38%, #8d63ec 0%, #5a2fc4 42%, #33157f 78%, #230c5c 100%); color: #fff; pointer-events: none;
+  transition: opacity .35s ease; --p: 0.04; overflow: hidden; }
+#loader.done { opacity: 0; }
+#loader .ld-stage { position: relative; width: min(52vw, 30vh); aspect-ratio: 338 / 380; margin-bottom: 5vh; }
+#loader .ld-glow { position: absolute; left: -40%; right: -40%; top: -30%; bottom: -30%;
+  background: radial-gradient(closest-side, rgba(255, 214, 120, .55), rgba(255, 140, 230, .28) 45%, rgba(140, 90, 255, 0) 75%);
+  animation: ld-pulse 2.2s ease-in-out infinite; will-change: transform, opacity; }
+#loader .ld-shadow { position: absolute; left: 18%; right: 18%; bottom: -7%; height: 9%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(15, 0, 45, .55), rgba(15, 0, 45, 0)); animation: ld-shadow 1.4s ease-in-out infinite; will-change: transform; }
+#loader .ld-egg { position: absolute; inset: 0; background: url('./assets/loader-egg.webp') center / contain no-repeat;
+  transform-origin: 50% 92%; animation: ld-hop 1.4s ease-in-out infinite; will-change: transform; filter: drop-shadow(0 1vh 2vh rgba(40, 0, 90, .35)); }
+#loader b { position: absolute; width: 2.2vh; height: 2.2vh; animation: ld-twinkle 1.6s ease-in-out infinite; will-change: transform, opacity;
+  background: radial-gradient(closest-side, #fff 0 18%, rgba(255, 240, 180, 0) 60%), conic-gradient(from 45deg, transparent 0 20%, #fff7d1 22% 28%, transparent 30% 45%, #fff7d1 47% 53%, transparent 55% 70%, #fff7d1 72% 78%, transparent 80% 95%, #fff7d1 97%);
+  -webkit-mask: radial-gradient(closest-side, #000 55%, transparent 100%); mask: radial-gradient(closest-side, #000 55%, transparent 100%); }
+#loader b:nth-of-type(1) { left: -10%; top: 20%; animation-delay: -.2s; }
+#loader b:nth-of-type(2) { right: -8%; top: 8%; animation-delay: -.9s; width: 1.6vh; height: 1.6vh; }
+#loader b:nth-of-type(3) { left: -16%; top: 64%; animation-delay: -1.3s; width: 1.4vh; height: 1.4vh; }
+#loader b:nth-of-type(4) { right: -14%; top: 52%; animation-delay: -.5s; }
+#loader b:nth-of-type(5) { left: 74%; top: -8%; animation-delay: -1.1s; width: 1.3vh; height: 1.3vh; }
+#loader .ld-bar { position: relative; width: min(62vw, 36vh); height: 2.4vh; border-radius: 999px; padding: .45vh; box-sizing: border-box; overflow: hidden;
+  background: rgba(20, 0, 60, .45); box-shadow: inset 0 .3vh .6vh rgba(0, 0, 0, .35), 0 0 0 .35vh rgba(255, 255, 255, .28); }
+#loader .ld-bar i { display: block; height: 100%; border-radius: 999px; transform-origin: 0 50%; transform: scaleX(var(--p)); transition: transform .35s ease-out;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 55%), linear-gradient(90deg, #ffd84a, #ffa64d 45%, #ff7ad9); will-change: transform; }
+#loader .ld-bar::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); animation: ld-shine 1.5s linear infinite; will-change: transform; }
+#loader p { margin: 1.6vh 0 0; font-family: 'Fredoka', 'Arial Rounded MT Bold', system-ui, -apple-system, sans-serif; font-weight: 700;
+  font-size: min(5.6vw, 3.1vh); letter-spacing: .03em; text-shadow: 0 .35vh 0 rgba(40, 0, 100, .55); }
+@keyframes ld-hop { 0%, 100% { transform: translateY(0) rotate(-4deg); } 25% { transform: translateY(-3.5%) rotate(0deg); } 50% { transform: translateY(0) rotate(4deg); } 75% { transform: translateY(-3.5%) rotate(0deg); } }
+@keyframes ld-shadow { 0%, 50%, 100% { transform: scaleX(1); } 25%, 75% { transform: scaleX(.86); } }
+@keyframes ld-pulse { 0%, 100% { transform: scale(.92); opacity: .75; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes ld-twinkle { 0%, 100% { transform: scale(.2) rotate(0deg); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+@keyframes ld-shine { from { transform: translateX(-120%); } to { transform: translateX(380%); } }
+@media (prefers-reduced-motion: reduce) { #loader .ld-egg, #loader .ld-glow, #loader .ld-shadow, #loader b, #loader .ld-bar::after { animation: none; } }

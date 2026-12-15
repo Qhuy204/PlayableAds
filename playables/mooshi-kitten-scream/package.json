@@ -1,0 +1,23 @@
+{
+  "name": "mooshi-kitten-scream",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node tools/build.mjs google",
+    "dev": "node tools/build.mjs && node tools/serve.mjs",
+    "shots": "node qa/shots.mjs",
+    "sim": "node tools/play.mjs",
+    "qa:network": "node qa/network.mjs",
+    "qa:sound": "node qa/sound.mjs",
+    "export": "node ../../.devin/skills/playable-core/scripts/export-playable.mjs dist/build/{net}.html --name mooshi-kitten-scream --out dist --networks google --orientation both"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "esbuild": "0.27.0",
+    "playwright": "1.65.1",
+    "three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -109,11 +109,14 @@ async function openPage(tier, scenario) {
     await page.waitForFunction(() => window.__game().state === 'INTERACTION', null, { timeout: 30000, polling: 50 });
   };
   const measure = async (label) => {
-    const a = await page.evaluate(() => ({
-      frames: window.__qa().frames,
-      now: performance.now(),
-      heap: performance.memory ? performance.memory.usedJSHeapSize : 0,
-    }));
+    const a = await page.evaluate(() => {
+      window.__perfReset?.();
+      return {
+        frames: window.__qa().frames,
+        now: performance.now(),
+        heap: performance.memory ? performance.memory.usedJSHeapSize : 0,
+      };
+    });
     await page.waitForFunction((x) => window.__qa().frames >= x, a.frames + measureFrames, { timeout: 180000, polling: 50 });
     const b = await page.evaluate(() => ({
       frames: window.__qa().frames,

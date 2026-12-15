@@ -49,6 +49,7 @@ export class ContactPuffs {
     });
     this.points = new Points(g, this.mat);
     this.points.frustumCulled = false;
+    this.points.visible = false;
   }
 
   setViewportScale(px: number, fovDeg: number): void {
@@ -61,6 +62,7 @@ export class ContactPuffs {
    * the side the egg tips to; 0 spreads them along the whole front (a landing). `power` 0..1.
    */
   emit(center: Vector3, radius: number, side: number, power: number): void {
+    this.points.visible = true;
     const n = Math.round(10 + power * 14);
     for (let k = 0; k < n; k++) {
       const i = this.next;
@@ -81,8 +83,10 @@ export class ContactPuffs {
   }
 
   update(dt: number): void {
+    let any = false;
     for (let i = 0; i < N; i++) {
       if (this.life[i] >= this.ttl[i]) { this.alpha[i] = 0; continue; }
+      any = true;
       this.life[i] += dt;
       // Clamp: past the end (1 - k) goes negative and ** 1.5 is NaN, which bloom spreads to the whole frame.
       const k = Math.min(1, this.life[i] / this.ttl[i]);
@@ -99,6 +103,7 @@ export class ContactPuffs {
     g.attributes.position.needsUpdate = true;
     g.attributes.aAlpha.needsUpdate = true;
     g.attributes.aSize.needsUpdate = true;
+    this.points.visible = any;
   }
 }
 

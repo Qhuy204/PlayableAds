@@ -1,0 +1,11 @@
+import { launch } from './browser.mjs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+const browser = await launch();
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await page.goto(pathToFileURL(path.join(root, 'dist/index.html')).href + '?q=low', { timeout: 90000 });
+await page.waitForFunction(() => window.__qa && window.__qa().frames > 8, null, { timeout: 120000 });
+await page.screenshot({ path: 'qa/shots/opening-now.png' });
+console.log('floorWorst:', await page.evaluate(() => window.__qa().contact?.floorWorst ?? 'n/a'), 'shellWorst:', await page.evaluate(() => window.__qa().contact?.worst ?? 'n/a'));
+await browser.close();

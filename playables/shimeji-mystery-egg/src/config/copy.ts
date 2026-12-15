@@ -1,9 +1,12 @@
 /** Every on-screen line. `*text*` marks the emphasized part (coloured). */
+import { CREATIVE } from './creative.ts';
 import type { ToolId } from '../world/Tools.ts';
 
 export const COPY = {
   headline: ['Can you hatch', 'this egg?'] as [string, string],
   chooseTool: 'Choose your *tool!*',
+  idleNudge: 'Tap a tool!',
+  idleTease: 'Who is inside?',
   instruction: {
     hammer: 'Keep *tapping!*',
     axe: 'Swipe to *chop!*',
@@ -21,11 +24,11 @@ export const COPY = {
     ice: 'Too cold *to hatch!*',
   } satisfies Record<ToolId, string>,
   rarity: { common: 'COMMON', rare: 'RARE', secret: 'SECRET' },
-  charName: { tabby: 'Brown Tabby Cat', husky: 'Husky', penguin: 'Penguin Noel' },
+  charName: CREATIVE.mode === 'shimeji' ? CREATIVE.names : { tabby: 'Brown Tabby Cat', husky: 'Husky', penguin: 'Penguin Noel' },
   discoverMore: 'Discover more *characters!*',
   success: { title: 'YOU HATCHED IT!', rare: 'RARE CHARACTER UNLOCKED!', secret: 'SECRET CHARACTER UNLOCKED!', sub: 'Discover more characters!', cta: 'INSTALL NOW' },
   fail1: { title: 'HATCH FAILED!', sub: 'Wrong tool! *Try another one!*', cta: 'TRY AGAIN' },
-  fail2: { title: 'SO CLOSE!', sub: "Can you discover what's inside?", line: 'More eggs. More characters. More surprises.', cta: 'CONTINUE IN APP' },
+  fail2: { title: 'SO CLOSE!', sub: "Can you discover what's inside?", line: 'More eggs. More characters. More surprises.', cta: 'INSTALL NOW' },
 };
 
 /** "Swipe to *chop!*" -> safe HTML with the emphasized span. */

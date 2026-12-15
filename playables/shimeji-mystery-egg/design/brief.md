@@ -15,6 +15,21 @@
   They replace the prompt's invented Mochi / Luna / Pip, so the ad shows characters the app has.
   Thumbnails: `tmp-catalog/thumbs/`.
 
+## Featured catalog variants
+
+Six Google Ads creatives reuse Mystery Egg's opening, gestures, and replay flow. A fixed roster
+of 18 distinct catalog IDs assigns three characters to each creative: one each for hammer, wand,
+and feather. It mixes six anime characters, four cats and dogs, and eight holiday characters.
+The idle glove points to one fixed winning tool per creative.
+The variants showcase the app's real sprite animations,
+not a claim that the installed app contains the egg minigame or gives away premium pets.
+
+`tools/pet-variants.json` records each catalog ID, label, and tool. Prepare the sprite assets with
+`python tools/prep_pet_variants.py` using authorized catalog ZIPs cached in `tmp-catalog/zips/`.
+`npm run build:pets` creates preview HTML and Google ZIPs under `dist/pets/`. No catalog request
+or credential is used by the playable. Run `node qa/pet-variants.mjs` to verify the revealed sprite,
+tool hint, and CTA against the Google container fake.
+
 ## Milestones
 
 | M | Deliverable for acceptance | Status |
@@ -124,10 +139,14 @@ scene). Can be cut further in M8 if a device test asks for it.
 - **Rules first, in pure TypeScript** (`src/game/sim.ts`, data in `src/config/tools.ts`): the 15
   states of the brief, the session data, state-specific input permissions, one resolution per
   attempt, the failure counter kept through replay, failed tools locked (configurable), the CTA
-  guarded to fire once and only from an end card. Endings: success, second failure, untouched for
-  30 s (idle), and after the first touch the attempt ends only after 15 s without interaction
+  guarded to fire once and only from an end card. Endings: success, second failure, and after
+  the first touch the attempt ends only after 15 s without interaction
   (timeout) — active play is never cut off (Unity/Liftoff: 60–90 s engaged sessions correlate
   with retention); 120 s hard cap is a pathological-input backstop.
+- **Untouched opening** (`src/config/behavior.ts`): point at a winning tool at 2.5 s, wobble at
+  3 s, highlight that slot and nudge at 5 s, shake and glow at 12 s, show the silhouette at 15 s.
+  The hand stays on its assigned slot (one per creative); no gesture demo or store action.
+  The 20 s idle end card is opt-in and stays disabled on AppLovin.
 - **Gestures** (`src/game/GameView.ts`), all on Pointer Events with pointer capture:
   hammer = tap the egg (3, one per swing), axe = downward swipe (>= 9% of the viewport height,
   vertical-dominant, started near the egg), bomb and ice = drag straight out of the slot (or from
@@ -269,6 +288,8 @@ Port trung thành PetStateMachine.kt (D:/Shimeji) sang đĩa 3D: walk vận tố
   gold). Above INSTALL NOW a tease row: a compact mystery egg with the five trending silhouettes
   plus "Discover more characters!".
 - **First failure:** "Wrong tool! Try another one!" line under the ribbon.
+- **Replay hint:** prefer the creative's assigned hatch-success tool; fall back to another
+  available hatch-success tool if needed.
 - **Final card** (second failure / idle / timeout): the mystery tease — an egg-shaped gold-rimmed
   portal, black character silhouettes crossfading every 2.3 s. The silhouettes are the app's real
   trending characters chosen by the user: Goku SSJ Blue (catalog 131), Chiikawa (517), Stickman

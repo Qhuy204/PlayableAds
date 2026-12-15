@@ -199,7 +199,10 @@ ShellState shellState(vec3 p) {
     s.thick = smoothstep(0.38, 0.95, T);
     float ridge = 1.0 - abs(snoise(p * 14.0 + vec3(2.0)));
     s.frostHi = smoothstep(0.82, 0.97, ridge) * s.frost * (1.0 - s.thick * 0.65);
-    float glint = pow(max(snoise(p * 36.0), 0.0), 10.0) * s.frost;
+    float gn = max(snoise(p * 36.0), 0.0);
+    float g2 = gn * gn;
+    float g4 = g2 * g2;
+    float glint = g4 * g4 * g2 * s.frost;
     // Growing crystal rim along the frontier.
     float rimF = (1.0 - smoothstep(0.0, 0.06, abs(T - 0.16))) * step(0.1, T);
     // Frost cracks: cell edges, revealed cell by cell as the ice thickens and the freeze advances.
@@ -259,9 +262,9 @@ export class Egg {
   private squash = 0;
   private time = 0;
 
-  constructor(renderer: WebGLRenderer) {
+  constructor(renderer: WebGLRenderer, marbleSize: number = E.marble.size) {
     const geo = new LatheGeometry(this.profile.points(E.profileSegments), E.radialSegments, Math.PI);
-    const tex = bakeMarble(renderer, geo, E.marble.size);
+    const tex = bakeMarble(renderer, geo, marbleSize);
     tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     this.shellMaterial = new MeshPhysicalMaterial({
       map: tex,
@@ -316,7 +319,8 @@ material.clearcoatRoughness = mix(material.clearcoatRoughness, mix(0.55, 0.015, 
 #endif`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 totalEmissiveRadiance += st.glow;`)
-        .replace('#include <opaque_fragment>', `float fr = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${E.rim.power.toFixed(2)});
+        .replace('#include <opaque_fragment>', `float fn = 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
+float fr = fn > 1e-4 ? pow(fn, ${E.rim.power.toFixed(2)}) : 0.0;
 outgoingLight += uRim * fr * (1.0 - st.soot);
 outgoingLight += vec3(0.6, 0.85, 1.0) * fr * st.frost * (0.35 + 0.9 * st.thick);
 #include <opaque_fragment>`);
@@ -367,7 +371,8 @@ varying vec3 vIce;
 void main() {`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 normal = normalize(normal + (vec3(snoise(vIce * 4.0), snoise(vIce * 4.0 + 5.0), snoise(vIce * 4.0 + 9.0))) * 0.12);`)
-        .replace('#include <opaque_fragment>', `float fe = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0);
+        .replace('#include <opaque_fragment>', `float f0 = 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
+float fe = f0 * f0;
 float streak = smoothstep(0.55, 0.95, abs(snoise(vIce * vec3(3.0, 9.0, 3.0))));
 diffuseColor.a = uEncase * (0.14 + 0.62 * fe + 0.12 * streak);
 outgoingLight += vec3(0.55, 0.82, 1.0) * (fe * 0.55 + streak * 0.12) * uEncase;

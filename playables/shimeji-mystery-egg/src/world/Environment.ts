@@ -143,6 +143,7 @@ function leafGeometry(): BufferGeometry {
 export class Environment {
   readonly root = new Group();
   private sparkMat: ShaderMaterial;
+  private cloudT = -1;
   private clouds: InstancedMesh;
   private cloudBase: { pos: Vector3; s: number; ph: number }[] = [];
   private tmp = new Object3D();
@@ -329,7 +330,8 @@ export class Environment {
           p.y += sin(uTime * 0.6 + aSeed) * 0.18 + mod(uTime * 0.08 + aSeed * 0.37, 1.0) * 0.3;
           p.x += sin(uTime * 0.4 + aSeed * 1.7) * 0.12;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          vTw = 0.45 + 0.55 * pow(abs(sin(uTime * 1.6 + aSeed * 3.1)), 3.0);
+          float tw = abs(sin(uTime * 1.6 + aSeed * 3.1));
+          vTw = 0.45 + 0.55 * tw * tw * tw;
           vMix = fract(aSeed * 0.731);
           gl_PointSize = aSize * uScale / -mv.z * (0.6 + 0.6 * vTw);
           gl_Position = projectionMatrix * mv;
@@ -364,6 +366,10 @@ export class Environment {
 
   update(t: number): void {
     this.sparkMat.uniforms.uTime.value = t;
+    // Cloud drift is extremely slow; 15 Hz matrix writes are visually continuous here and
+    // avoid uploading 81 instance matrices on every display frame.
+    if (this.cloudT >= 0 && t - this.cloudT < 1 / 15) return;
+    this.cloudT = t;
     for (let i = 0; i < this.cloudBase.length; i++) {
       const c = this.cloudBase[i];
       this.tmp.position.set(c.pos.x + Math.sin(t * 0.05 + c.ph) * 0.3, c.pos.y + Math.sin(t * 0.3 + c.ph) * 0.05, c.pos.z);

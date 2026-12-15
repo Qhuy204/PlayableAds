@@ -5,12 +5,14 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "node tools/build.mjs",
+    "build": "node tools/build.mjs meta google tiktok",
+    "build:pets": "node tools/build.mjs --pet-variants google",
     "dev": "node tools/build.mjs && node tools/serve.mjs",
     "shots": "node qa/shots.mjs",
     "sim": "node tools/play.mjs",
     "qa:network": "node qa/network.mjs",
-    "export": "node ../../.devin/skills/playable-core/scripts/export-playable.mjs dist/index.html --name shimeji-mystery-egg --out dist --networks meta,google,tiktok --orientation both"
+    "qa:sound": "node qa/sound.mjs",
+    "export": "node ../../.devin/skills/playable-core/scripts/export-playable.mjs dist/build/{net}.html --name shimeji-mystery-egg --out dist --networks meta,google,tiktok --orientation both"
   },
   "devDependencies": {
     "@types/three": "0.187.0",

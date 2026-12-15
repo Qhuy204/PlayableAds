@@ -174,3 +174,39 @@ if (!stage) {
   picking set (invisible proxy boxes are cheaper and more forgiving than the art meshes).
 - `canvas` needs `touch-action: none` (already in the boot CSS) or drags scroll the page in some
   webviews.
+
+## Apple Metal shader & bloom safety (verified on iPhone 15 Pro)
+
+On iOS (Apple GPU / Metal backend), GLSL `pow(x, y)` evaluates via `exp2(y * log2(x))` and returns
+`NaN` whenever `x <= 0.0` — even for even integer exponents like `pow(x, 2.0)` or `pow(x, 6.0)`.
+On MSAA `HalfFloatType` render targets, thin triangles extrapolate `vUv` slightly past `[0, 1]`,
+turning `1.0 - abs(vUv.y * 2.0 - 1.0)` negative at the edge. Windows D3D11 optimizes integer `pow`
+to multiplication and hides the bug completely, while iPhone flashes straight-edged black or
+transparent (background-colored) rectangles across the screen as `UnrealBloomPass` blurs a single
+`NaN` pixel through its 4-mip separable chain.
+
+Rules for every custom `ShaderMaterial`:
+
+1. Always `clamp(vUv, 0.0, 1.0)` before deriving distances or edge falloffs.
+2. Replace integer powers (`pow(x, 2.0)`, `pow(x, 4.0)`, `pow(x, 6.0)`) with explicit multiplication
+   (`x * x`).
+3. For fractional powers, guard the base: `pow(max(x, 1e-4), y)`.
+4. If using `UnrealBloomPass`, filter `NaN`/`Inf` at the start of `materialHighPassFilter` before
+   blurring, and force output `alpha = 1.0` in the final pass so the canvas never turns transparent
+   and exposes the page background.
+
+## Single-context chroma-keyed video overlay
+
+When a 3D playable reveals an inlined green-screen MP4 (e.g. a meme or mascot clip):
+
+- **Never open a second WebGL context** for the video canvas. Create one `HTMLVideoElement` +
+  `VideoTexture` (`NoColorSpace`, `generateMipmaps = false`) and render a single screen-space quad
+  using the playable's main `WebGLRenderer` (`r.setRenderTarget(null); r.autoClear = false;
+  r.render(videoScene, videoCam);`) right after the 3D scene pass.
+- **Compile at boot, prepare on selection:** call `renderer.compile(videoScene, videoCam)` during
+  startup, and decode/buffer the selected clip (`video.src = blobUrl; video.load()`) as soon as
+  the user selects the option — not at the moment of impact — to eliminate reveal stutter on iOS.
+- **Size by visible subject bounds, not full video frame:** green-screen clips vary wildly in how
+  much padding surrounds the subject. Measure non-green alpha bounds per clip offline, pass a
+  per-clip `crop: [x, y, w, h]`, `size` (`vh`), and baseline `bottom` (`%`), and map them in both
+  portrait and landscape so every variant feels balanced on the stage.

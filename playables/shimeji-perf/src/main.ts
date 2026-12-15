@@ -277,7 +277,7 @@ async function boot(): Promise<void> {
     const key = String((p as unknown as { cacheKey?: string }).cacheKey ?? '');
     let hash = 0;
     for (let i = 0; i < key.length; i++) hash = ((hash * 31) + key.charCodeAt(i)) | 0;
-    return { name: p.name, hash, key, usedTimes: p.usedTimes };
+    return { name: p.name, hash, usedTimes: p.usedTimes };
   });
   const programDebug: { afterCompile?: unknown; afterFirst?: unknown; afterDeferred?: unknown } = {};
   (window as unknown as { __programDebug: unknown }).__programDebug = programDebug;
@@ -326,6 +326,7 @@ async function boot(): Promise<void> {
     samples: frameSamples.length,
   });
   (window as unknown as { __perfFrame: () => unknown }).__perfFrame = perfFrame;
+  (window as unknown as { __perfReset: () => void }).__perfReset = () => { frameSamples.length = 0; updateSamples.length = 0; renderSamples.length = 0; };
   const generateIcons = () => measuredAsync('tool-icons-progressive', async () => {
     await renderIcons(view.renderer, scene.environment, toolList, 160, {
       hdr: true,

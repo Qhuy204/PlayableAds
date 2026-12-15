@@ -19,6 +19,8 @@ export class Tweens {
   /** Run `fn` after `sec` on the game clock. */
   after(sec: number, fn: () => void): void { this.add(1e-4, () => {}, { delay: sec, done: fn }); }
   clear(): void { this.list.length = 0; }
+  /** Running or scheduled tweens; the frame pacer keeps 60 fps while any exist. */
+  get size(): number { return this.list.length; }
   update(dt: number): void {
     for (let i = 0; i < this.list.length; i++) {
       const w = this.list[i];

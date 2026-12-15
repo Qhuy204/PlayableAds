@@ -8,8 +8,8 @@
  * Touch: like the app, pressing on the pet grabs it right away (DRAGGING frames); releasing
  * throws it with the finger's velocity.
  */
-import { PET_FRAMES } from '../assets/pets/index.ts';
 import type { CharacterId } from '../characters/Character.ts';
+import type { PetFramesMap } from '../config/creative-types.ts';
 import { Shimeji } from '../game/shimeji.ts';
 
 /** App pet width in device px: the machine's constants are tuned for it. */
@@ -19,6 +19,8 @@ export class PetOverlay {
   readonly el: HTMLDivElement;
   private img: HTMLImageElement;
   private frames: Record<number, string> = {};
+  private preparedId: CharacterId | null = null;
+  private preparedFrames: HTMLImageElement[] = [];
   private brain: Shimeji | null = null;
   private id: CharacterId | null = null;
   /** CSS px per device px. */
@@ -32,7 +34,7 @@ export class PetOverlay {
   /** Called on every grab (the sim logs it as character interaction). */
   onGrab: () => void = () => {};
 
-  constructor(private stage: HTMLElement, parent: HTMLElement, before?: Element) {
+  constructor(private stage: HTMLElement, parent: HTMLElement, before?: Element, private petFrames: Partial<PetFramesMap> = {}) {
     this.el = document.createElement('div');
     this.el.className = 'pet';
     this.img = document.createElement('img');
@@ -70,9 +72,11 @@ export class PetOverlay {
 
   /** Pop out at (cx, cy) CSS px — the egg's centre — then rise to the hero spot. */
   hatch(id: CharacterId, cx: number, cy: number, floorY: number): void {
+    const frames = this.petFrames[id];
+    if (!frames) return;
     this.id = id;
-    this.frames = PET_FRAMES[id];
-    for (const u of Object.values(this.frames)) { const i = new Image(); i.src = u; }
+    this.frames = frames;
+    this.shown = -1;
     this.brain = null;
     this.layout(floorY);
     this.hero = { x: cx - this.size / 2, y: cy - this.size / 2, y0: cy - this.size / 2, s: 0.05, t: 0 };
@@ -83,6 +87,20 @@ export class PetOverlay {
   reset(): void {
     this.id = null; this.brain = null; this.hero = null; this.drag = null;
     this.el.classList.remove('show');
+  }
+
+  prepare(id: CharacterId): void {
+    if (this.preparedId === id && this.preparedFrames.length) return;
+    const frames = this.petFrames[id];
+    if (!frames) return;
+    this.preparedId = id;
+    // The reveal uses frame 22 first. Keep the decoded images alive through the hatch.
+    this.preparedFrames = [frames[22], ...Object.entries(frames).filter(([n]) => n !== '22').map(([, src]) => src)].map((src) => {
+      const img = new Image();
+      img.src = src;
+      void img.decode?.().catch(() => {});
+      return img;
+    });
   }
 
   update(dt: number): void {

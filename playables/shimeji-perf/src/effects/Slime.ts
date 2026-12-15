@@ -19,7 +19,7 @@
  * edges glow where light passes through, the thick core deepens), because real transmission
  * re-renders the scene and tripled the frame time.
  */
-import { Color, Group, MeshPhysicalMaterial, Quaternion, Vector3 } from 'three';
+import { Color, Group, MeshPhysicalMaterial, MeshStandardMaterial, Quaternion, Vector3 } from 'three';
 import { MarchingCubes } from 'three/examples/jsm/objects/MarchingCubes.js';
 import { CONFIG } from '../config/spec.ts';
 import { rng } from '../core/geo.ts';
@@ -55,6 +55,8 @@ export class Slime {
   private strength: number;
   private subtract = 12;
   private acc = 0;
+  private surfaceInterval = 1 / 60;
+  private sincePolygonize = Infinity;
   // Fixed-size spatial hash used by the short-range pressure/cohesion pass. It keeps the exact
   // same pair force but avoids the O(n²) scan (about 350k pair tests per frame at 60 fps).
   private heads = new Int16Array(1024);
@@ -62,10 +64,17 @@ export class Slime {
   private cell = new Int16Array(N * 3);
 
   constructor(private fracture: Fracture, resolution = RES) {
-    const mat = new MeshPhysicalMaterial({
+    // High keeps the glassy clearcoat. Medium/low use the same colour, lighting response and
+    // custom translucency rim in a cheaper standard PBR material; at those tiers the saved
+    // fragment work is worth far more than the subtle second specular lobe.
+    const slimeParams = {
       color: new Color(0x8fe84a), roughness: 0.05, metalness: 0,
-      clearcoat: 1, clearcoatRoughness: 0.02, emissive: new Color(0x154a06), emissiveIntensity: 0.3, specularIntensity: 1,
-    });
+      emissive: new Color(0x154a06), emissiveIntensity: 0.3, specularIntensity: 1,
+    };
+    const mat = resolution >= RES
+      ? new MeshPhysicalMaterial({ ...slimeParams, clearcoat: 1, clearcoatRoughness: 0.02 })
+      : new MeshStandardMaterial(slimeParams);
+    this.surfaceInterval = resolution >= RES ? 1 / 60 : 1 / 30;
     mat.onBeforeCompile = (sh) => {
       sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 float slimeF = 1.0 - abs(dot(normal, normalize(vViewPosition)));
@@ -164,10 +173,16 @@ totalEmissiveRadiance += vec3(0.42, 0.95, 0.12) * pow(slimeF, 2.2) * 0.75;`);
     // from the current state on the next frame.
     if (this.acc >= FIXED) this.acc = 0;
     if (!iterations) return;
+    this.sincePolygonize += iterations * FIXED;
     const t1 = performance.now();
-    this.polygonize();
-    const t2 = performance.now();
-    this.simMs += (t1 - t0 - this.simMs) * 0.1; this.mcMs += (t2 - t1 - this.mcMs) * 0.1;
+    let mcElapsed = 0;
+    if (this.sincePolygonize >= this.surfaceInterval) {
+      const m0 = performance.now();
+      this.polygonize();
+      mcElapsed = performance.now() - m0;
+      this.sincePolygonize = 0;
+    }
+    this.simMs += (t1 - t0 - this.simMs) * 0.1; this.mcMs += (mcElapsed - this.mcMs) * 0.1;
   }
 
   private hashCell(x: number, y: number, z: number): number {
@@ -321,6 +336,7 @@ totalEmissiveRadiance += vec3(0.42, 0.95, 0.12) * pow(slimeF, 2.2) * 0.75;`);
     this.n = 0;
     this.sa = []; this.sb = []; this.sr = [];
     this.pin = [];
+    this.sincePolygonize = Infinity;
     this.mc.reset();
     this.mc.update();
     this.root.visible = false;

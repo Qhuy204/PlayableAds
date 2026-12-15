@@ -29,7 +29,8 @@ export function addRim(m: MeshStandardMaterial, color: number, strength: number,
     sh.uniforms.uRimC = { value: rim };
     sh.fragmentShader = sh.fragmentShader
       .replace('void main() {', 'uniform vec3 uRimC;\nvoid main() {')
-      .replace('#include <opaque_fragment>', `outgoingLight += uRimC * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), ${power.toFixed(2)});\n#include <opaque_fragment>`);
+      .replace('#include <opaque_fragment>', `float rf = 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
+outgoingLight += uRimC * (rf > 1e-4 ? pow(rf, ${power.toFixed(2)}) : 0.0);\n#include <opaque_fragment>`);
   };
 }
 

@@ -119,6 +119,7 @@ export class Sprites {
     this.points = new Points(g, this.mat);
     this.points.frustumCulled = false;
     this.points.renderOrder = renderOrder;
+    this.points.visible = false;
   }
 
   setViewportScale(px: number, fovDeg: number): void {
@@ -140,10 +141,11 @@ export class Sprites {
     this.spin[i] = o.spin ?? 0; this.rot[i] = Math.random() * Math.PI * 2;
     this.fin[i] = o.fadeIn ?? 0.1;
     this.live = this.n;
+    this.points.visible = true;
   }
 
   update(dt: number): void {
-    if (!this.live) return;
+    if (!this.live) { this.points.visible = false; return; }
     let any = 0;
     for (let i = 0; i < this.n; i++) {
       if (this.life[i] >= this.ttl[i]) { this.alpha[i] = 0; continue; }
@@ -163,9 +165,10 @@ export class Sprites {
       this.rot[i] += this.spin[i] * dt;
     }
     if (!any) this.live = 0;
+    this.points.visible = any > 0;
     const g = this.points.geometry;
     for (const a of ['position', 'aColor', 'aAlpha', 'aSize', 'aRot']) g.attributes[a].needsUpdate = true;
   }
 
-  clear(): void { this.life.fill(1); this.alpha.fill(0); this.points.geometry.attributes.aAlpha.needsUpdate = true; }
+  clear(): void { this.life.fill(1); this.alpha.fill(0); this.points.visible = false; this.points.geometry.attributes.aAlpha.needsUpdate = true; }
 }

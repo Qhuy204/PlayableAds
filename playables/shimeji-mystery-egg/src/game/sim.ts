@@ -7,6 +7,9 @@
  * analytics. Every timing and outcome comes from config/tools.ts.
  */
 import { GAME, TOOL_ORDER, TOOL_RULES, type CharacterId, type Rarity, type ToolId } from '../config/tools.ts';
+import { BEHAVIOR } from '../config/behavior.ts';
+
+export type IdleStage = 0 | 1 | 2 | 3 | 4 | 5;
 
 export type State =
   | 'BOOT' | 'ASSET_LOADING' | 'INITIAL' | 'TOOL_SELECTION' | 'TOOL_SELECTED' | 'INTERACTION'
@@ -55,7 +58,8 @@ const ACCEPTS: Record<State, ReadonlySet<string>> = {
   CHARACTER_INTERACTION: new Set(['cta', 'character']),
   FIRST_FAILURE_END_CARD: new Set(['replay']),
   REPLAY_RESET: new Set(),
-  FINAL_END_CARD: new Set(['cta']),
+  // TRY AGAIN on the final card replays for real; only the install button opens the store.
+  FINAL_END_CARD: new Set(['cta', 'replay']),
   STORE_REDIRECT: new Set(),
 };
 
@@ -73,6 +77,12 @@ export class Sim {
   sinceGesture = 0;
   /** Play time since the first touch (the session cap counts this). */
   playTime = 0;
+  /** Whether an untouched viewer reaches the idle end card (config/behavior.ts: off by default and
+   *  never on AppLovin, whose timers start at the first interaction). Off: the attract mode loops. */
+  idleEnds = BEHAVIOR.idleEndCard;
+  /** Untouched time in the opening: drives the hint escalation and the idle end card. A touch on
+   *  the stage that picks no tool (pokePlayable) holds it at the nudge stage. */
+  idleClock = 0;
   events: SimEvent[] = [];
   /** Hold mechanic: whether the viewer is holding on the egg now. */
   holding = false;
@@ -123,12 +133,29 @@ export class Sim {
 
   /** Show the glove: right after a pick until the first valid gesture, then after inactivity. */
   get hintVisible(): boolean {
+    if (this.state === 'INITIAL' && !this.session.firstInteractionRecorded) return this.idleClock >= BEHAVIOR.firstHintSec;
     if (this.state === 'INITIAL' || this.state === 'TOOL_SELECTION') return this.time > 0.4 && this.sinceGesture > 0.4;
     if (this.state !== 'INTERACTION' && this.state !== 'TOOL_SELECTED') return false;
-    return !this.validThisAttempt || this.sinceGesture > GAME.hintAfterSec;
+    return !this.validThisAttempt || this.sinceGesture > BEHAVIOR.gameplayIdleSec;
+  }
+
+  /** How hard the untouched opening pushes (config/behavior.ts timings):
+   *  0 nothing yet; 1 the glove points at a tool; 2 the egg wobbles; 3 the tool glows, text nudge;
+   *  4 the egg shakes and glows; 5 a silhouette shows inside. Stages stack without playing a move. */
+  get idleStage(): IdleStage {
+    if (this.state !== 'INITIAL' || this.session.firstInteractionRecorded) return 0;
+    const c = this.idleClock, b = BEHAVIOR;
+    return c >= b.teaseSec ? 5 : c >= b.shakeSec ? 4 : c >= b.enhancedHintSec ? 3 : c >= b.wobbleSec ? 2 : c >= b.firstHintSec ? 1 : 0;
   }
 
   // ------------------------------------------------------------------------- input
+
+  /** A touch on the stage before any tool is picked: the viewer is trying, so the idle end card
+   *  backs off, and the text nudge (which says what to do) shows at once. */
+  pokePlayable(): void {
+    if (this.state !== 'INITIAL' || this.session.firstInteractionRecorded) return;
+    this.idleClock = BEHAVIOR.enhancedHintSec;
+  }
 
   selectTool(id: ToolId): boolean {
     if (!this.accepts('select')) return false;
@@ -184,7 +211,8 @@ export class Sim {
   /** A completed swipe, in viewport heights (+dy is down). `nearEgg`: started on or above the egg. */
   swipe(dxVh: number, dyVh: number, nearEgg: boolean): void {
     if (!this.gestureOk('swipe')) return;
-    const valid = nearEgg && dyVh >= GAME.swipeMinVh && dyVh >= Math.abs(dxVh) * GAME.swipeVerticalRatio;
+    // Any direction chops: down, sideways or diagonal. Only a short flick is ignored.
+    const valid = nearEgg && Math.hypot(dxVh, dyVh) >= GAME.swipeMinVh;
     if (!valid) { this.emit({ type: 'rejected', what: 'swipe-weak' }); return; }
     this.steps++;
     this.session.interactionProgress = Math.min(1, this.steps / this.rule!.required);
@@ -309,7 +337,10 @@ export class Sim {
     if (this.session.firstInteractionRecorded) this.playTime += dt;
     const st = this.state;
 
-    if (st === 'INITIAL' && this.time >= GAME.idleEndSec && !this.session.firstInteractionRecorded) { this.end('idle'); return; }
+    if (st === 'INITIAL' && !this.session.firstInteractionRecorded) {
+      this.idleClock += dt;
+      if (this.idleEnds && this.idleClock >= BEHAVIOR.idleEndCardSec) { this.end('idle'); return; }
+    }
     const playing = st === 'TOOL_SELECTION' || st === 'TOOL_SELECTED' || st === 'INTERACTION';
     if (playing && (this.playTime >= GAME.sessionCapSec || this.sinceGesture >= GAME.inactivityEndSec)) { this.end('timeout'); return; }
 

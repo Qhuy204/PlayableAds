@@ -5,6 +5,7 @@
  *   node qa/play.mjs            (quality low: logic)    SHOTS=1 for screenshots at key moments
  */
 import { launch } from './browser.mjs';
+import { idleHand } from '../../../tools/qa-idle-hand.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -89,6 +90,7 @@ const runs = {
       (await t.page.locator('.cta-box.show .cta').textContent() || '').includes('INSTALL NOW') &&
       (await t.page.locator('.cta-box.show .cta2').isHidden()) &&
       (await t.page.locator('.banner .txt').textContent() || '').includes('DISCOVER MORE'));
+    await t.shot('21_post_install_discovery');
     const a = q.analytics;
     check('analytics: the hammer path is logged', ['first_interaction', 'hammer_selected', 'interaction_started', 'hatch_success', 'common_character_unlocked', 'end_card_view', 'install_clicked', 'store_redirect_requested'].every((n) => a.includes(n)));
     { const c = await t.g(); check('hammer: tools never pass through the shell', c.contactWorst < 0.002, `worst=${c.contactWorst.toFixed(4)} push=${c.contactPush.toFixed(3)} blocked=${c.contactBlocked.toFixed(2)}rad`); }
@@ -134,11 +136,11 @@ const runs = {
     await t.page.evaluate(() => document.querySelector('[data-tool="hammer"]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 9 })));
     await t.frames(2);
     q = await t.g();
-    check('final card: no third attempt', q.state === 'FINAL_END_CARD' && q.session.selectedTool === 'bomb' && q.session.attemptCount === 2, `${q.state} ${q.session.selectedTool} ${q.session.attemptCount}`);
+    check('final card: no tool pick straight from the card', q.state === 'FINAL_END_CARD' && q.session.selectedTool === 'bomb' && q.session.attemptCount === 2, `${q.state} ${q.session.selectedTool} ${q.session.attemptCount}`);
     const cta = await t.page.locator('.cta').boundingBox();
     await t.click(cta.x + cta.width / 2, cta.y + cta.height / 2);
     q = await t.g();
-    check('CONTINUE IN APP: one store call', q.installs === 1);
+    check('INSTALL NOW (final card): one store call', q.installs === 1);
     { const c = await t.g(); check('axe/bomb: tools never pass through the shell', c.contactWorst < 0.002, `worst=${c.contactWorst.toFixed(4)} push=${c.contactPush.toFixed(3)} blocked=${c.contactBlocked.toFixed(2)}rad`); }
     check('axe/bomb run: no errors, no requests', t.errors.length === 0 && t.requests.length === 0, t.errors.join(' | '));
     await t.page.close();
@@ -188,13 +190,10 @@ const runs = {
     const t = await open();
     await t.pickTool('ice');
     let q = await t.g();
-    // A miss first: dropped far from the egg, nothing fails, the cube floats back.
+    // Touch anywhere: a drop far from the egg still counts and starts the freeze.
     await dragFrom(t, q.tool, [q.egg.x + q.egg.w * 1.4, q.egg.y + q.egg.h * 0.6], 6);
     q = await t.g();
-    check('ice: a missed drop is not a failure', q.state === 'INTERACTION' && q.session.failureCount === 0);
-    await t.frames(6);
-    q = await t.g();
-    await dragFrom(t, q.tool, [q.egg.x, q.egg.y], 8);
+    check('ice: a drop away from the egg still counts', q.state !== 'INTERACTION' && q.state !== 'TOOL_SELECTED', q.state);
     await t.frames(6);
     await t.shot('14_ice_freezing');
     await t.state('HATCH_FAILURE');
@@ -216,10 +215,38 @@ const runs = {
   },
   async idle() {
     const t = await open();
-    await t.state('FINAL_END_CARD');
-    const q = await t.g();
-    check('idle: untouched viewer reaches the end card', q.endReason === 'idle');
-    check('idle: no redirect without a tap', q.installs === 0);
+    const wait = (fn) => t.until(fn, null);
+    await t.page.setViewportSize({ width: 320, height: 640 });
+    await wait(() => document.querySelector('.hand.show[data-g="point"]'));
+    const first = await idleHand(t.page);
+    check('idle: portrait glove sits on the suggested winning tool', ['hammer', 'wand', 'feather'].includes(first.tool) &&
+      first.aligned && first.inView, JSON.stringify(first));
+    await wait(() => document.querySelector('.tray.nudge .slot.lure') && document.querySelector('.bubble.show .idle-action')?.textContent === 'Tap a tool!');
+    check('idle: the tool to pick glows with a text nudge', await t.page.locator('.bubble.show .idle-action').textContent() === 'Tap a tool!');
+    await wait(() => document.querySelector('.lure-peek.show img.on'));
+    const late = await idleHand(t.page);
+    check('idle: still pointing to the same glowing slot after the silhouette', late.tool === first.tool &&
+      late.aligned && late.inView && late.glowing, JSON.stringify(late));
+    check('idle: the egg glows and a silhouette shows inside', await t.page.locator('.lure-glow.show').count() === 1 &&
+      await t.page.evaluate(() => /who is inside/i.test(document.querySelector('.bubble')?.textContent ?? '')));
+    await t.shot('22_idle_attract');
+    await t.page.setViewportSize({ width: 844, height: 390 });
+    await t.frames(8);
+    const landscape = await idleHand(t.page);
+    check('idle: landscape glove stays on the same slot', landscape.tool === first.tool &&
+      landscape.aligned && landscape.inView, JSON.stringify(landscape));
+    let q = await t.g();
+    check('idle: no move, end card or redirect without a tap', q.state === 'INITIAL' && q.installs === 0 &&
+      !q.session.firstInteractionRecorded && !q.session.selectedTool, q.state);
+    await t.click(...q.slots[first.tool]);
+    await wait(() => !document.querySelector('.lure-glow.show') && !document.querySelector('.tray.nudge'));
+    q = await t.g();
+    check('idle: the first pick ends the attract mode', q.state === 'TOOL_SELECTED' || q.state === 'INTERACTION', q.state);
+    await t.page.reload({ timeout: 90000 });
+    await wait(() => document.querySelector('.hand.show[data-g="point"]'));
+    const reloaded = await idleHand(t.page);
+    check('idle: reload keeps the same suggested tool', reloaded.tool === first.tool &&
+      reloaded.aligned && reloaded.inView, JSON.stringify(reloaded));
     await t.page.close();
   },
 };

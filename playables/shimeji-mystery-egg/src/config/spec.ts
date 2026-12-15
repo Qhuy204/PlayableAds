@@ -89,14 +89,24 @@ export const CONFIG = {
   },
   bloom: { strength: 0.8, radius: 0, threshold: 3.6, mipFactors: [1.0, 0.7, 0.3, 0.08, 0.0] },
   quality: {
-    high: { pixelRatio: 2, bloom: true, dof: true, shadows: true, shadowMap: 1024, particles: 1 },
-    medium: { pixelRatio: 1.5, bloom: true, dof: true, shadows: true, shadowMap: 512, particles: 0.6 },
-    low: { pixelRatio: 1, bloom: false, dof: false, shadows: false, shadowMap: 0, particles: 0.3 },
-    /** Frame-time thresholds with hysteresis, ms. */
-    downgradeAboveMs: 26,
-    upgradeBelowMs: 13,
+    high: { pixelRatio: 2, bloom: true, dof: true, shadows: true, shadowMap: 1024, particles: 1, marbleSize: 1024, slimeRes: 44, dofPasses: 4, dofScale: 1 / 3 },
+    medium: { pixelRatio: 1.5, bloom: true, dof: true, shadows: true, shadowMap: 512, particles: 0.6, marbleSize: 512, slimeRes: 36, dofPasses: 2, dofScale: 1 / 4 },
+    low: { pixelRatio: 1, bloom: false, dof: false, shadows: false, shadowMap: 0, particles: 0.3, marbleSize: 512, slimeRes: 28, dofPasses: 0, dofScale: 1 / 4 },
+    /** Phones never go above this tier: high keeps the GPU at full load, heats the device and
+     *  then thermal throttling makes it lag (seen on an iPhone 15 Pro Max). */
+    mobileMaxTier: 'medium' as QualityTier,
+    /** Render-pixel ceiling per tier (drawing-buffer px); the pixel ratio shrinks to fit. */
+    maxPixels: { high: 2_400_000, medium: 950_000, low: 600_000 } as Record<QualityTier, number>,
+    /** Adaptive quality: mean of (rendered-frame interval / pacer target) over a window. */
+    downgradeAboveRatio: 1.25,
+    upgradeBelowRatio: 1.06,
+    /** No upgrade for this long after a downgrade. */
+    upgradeBlockSec: 20,
     windowSec: 2,
   },
+  /** Frame pacing. The display may refresh at 120 Hz (ProMotion) but the ad never needs more than
+   *  60; when nothing moves fast (no touch, no tween running) the idle scene drops to 30 fps. */
+  fps: { active: 60, calm: 30, calmAfterInputSec: 2.5 },
   sparkles: { near: 70, far: 90 },
   /** Background depth of field: blur buffer scale and spread in buffer texels. */
   dof: { scale: 1 / 3, spread: 0.9 },

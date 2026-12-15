@@ -5,6 +5,11 @@
  *   node export-playable.mjs <built index.html> --name <slug> [--out dist]
  *        [--networks meta,google,tiktok] [--orientation both|portrait|landscape] [--no-check]
  *
+ * An input path that contains {net}, such as dist/build/{net}.html, names one bundle per network,
+ * each built with __PLAYABLE_BUILD__ set to that network (see assets/adapter.ts): every package
+ * then carries only its own network's install call, and no store URL outside MRAID and preview.
+ * A plain path shares one bundle among every network.
+ *
  * Networks: preview (always written), meta, moloco, google, tiktok, applovin, unity, mraid, mintegral.
  * The input must hold the placeholder head tag  <script>window.__PLAYABLE_NETWORK__="preview"</script>
  * and all of its JS, CSS and assets inline. The contract: ../references/export.md.
@@ -35,8 +40,19 @@ if (!input || !name || !/^[a-z0-9][a-z0-9-]*$/.test(name) || !['both', 'portrait
   console.error('usage: node export-playable.mjs <index.html> --name <lowercase-slug> [--out dist] [--networks a,b] [--orientation both|portrait|landscape] [--no-check]');
   process.exit(2);
 }
-const source = fs.readFileSync(input, 'utf8');
-if (!TAG.test(source)) { console.error('export: the page lacks the head tag <script>window.__PLAYABLE_NETWORK__="preview"</script>'); process.exit(2); }
+const perNetwork = input.includes('{net}');
+const sources = new Map();
+/** The page to package for `net`: its own bundle when the input names one per network. */
+function sourceFor(net) {
+  const file = perNetwork ? input.replaceAll('{net}', net) : input;
+  if (!sources.has(file)) {
+    if (!fs.existsSync(file)) { console.error(`export: no ${net} bundle at ${file}: build it first`); process.exit(2); }
+    const text = fs.readFileSync(file, 'utf8');
+    if (!TAG.test(text)) { console.error(`export: ${file} lacks the head tag <script>window.__PLAYABLE_NETWORK__="..."</script>`); process.exit(2); }
+    sources.set(file, text);
+  }
+  return sources.get(file);
+}
 
 const adOrientation = { both: 'portrait,landscape', portrait: 'portrait', landscape: 'landscape' }[orientation];
 const tiktokOrientation = { both: 0, portrait: 1, landscape: 2 }[orientation];
@@ -122,7 +138,7 @@ function write(file, data, cap, label) {
 }
 for (const net of ['preview', ...wanted.filter((n) => n !== 'preview')]) {
   const t = TARGETS[net];
-  let html = source.replace(TAG, `<script>window.__PLAYABLE_NETWORK__="${net}"</script>`);
+  let html = sourceFor(net).replace(TAG, `<script>window.__PLAYABLE_NETWORK__="${net}"</script>`);
   if (t.page) {
     try {
       html = t.page(html);

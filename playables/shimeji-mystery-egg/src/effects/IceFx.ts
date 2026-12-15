@@ -66,6 +66,7 @@ export class IceFx {
     this.points = new Points(g, this.mat);
     this.points.frustumCulled = false;
     this.points.renderOrder = 6;
+    this.points.visible = false;
   }
 
   setViewportScale(px: number, fovDeg: number): void {
@@ -95,6 +96,7 @@ export class IceFx {
   }
 
   private spawn(kind: number, p: Vector3, n: Vector3, power: number): void {
+    this.points.visible = true;
     const i = this.next;
     this.next = (this.next + 1) % N;
     const r = this.r;
@@ -122,8 +124,10 @@ export class IceFx {
   }
 
   update(dt: number): void {
+    let any = false;
     for (let i = 0; i < N; i++) {
       if (this.life[i] >= this.ttl[i]) { this.alpha[i] = 0; continue; }
+      any = true;
       this.life[i] += dt;
       // Clamped so the fades below never see a negative base (NaN would bloom across the frame).
       const k = Math.min(1, this.life[i] / this.ttl[i]);
@@ -148,5 +152,6 @@ export class IceFx {
     g.attributes.aAlpha.needsUpdate = true;
     g.attributes.aSize.needsUpdate = true;
     g.attributes.aKind.needsUpdate = true;
+    this.points.visible = any;
   }
 }

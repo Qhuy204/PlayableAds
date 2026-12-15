@@ -265,13 +265,25 @@ if (html) {
   if (spec.noMraid && refs.some((r) => /mraid\.js/i.test(r.url))) error('mraid', `${netName} does not accept the mraid.js format`);
 
   // Which network does the build say it is? The exporter writes window.__PLAYABLE_NETWORK__ in <head>.
-  // The adapter carries every network's call names, so the CTA check above cannot tell builds apart.
+  // A shared bundle carries every network's call names, so the CTA check above cannot tell builds apart.
   const marker = text.match(/__PLAYABLE_NETWORK__\s*=\s*["']([a-z]+)["']/);
   report.marker = marker ? marker[1] : null;
   if (!marker) warn('network-marker', `no window.__PLAYABLE_NETWORK__="${netName}" tag in the page: cannot confirm this file is the ${netName} build`);
   else if (marker[1] !== netName) error('network-marker', `this file is the "${marker[1]}" build (window.__PLAYABLE_NETWORK__), not ${netName}`);
-  if (spec.storeUrl && !/apps\.apple\.com|itunes\.apple\.com|play\.google\.com|market:\/\//.test(js)) {
+  const STORE_URL = /apps\.apple\.com|itunes\.apple\.com|play\.google\.com|market:\/\//;
+  if (spec.storeUrl && !STORE_URL.test(js)) {
     warn('store-url', 'no App Store or Google Play URL in the code: mraid.open() needs the store URL');
+  }
+  if (!spec.storeUrl) {
+    // These networks take the destination from the campaign and exit only through their own API.
+    // Meta's review rejects "redirect code to external link" and TikTok bans JS redirects, so a
+    // store link or an open() call left in the bundle (dead code of another network) can fail review.
+    // Build one bundle per network (assets/adapter.ts, __PLAYABLE_BUILD__) to drop them.
+    const store = js.match(STORE_URL);
+    if (store) error('store-url', `the code holds a store link (${store[0]}): ${netName} opens the campaign's destination; build this network's own bundle`);
+    // Also the down-levelled optional call: (t=host.open)==null||t.call(host, url).
+    const open = js.match(/[\w$\]\)]\s*\.\s*open\s*(?:\?\.\s*)?\(|[\w$\]\)]\s*\.\s*open\s*\)\s*[!=]==?\s*null/);
+    if (open) error('open-call', `the code calls .open ("${open[0]}"): ${netName} must exit only through its own CTA call; build this network's own bundle`);
   }
 
   // network-specific markup

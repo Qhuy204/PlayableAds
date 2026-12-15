@@ -19,7 +19,7 @@
  * edges glow where light passes through, the thick core deepens), because real transmission
  * re-renders the scene and tripled the frame time.
  */
-import { Color, Group, MeshPhysicalMaterial, Quaternion, Vector3 } from 'three';
+import { Color, Group, MeshPhysicalMaterial, MeshStandardMaterial, Quaternion, Vector3 } from 'three';
 import { MarchingCubes } from 'three/examples/jsm/objects/MarchingCubes.js';
 import { CONFIG } from '../config/spec.ts';
 import { rng } from '../core/geo.ts';
@@ -54,20 +54,35 @@ export class Slime {
   private tmp = new Vector3(); private tq = new Quaternion();
   private strength: number;
   private subtract = 12;
+  private acc = 0;
+  private surfaceInterval = 1 / 60;
+  private sincePolygonize = Infinity;
+  // Fixed-size spatial hash used by the short-range pressure/cohesion pass. It keeps the exact
+  // same pair force but avoids the O(n²) scan (about 350k pair tests per frame at 60 fps).
+  private heads = new Int16Array(1024);
+  private next = new Int16Array(N);
+  private cell = new Int16Array(N * 3);
 
-  constructor(private fracture: Fracture) {
-    const mat = new MeshPhysicalMaterial({
+  constructor(private fracture: Fracture, resolution = RES) {
+    // High keeps the glassy clearcoat. Medium/low use the same colour, lighting response and
+    // custom translucency rim in a cheaper standard PBR material; at those tiers the saved
+    // fragment work is worth far more than the subtle second specular lobe.
+    const slimeParams = {
       color: new Color(0x8fe84a), roughness: 0.05, metalness: 0,
-      clearcoat: 1, clearcoatRoughness: 0.02, emissive: new Color(0x154a06), emissiveIntensity: 0.3, specularIntensity: 1,
-    });
+      emissive: new Color(0x154a06), emissiveIntensity: 0.3, specularIntensity: 1,
+    };
+    const mat = resolution >= RES
+      ? new MeshPhysicalMaterial({ ...slimeParams, clearcoat: 1, clearcoatRoughness: 0.02 })
+      : new MeshStandardMaterial(slimeParams);
+    this.surfaceInterval = resolution >= RES ? 1 / 60 : 1 / 30;
     mat.onBeforeCompile = (sh) => {
       sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-float slimeF = 1.0 - abs(dot(normal, normalize(vViewPosition)));
+float slimeF = max(0.0, 1.0 - abs(dot(normal, normalize(vViewPosition))));
 // Thick core: deeper, more saturated green; thin edges: light passing through.
 diffuseColor.rgb *= mix(0.55, 1.05, slimeF);
-totalEmissiveRadiance += vec3(0.42, 0.95, 0.12) * pow(slimeF, 2.2) * 0.75;`);
+totalEmissiveRadiance += vec3(0.42, 0.95, 0.12) * (slimeF > 1e-4 ? pow(slimeF, 2.2) : 0.0) * 0.75;`);
     };
-    this.mc = new MarchingCubes(RES, mat, false, false, 60000);
+    this.mc = new MarchingCubes(resolution, mat, false, false, 60000);
     this.mc.isolation = 80;
     this.mc.position.set(BOX.x, BOX.y, BOX.z);
     this.mc.scale.setScalar(BOX.h);
@@ -141,14 +156,37 @@ totalEmissiveRadiance += vec3(0.42, 0.95, 0.12) * pow(slimeF, 2.2) * 0.75;`);
     if (this.t < 0) return;
     this.t += dt;
     if (this.t > 5) return; // settled: keep the last surface
-    const steps = 4, h = Math.min(dt, 1 / 30) / steps;
+    // Fixed 60 Hz simulation independent of display refresh. Previously a high-refresh or
+    // uncapped frame loop paid the whole four-substep cost every frame; a 120 Hz display did
+    // twice the necessary physics work. At 60 Hz the integration steps are exactly as before.
+    const FIXED = 1 / 60;
+    this.acc += dt;
     const t0 = performance.now();
-    for (let s = 0; s < steps; s++) this.step(h);
-    this.subdivide();
+    let iterations = 0;
+    while (this.acc >= FIXED && iterations < 3) {
+      for (let s = 0; s < 4; s++) this.step(FIXED / 4);
+      this.subdivide();
+      this.acc -= FIXED;
+      iterations++;
+    }
+    // Do not spiral into catch-up work after a long GC/driver hiccup; goo simply continues
+    // from the current state on the next frame.
+    if (this.acc >= FIXED) this.acc = 0;
+    if (!iterations) return;
+    this.sincePolygonize += iterations * FIXED;
     const t1 = performance.now();
-    this.polygonize();
-    const t2 = performance.now();
-    this.simMs += (t1 - t0 - this.simMs) * 0.1; this.mcMs += (t2 - t1 - this.mcMs) * 0.1;
+    let mcElapsed = 0;
+    if (this.sincePolygonize >= this.surfaceInterval) {
+      const m0 = performance.now();
+      this.polygonize();
+      mcElapsed = performance.now() - m0;
+      this.sincePolygonize = 0;
+    }
+    this.simMs += (t1 - t0 - this.simMs) * 0.1; this.mcMs += (mcElapsed - this.mcMs) * 0.1;
+  }
+
+  private hashCell(x: number, y: number, z: number): number {
+    return (((x * 73856093) ^ (y * 19349663) ^ (z * 83492791)) >>> 0) & 1023;
   }
 
   private step(h: number): void {
@@ -184,24 +222,42 @@ totalEmissiveRadiance += vec3(0.42, 0.95, 0.12) * pow(slimeF, 2.2) * 0.75;`);
       V[b] -= fx; V[b + 1] -= fy; V[b + 2] -= fz;
     }
     // Pressure (no overlap), cohesion (blobs that touch merge), pair viscosity.
+    // Uniform spatial hash with the interaction radius as its cell size. Only pairs inside one
+    // cell or a neighbouring cell can interact, which is exactly the old `d <= s2` set but
+    // costs O(n) instead of O(n²). The chains are validated against their cell coordinates:
+    // hash collisions must not create false attraction between distant blobs.
     const s2 = SP * 1.7;
+    this.heads.fill(-1);
     for (let i = 0; i < n; i++) {
       const a = i * 3;
-      for (let j = i + 1; j < n; j++) {
-        const b = j * 3;
-        const dx = X[b] - X[a], dy = X[b + 1] - X[a + 1], dz = X[b + 2] - X[a + 2];
-        if (Math.abs(dx) > s2 || Math.abs(dy) > s2 || Math.abs(dz) > s2) continue;
-        const d = Math.hypot(dx, dy, dz) || 1e-6;
-        if (d > s2) continue;
-        const nx = dx / d, ny = dy / d, nz = dz / d;
-        let f = d < SP * 0.92 ? (SP * 0.92 - d) * -180 : (d - SP * 0.92) * 9;
-        f *= h;
-        V[a] += nx * f; V[a + 1] += ny * f; V[a + 2] += nz * f;
-        V[b] -= nx * f; V[b + 1] -= ny * f; V[b + 2] -= nz * f;
-        const vis = Math.min(0.5, h * 3);
-        const ex = (V[b] - V[a]) * vis, ey = (V[b + 1] - V[a + 1]) * vis, ez = (V[b + 2] - V[a + 2]) * vis;
-        V[a] += ex; V[a + 1] += ey; V[a + 2] += ez;
-        V[b] -= ex; V[b + 1] -= ey; V[b + 2] -= ez;
+      const cx = Math.floor(X[a] / s2), cy = Math.floor(X[a + 1] / s2), cz = Math.floor(X[a + 2] / s2);
+      this.cell[a] = cx; this.cell[a + 1] = cy; this.cell[a + 2] = cz;
+      const hsh = this.hashCell(cx, cy, cz);
+      this.next[i] = this.heads[hsh];
+      this.heads[hsh] = i;
+    }
+    for (let i = 0; i < n; i++) {
+      const a = i * 3;
+      const cx = this.cell[a], cy = this.cell[a + 1], cz = this.cell[a + 2];
+      for (let oz = -1; oz <= 1; oz++) for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+        const tx = cx + ox, ty = cy + oy, tz = cz + oz;
+        for (let j = this.heads[this.hashCell(tx, ty, tz)]; j !== -1; j = this.next[j]) {
+          if (j <= i) continue;
+          const b = j * 3;
+          if (this.cell[b] !== tx || this.cell[b + 1] !== ty || this.cell[b + 2] !== tz) continue;
+          const dx = X[b] - X[a], dy = X[b + 1] - X[a + 1], dz = X[b + 2] - X[a + 2];
+          const d = Math.hypot(dx, dy, dz) || 1e-6;
+          if (d > s2) continue;
+          const nx = dx / d, ny = dy / d, nz = dz / d;
+          let f = d < SP * 0.92 ? (SP * 0.92 - d) * -180 : (d - SP * 0.92) * 9;
+          f *= h;
+          V[a] += nx * f; V[a + 1] += ny * f; V[a + 2] += nz * f;
+          V[b] -= nx * f; V[b + 1] -= ny * f; V[b + 2] -= nz * f;
+          const vis = Math.min(0.5, h * 3);
+          const ex = (V[b] - V[a]) * vis, ey = (V[b + 1] - V[a + 1]) * vis, ez = (V[b + 2] - V[a + 2]) * vis;
+          V[a] += ex; V[a + 1] += ey; V[a + 2] += ez;
+          V[b] -= ex; V[b + 1] -= ey; V[b + 2] -= ez;
+        }
       }
     }
     // Integrate free particles; collide with the nest, the pedestal and the floor.
@@ -280,6 +336,7 @@ totalEmissiveRadiance += vec3(0.42, 0.95, 0.12) * pow(slimeF, 2.2) * 0.75;`);
     this.n = 0;
     this.sa = []; this.sb = []; this.sr = [];
     this.pin = [];
+    this.sincePolygonize = Infinity;
     this.mc.reset();
     this.mc.update();
     this.root.visible = false;

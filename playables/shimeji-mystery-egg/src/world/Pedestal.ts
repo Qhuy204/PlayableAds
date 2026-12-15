@@ -5,8 +5,9 @@
  * Static parts are merged per material to keep draw calls low.
  */
 import {
-  BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, Group, LatheGeometry, Mesh,
-  MeshPhysicalMaterial, MeshStandardMaterial, RingGeometry, SRGBColorSpace, ShaderMaterial, Shape, TorusGeometry, Vector2,
+  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DoubleSide, Group,
+  LatheGeometry, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, RingGeometry, SRGBColorSpace, ShaderMaterial,
+  Shape, TorusGeometry, Vector2,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { CONFIG, PALETTE } from '../config/spec.ts';
@@ -170,6 +171,11 @@ function bannerGeometry(): BufferGeometry {
 export class Pedestal {
   readonly root = new Group();
   readonly ringMaterial: ShaderMaterial;
+  private beamMaterial: ShaderMaterial;
+  private coreBeamMaterial: ShaderMaterial;
+  private beamGroup = new Group();
+  private waveMaterial: ShaderMaterial;
+  private waveMesh: Mesh;
   private lightMaterial: MeshStandardMaterial;
   private ringCore: MeshStandardMaterial;
 
@@ -270,12 +276,120 @@ export class Pedestal {
     const halo = new Mesh(new RingGeometry(P.ringRadius - 0.3, P.ringRadius + 0.3, 128, 1).rotateX(-Math.PI / 2).translate(0, top - 0.08, 0), this.ringMaterial);
     halo.renderOrder = 2;
 
+    // 3D volumetric light column rising out of the golden pedestal ring during hatch reveal.
+    // HDR color values feed UnrealBloomPass directly for soft, cinematic volumetric bloom.
+    const beamH = 4.9;
+    const beamVert = /* glsl */ `
+      varying vec2 vUv; varying vec3 vNv;
+      void main(){
+        vUv = uv;
+        vNv = normalize(normalMatrix * normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`;
+    const outerGeo = new CylinderGeometry(P.ringRadius * 1.48, P.ringRadius * 0.94, beamH, 48, 1, true);
+    outerGeo.translate(0, top - 0.08 + beamH * 0.5, 0);
+    this.beamMaterial = new ShaderMaterial({
+      transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uLevel: { value: 0 } },
+      vertexShader: beamVert,
+      fragmentShader: /* glsl */ `
+        uniform float uTime; uniform float uLevel; varying vec2 vUv; varying vec3 vNv;
+        void main(){
+          float y = clamp(vUv.y, 0.0, 1.0);
+          float edge = abs(clamp(vNv.z, -1.0, 1.0));
+          edge = edge * edge;
+          float vFade = smoothstep(0.0, 0.08, y) * smoothstep(1.0, 0.06, y);
+          float silk = 0.68 + 0.20 * sin(vUv.x * 18.8495 - uTime * 0.85) + 0.12 * sin(vUv.x * 31.4159 + uTime * 0.55);
+          float baseGlow = smoothstep(0.36, 0.0, y) * 0.85;
+          vec3 col = mix(vec3(2.15, 1.72, 0.96), vec3(1.35, 1.15, 2.05), y * 0.72);
+          float k = (vFade * silk + baseGlow * edge) * edge * uLevel * 0.52;
+          gl_FragColor = vec4(col * k, clamp(k, 0.0, 0.92));
+        }`,
+    });
+    const coreGeo = new CylinderGeometry(P.ringRadius * 0.66, P.ringRadius * 0.44, beamH * 0.92, 36, 1, true);
+    coreGeo.translate(0, top - 0.06 + beamH * 0.46, 0);
+    this.coreBeamMaterial = new ShaderMaterial({
+      transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uLevel: { value: 0 } },
+      vertexShader: beamVert,
+      fragmentShader: /* glsl */ `
+        uniform float uTime; uniform float uLevel; varying vec2 vUv; varying vec3 vNv;
+        void main(){
+          float y = clamp(vUv.y, 0.0, 1.0);
+          float edge = abs(clamp(vNv.z, -1.0, 1.0));
+          edge = edge * edge * edge;
+          float vFade = smoothstep(0.0, 0.05, y) * smoothstep(0.95, 0.04, y);
+          float shimmer = 0.84 + 0.16 * sin(vUv.x * 12.5664 + uTime * 1.1);
+          vec3 col = mix(vec3(3.1, 2.65, 1.65), vec3(2.0, 1.85, 2.5), y * 0.6);
+          float k = vFade * shimmer * edge * uLevel * 0.58;
+          gl_FragColor = vec4(col * k, clamp(k, 0.0, 0.95));
+        }`,
+    });
+    const outerMesh = new Mesh(outerGeo, this.beamMaterial);
+    const coreMesh = new Mesh(coreGeo, this.coreBeamMaterial);
+    outerMesh.renderOrder = 3;
+    coreMesh.renderOrder = 4;
+    this.beamGroup.add(outerMesh, coreMesh);
+    this.beamGroup.visible = false;
+
+    // 3D ground light ripple lying physically in the XZ plane on the pedestal top.
+    const waveGeo = new RingGeometry(0.76, 1.0, 64, 1).rotateX(-Math.PI / 2);
+    this.waveMaterial = new ShaderMaterial({
+      transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending,
+      uniforms: { uAlpha: { value: 0 } },
+      vertexShader: /* glsl */ `varying vec2 vP; void main(){ vP = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: /* glsl */ `
+        uniform float uAlpha; varying vec2 vP;
+        void main(){
+          float r = length(vP);
+          float band = smoothstep(0.76, 0.93, r) * smoothstep(1.0, 0.94, r);
+          vec3 col = vec3(2.8, 2.3, 1.35);
+          float a = band * uAlpha;
+          gl_FragColor = vec4(col * a, clamp(a, 0.0, 0.95));
+        }`,
+    });
+    this.waveMesh = new Mesh(waveGeo, this.waveMaterial);
+    this.waveMesh.position.y = top - 0.04;
+    this.waveMesh.visible = false;
+    this.waveMesh.renderOrder = 4;
+
     for (const m of [stoneMesh, nestMesh, plinthMesh, goldMesh, banner]) { m.castShadow = true; m.receiveShadow = true; }
-    this.root.add(plinthMesh, stoneMesh, nestMesh, goldMesh, lightMesh, banner, ringTorus, halo);
+    this.root.add(plinthMesh, stoneMesh, nestMesh, goldMesh, lightMesh, banner, ringTorus, halo, this.beamGroup, this.waveMesh);
+  }
+
+  private beamLevel = 0;
+
+  /** Set the 3D reveal light column intensity (0 = off, ~1.65 = burst peak, ~0.63 = soft hero backlight). */
+  setBeam(level: number): void {
+    this.beamLevel = Math.max(0, level);
+    this.beamMaterial.uniforms.uLevel.value = this.beamLevel;
+    this.coreBeamMaterial.uniforms.uLevel.value = this.beamLevel;
+    this.beamGroup.visible = this.beamLevel > 0.004;
+  }
+
+  /** Animate the 3D ground light ripple on the pedestal (progress 0..1; <=0 or >=1 hides it). */
+  setWave(k: number): void {
+    if (k <= 0.001 || k >= 0.999) {
+      this.waveMesh.visible = false;
+      this.waveMaterial.uniforms.uAlpha.value = 0;
+      return;
+    }
+    this.waveMesh.visible = true;
+    const s = 0.9 + k * 2.9;
+    this.waveMesh.scale.set(s, 1, s);
+    const fade = (1 - k) * (1 - k);
+    this.waveMaterial.uniforms.uAlpha.value = fade * 0.95;
   }
 
   update(t: number): void {
     this.ringMaterial.uniforms.uTime.value = t;
+    this.beamMaterial.uniforms.uTime.value = t;
+    this.coreBeamMaterial.uniforms.uTime.value = t;
+    if (this.beamLevel > 0.004) {
+      const breathe = this.beamLevel * (0.94 + 0.08 * Math.sin(t * 2.3));
+      this.beamMaterial.uniforms.uLevel.value = breathe;
+      this.coreBeamMaterial.uniforms.uLevel.value = breathe;
+    }
     const p = 0.85 + 0.15 * Math.sin(t * 2.4);
     this.ringCore.emissiveIntensity = 5.5 * p * this.ringMaterial.uniforms.uPower.value;
     this.lightMaterial.emissiveIntensity = 4.0 + 0.5 * Math.sin(t * 1.7 + 1);

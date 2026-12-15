@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "v01",
+    "hint": "hammer",
+    "pets": {
+      "hammer": {
+        "id": 542,
+        "name": "Snowpal"
+      },
+      "wand": {
+        "id": 535,
+        "name": "Mrs Claus"
+      },
+      "feather": {
+        "id": 537,
+        "name": "Christmas Elf"
+      }
+    }
+  },
+  {
+    "slug": "v02",
+    "hint": "wand",
+    "pets": {
+      "hammer": {
+        "id": 79,
+        "name": "Narotu"
+      },
+      "wand": {
+        "id": 463,
+        "name": "Gojoa"
+      },
+      "feather": {
+        "id": 385,
+        "name": "Scottish Fold Cat"
+      }
+    }
+  },
+  {
+    "slug": "v03",
+    "hint": "feather",
+    "pets": {
+      "hammer": {
+        "id": 381,
+        "name": "Maine Coon Cat"
+      },
+      "wand": {
+        "id": 538,
+        "name": "Pink Elf"
+      },
+      "feather": {
+        "id": 473,
+        "name": "Luffi"
+      }
+    }
+  },
+  {
+    "slug": "v04",
+    "hint": "feather",
+    "pets": {
+      "hammer": {
+        "id": 539,
+        "name": "Gingerbread"
+      },
+      "wand": {
+        "id": 541,
+        "name": "Frost Boy"
+      },
+      "feather": {
+        "id": 543,
+        "name": "Bramble Reindeer"
+      }
+    }
+  },
+  {
+    "slug": "v05",
+    "hint": "wand",
+    "pets": {
+      "hammer": {
+        "id": 378,
+        "name": "French Bulldog"
+      },
+      "wand": {
+        "id": 60,
+        "name": "Nazuko"
+      },
+      "feather": {
+        "id": 464,
+        "name": "Gokun"
+      }
+    }
+  },
+  {
+    "slug": "v06",
+    "hint": "hammer",
+    "pets": {
+      "hammer": {
+        "id": 534,
+        "name": "Santa"
+      },
+      "wand": {
+        "id": 85,
+        "name": "Zenetsu"
+      },
+      "feather": {
+        "id": 377,
+        "name": "Corgi"
+      }
+    }
+  },
+  {
+    "slug": "v07",
+    "hint": "wand",
+    "pets": {
+      "hammer": {
+        "id": 66,
+        "name": "Tenjiro"
+      },
+      "wand": {
+        "id": 64,
+        "name": "Shainobu"
+      },
+      "feather": {
+        "id": 51,
+        "name": "Inasuke"
+      }
+    }
+  },
+  {
+    "slug": "v08",
+    "hint": "feather",
+    "pets": {
+      "hammer": {
+        "id": 84,
+        "name": "Sesuke"
+      },
+      "wand": {
+        "id": 75,
+        "name": "Kakashe"
+      },
+      "feather": {
+        "id": 73,
+        "name": "Itechi"
+      }
+    }
+  },
+  {
+    "slug": "v09",
+    "hint": "hammer",
+    "pets": {
+      "hammer": {
+        "id": 102,
+        "name": "Zoroas"
+      },
+      "wand": {
+        "id": 86,
+        "name": "Choppar"
+      },
+      "feather": {
+        "id": 90,
+        "name": "Lufy Gear 5"
+      }
+    }
+  },
+  {
+    "slug": "v10",
+    "hint": "wand",
+    "pets": {
+      "hammer": {
+        "id": 52,
+        "name": "Itadora"
+      },
+      "wand": {
+        "id": 40,
+        "name": "Sukune"
+      },
+      "feather": {
+        "id": 43,
+        "name": "Yute"
+      }
+    }
+  },
+  {
+    "slug": "v11",
+    "hint": "feather",
+    "pets": {
+      "hammer": {
+        "id": 257,
+        "name": "Cinnamo"
+      },
+      "wand": {
+        "id": 260,
+        "name": "Kuromiee"
+      },
+      "feather": {
+        "id": 259,
+        "name": "Kitty Hello"
+      }
+    }
+  },
+  {
+    "slug": "v12",
+    "hint": "hammer",
+    "pets": {
+      "hammer": {
+        "id": 529,
+        "name": "Totoru"
+      },
+      "wand": {
+        "id": 517,
+        "name": "Chiikaw"
+      },
+      "feather": {
+        "id": 525,
+        "name": "No-Fece"
+      }
+    }
+  },
+  {
+    "slug": "v13",
+    "hint": "wand",
+    "pets": {
+      "hammer": {
+        "id": 163,
+        "name": "Pikechu"
+      },
+      "wand": {
+        "id": 123,
+        "name": "Cherizard"
+      },
+      "feather": {
+        "id": 166,
+        "name": "Soniic"
+      }
+    }
+  },
+  {
+    "slug": "v14",
+    "hint": "feather",
+    "pets": {
+      "hammer": {
+        "id": 139,
+        "name": "Leevie"
+      },
+      "wand": {
+        "id": 137,
+        "name": "Killune"
+      },
+      "feather": {
+        "id": 132,
+        "name": "Goon"
+      }
+    }
+  },
+  {
+    "slug": "v15",
+    "hint": "hammer",
+    "pets": {
+      "hammer": {
+        "id": 267,
+        "name": "Furrina"
+      },
+      "wand": {
+        "id": 274,
+        "name": "Raiden Shuu"
+      },
+      "feather": {
+        "id": 273,
+        "name": "Paymon"
+      }
+    }
+  },
+  {
+    "slug": "v16",
+    "hint": "wand",
+    "pets": {
+      "hammer": {
+        "id": 164,
+        "name": "Saitaman"
+      },
+      "wand": {
+        "id": 153,
+        "name": "Dekuas"
+      },
+      "feather": {
+        "id": 234,
+        "name": "Spyder Man"
+      }
+    }
+  }
+]

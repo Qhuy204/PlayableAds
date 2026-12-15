@@ -31,9 +31,27 @@ result.
     squash, stretch and spin light on drawn art; the frames already carry the pose;
   - a flat mock home screen looks fake: an Android-style launcher (punch-hole, labelled themed
     icons, search bar, dock, gesture bar, the viewer's own time and date) reads as a real phone.
+- **Built and scaled (30 creatives):** `playables/shimeji-mystery-egg` (+ 16 pet variants),
+  `mooshi-kitten-dance`, `mooshi-kitten-scream`, `mooshi-scuba-cat`, `mooshi-meme` (v01-v10),
+  unified into `templates/egg-reveal`. What production taught:
+  - **Template-first core:** keep all engine/UI/network files in one shared template and isolate
+    creative data in a single `creative.ts` (`mode: 'shimeji' | 'video'`), with a core sync script
+    and CLI generator so fixes ship cleanly across dozens of variants without code drift;
+  - **Pre-prepare assets on selection:** load sprite sheets or call `video.load()` as soon as the
+    user picks an option, not at reveal impact, to avoid first-reveal stutter on iOS;
+  - **Balance green-screen clips by visible subject bounds:** measure non-green bounds per clip
+    offline and apply per-clip `crop`, `size` (`vh`), and baseline `bottom` (`%`) so single pets
+    and group clips read at consistent visual weight in both portrait and landscape;
+  - **Separate multi-line teaser copy from centered prompts:** put teaser text ("Who is inside?")
+    on its own line above "Tap a tool!" so the prompt stays centered on narrow, square and
+    landscape viewports;
+  - **3D reveal discipline:** avoid flat 2D circles/stars/fan-rays over a PBR scene — use real 3D
+    volumetric light columns + 3D ground ripples inside the HDR scene, and keep everything in a
+    single WebGL context with `pow()`-safe GLSL for Apple Metal.
 - **Traps:** gravity and edge-walking need a tiny state machine (held, falling, landed, walking,
   climbing), not a physics engine. Characters must be ones the app ships and has the rights to.
-  Keep frames small: a pet drawn 96 px tall needs about 192 px frames.
+  Keep frames small: a pet drawn 96 px tall needs about 192 px frames (256 px WebP quality 76 keeps
+  3 full 16-frame Shimeji packs + 3D stage under ~1.1 MB zipped).
 
 ## Live wallpaper and theme
 
@@ -105,6 +123,34 @@ result.
 - **Layers:** layered sprites in DOM or PixiJS. Pre-rendered variants; no generation at run time.
 - **Traps:** combinations multiply assets: 3 slots of 3 options is 9 layered sprites, not 27
   renders. Do not suggest the ad is generating anything live.
+
+## GPS, family locator, phone finder & navigation
+
+- **Gesture:** tap a family member / safety zone / ping button on an interactive map, drag a
+  geofence radius slider, or tap a "Ring / Locate" radar pulse to find a misplaced phone.
+- **Payoff:** the map smoothly pans and zooms to the live pin with animated route/distance,
+  arrival badge ("Arrived at School · 2 min ago"), safe-zone pulse, or radar lock-on finding the
+  phone with audio ping.
+- **Beats:** wait: stylized live map with pulsing avatar pins and one highlighted target + hand
+  prompt ("Tap to check in" / "Set Safe Zone" / "Find Phone"). 0 s: first tap smoothly flies the
+  camera to the pin and reveals status card (ETA, battery, safe zone). 4-12 s: 2nd and 3rd
+  interactions (drag Safe Zone circle around Home/School, trigger arrival notification inside the
+  app UI, or switch map style / satellite view). 14-18 s: personalized safety summary card showing
+  the viewer's configured circle/zone, then end card.
+- **Layers:** **DOM + SVG / Canvas 2D only** (zero 3D engine needed; total playable easily fits
+  150-500 KB, well under Meta's 2 MB cap). Draw the map offline using bundled stylized vector/SVG
+  streets, blocks, parks and water — or one compact pre-rendered WebP map tile (`1024x1024`) with
+  CSS/Canvas pan-and-zoom (`transform: translate3d(...) scale(...)`). Never request Google Maps,
+  Mapbox or OpenStreetMap tiles over the network (hard rejection on every network).
+- **Traps:**
+  - **Strict policy line (Google Ads & Meta):** NEVER use covert tracking, cheating-partner, or
+    "track without them knowing" copy/scenarios — these trigger immediate disapproval/suspension
+    under Google's *Enabling dishonest behavior* policy. Always frame around mutual-consent family
+    safety, parent-child check-in, finding your own lost device, or navigation/speedometer.
+  - **No fake OS dialogs:** never imitate iOS/Android "Allow Location While Using App" system
+    sheets or fake system push banners. Keep all alerts inside the drawn app frame.
+  - **No real geolocation API calls:** never call `navigator.geolocation` inside an ad webview;
+    use clean fictional/generic city blocks and sample avatars.
 
 ## Emulator and retro-console apps
 
