@@ -1,0 +1,13 @@
+/* Keep the camera cutout only, not the shell or its rounded corners. */
+html::after{clip-path:inset(80px 342px 1866px 344px round 42px);transform:translateY(-40px)}
+html body{
+  left:0;top:0;border-radius:0;clip-path:none;
+  height:1565.35px;transform:scale(1.3083333333);
+}
+header{height:120px}
+#store{height:1640px;top:-30px}
+#store img{clip-path:inset(130px 0 270px)}
+#store::after{display:none}
+body #captions{top:1370px}
+body footer{bottom:29px;font-size:18px}
+body #home{display:block;bottom:9px;height:6px}

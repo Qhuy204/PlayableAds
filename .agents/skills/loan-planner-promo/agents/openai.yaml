@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loan Planner Promo"
+  short_description: "Build fullscreen loan calculator demos with synced highlights"
+  default_prompt: "Use $loan-planner-promo to render a fullscreen Loan Planner review video with Dynamic Island and the Install end card."

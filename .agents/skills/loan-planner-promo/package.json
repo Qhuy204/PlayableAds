@@ -1,0 +1,5 @@
+{
+  "name": "loan-planner-promo",
+  "private": true,
+  "dependencies": { "playwright": "1.65.1" }
+}

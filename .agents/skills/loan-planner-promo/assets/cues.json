@@ -1,0 +1,62 @@
+{
+  "subs": [
+    [
+      0,
+      ""
+    ],
+    [
+      8,
+      "Rent's due Friday and I'm <b>$300</b><br>short. Y'all know the feeling."
+    ],
+    [
+      127,
+      "Okay, tap the link and hear me out."
+    ],
+    [
+      209,
+      "Fast Loan lets you apply for up to<br><b>$500</b> right from your phone."
+    ],
+    [
+      349,
+      "Before you say yes, it shows you<br>everything."
+    ],
+    [
+      435,
+      "Twenty-nine percent APR, the<br>monthly payment, the total."
+    ],
+    [
+      552,
+      "And you can spread it over 3, 6, 9,<br>or <b>12 months</b>."
+    ],
+    [
+      668,
+      "It took me about <b>2 minutes</b> to<br>apply."
+    ],
+    [
+      737,
+      "Search Fast Loan on Google Play."
+    ],
+    [
+      827,
+      ""
+    ]
+  ],
+  "taps": [
+    [
+      553,
+      3
+    ],
+    [
+      578,
+      6
+    ],
+    [
+      602,
+      9
+    ],
+    [
+      633,
+      12
+    ]
+  ]
+}

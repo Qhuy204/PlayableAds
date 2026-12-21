@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutroom / Duyệt video</title>
+<style>
+:root{--ink:#22241f;--paper:#f7f6f0;--line:#d8d8cf;--accent:#fc602e;--muted:#64675c}
+*{box-sizing:border-box}
+body{margin:auto;max-width:96rem;padding:0 4vw 3rem;background:var(--paper);color:var(--ink);font:1rem 'Segoe UI',sans-serif}
+header,.row,.tools,.actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+header{padding:1.3rem 0;border-bottom:1px solid var(--line);justify-content:space-between}
+strong{font: bold 1.6rem Bahnschrift,sans-serif;letter-spacing:-.05em}
+strong:before{content:'';display:inline-block;width:1.45rem;height:1.15rem;transform:skew(-20deg);background:repeating-linear-gradient(90deg,var(--accent) 0 27%,transparent 27% 36%);margin-right:.6rem}
+button,select,textarea,a{color:inherit;font:inherit;border:1px solid var(--line);border-radius:.6rem;padding:.6rem .85rem;background:transparent;max-width:100%;min-height:2.8rem}
+button,a,select{cursor:pointer;text-decoration:none}
+button:hover,a:hover,.active{background:var(--ink);color:white}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent)}
+h1{font:600 clamp(2rem,4vw,3.5rem) Bahnschrift,sans-serif;letter-spacing:-.045em;margin:1.6rem 0}
+h2{margin:.45rem 0;font-size:1.5rem;overflow-wrap:anywhere}
+small,.mono{font:.82rem Consolas,monospace;color:var(--muted);letter-spacing:.04em}
+.layout,.desk{display:grid;gap:1.4rem;min-width:0}
+.desk{background:white;border:1px solid var(--line);padding:1rem;border-radius:1rem;align-items:center}
+video{width:100%;display:block;max-height:68vh;border-radius:.65rem;background:#141512;aspect-ratio:9/16}
+.tools{margin-bottom:.9rem}
+.tools select{flex:1;min-width:0}
+#list{display:grid;gap:.45rem;max-height:65vh;overflow:auto;padding-right:.3rem}
+#list button{display:flex;text-align:left;align-items:center;gap:.9rem;padding:.45rem .7rem}
+#list img{width:2.75rem;height:3.7rem;object-fit:cover;border-radius:.3rem}
+#list span{flex:1;overflow-wrap:anywhere}
+#list b{display:block;text-transform:capitalize}
+.active small,button:hover small{color:#eee}
+#cues{margin:1.2rem 0}
+#cues button{width:100%;display:flex;align-items:center;text-align:left;border:none;border-radius:0;border-top:1px solid var(--line);gap:.8rem}
+#cues .now{box-shadow:inset .24rem 0 var(--accent);background:#fff1e9;color:var(--ink)}
+textarea{width:100%;resize:vertical;margin-bottom:.6rem}
+.actions button{flex:1}
+.primary{background:var(--accent);color:#191910;border-color:transparent;font-weight:600}
+#download{display:inline-block;margin-top:.75rem}
+aside,article,section{min-width:0}
+dialog{border:0;border-radius:1rem;width:min(94vw,38rem);background:var(--paper);color:var(--ink);padding:1.4rem}
+dialog::backdrop{background:#16171099}
+dialog select{width:100%;margin:.6rem 0}
+li{padding:.45rem}
+@media(min-width:48rem){.desk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:1.3rem}#list{grid-template-columns:1fr 1fr}}
+@media(min-width:70rem){.layout{grid-template-columns:minmax(0,2.25fr) minmax(0,1fr)}#list{grid-template-columns:1fr}}
+</style>
+<header><strong>cutroom</strong><div class="row"><button id="library">Thư viện</button><button id="export">Xuất nhận xét</button></div></header>
+<h1>Phòng duyệt video</h1>
+<main class="layout">
+ <section class="desk">
+  <video controls playsinline preload="metadata"></video>
+  <article>
+   <small id="tag"></small><h2 id="brand"></h2><div id="info"></div>
+   <div id="cues"></div>
+   <textarea aria-label="Ghi chú" placeholder="Ghi chú cho bản dựng này…" rows="3"></textarea>
+   <div class="actions"><button id="revise">Cần sửa</button><button id="accept" class="primary">Duyệt</button></div>
+   <a id="download" download>Tải MP4 ↓</a>
+  </article>
+ </section>
+ <aside>
+  <div class="tools"><select id="filter" aria-label="Lọc app"><option value="">Tất cả app</option></select>
+  <select id="status" aria-label="Trạng thái"><option value="">Mọi trạng thái</option><option>Chờ duyệt</option><option>Đã duyệt</option><option>Cần sửa</option></select></div>
+  <p id="count" class="mono"></p><div id="list"></div>
+ </aside>
+</main>
+<dialog>
+ <div class="row"><h2>Thư viện kịch bản</h2><button id="close">Đóng</button></div>
+ <select id="app" aria-label="Ứng dụng"></select><select id="recipe" aria-label="Kịch bản"></select>
+ <select id="ratio" aria-label="Tỉ lệ"><option>9:16</option><option>4:5</option><option>1:1</option><option>16:9</option></select>
+ <ol></ol><p>Thay lời mẫu, xác minh tính năng và điền nguồn video trước khi dựng bản thật.</p>
+ <button id="save" class="primary">Tải kế hoạch JSON</button>
+</dialog>
+<script type="module">
+const $=s=>document.querySelector(s), player=$('video'), notes=$('textarea')
+const {videos,catalog}=await (await fetch('/index')).json()
+const reviews=JSON.parse(localStorage.getItem('cutroom-v1')||'{}')
+let current
+function save(data,name){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function status(v){return reviews[v.id]?.status||'Chờ duyệt'}
+function update(value){
+ if(!current)return
+ reviews[current.id]={status:value,note:notes.value}
+ localStorage.setItem('cutroom-v1',JSON.stringify(reviews))
+}
+function open(v){
+ current=v
+ player.src=v.id+'.mp4';player.poster=v.id+'.jpg'
+ $('#download').href=player.src
+ $('#brand').textContent=v.brand
+ $('#info').textContent=`${v.recipe} · ${v.ratio} · ${v.seconds.toFixed(1)}s · ${status(v)}`
+ $('#tag').textContent=v.draft?'STORYBOARD / MINH HỌA':'VIDEO / BẢN DỰNG'
+ notes.value=reviews[v.id]?.note||''
+ $('#cues').replaceChildren(...v.cues.map(c=>{
+  const b=document.createElement('button'),t=document.createElement('span')
+  t.textContent=c.time.toFixed(1)+'s';t.className='mono'
+  b.append(t,c.label||'—');b.onclick=()=>player.currentTime=c.time;return b
+ }))
+}
+player.ontimeupdate=()=>[...$('#cues').children].forEach((el,i)=>{
+ el.classList.toggle('now',i===current.cues.findLastIndex(c=>c.time<=player.currentTime))
+})
+function list(){
+ const rows=videos.filter(v=>(!$('#filter').value||v.brand===$('#filter').value)&&(!$('#status').value||status(v)===$('#status').value))
+ $('#count').textContent=`${rows.length} / ${videos.length} VIDEO`
+ if(!rows.includes(current)&&rows.length)open(rows[0])
+ $('.desk').style.display=rows.length?'grid':'none'
+ if(!rows.length)player.pause()
+ $('#list').replaceChildren(...rows.map(v=>{
+  const b=document.createElement('button')
+  b.innerHTML='<img alt=""><span><b></b><small></small></span>'
+  b.querySelector('img').src=v.id+'.jpg'
+  b.querySelector('b').textContent=v.recipe+' · '+v.brand.split(':')[0]
+  b.querySelector('small').textContent=`${v.seconds.toFixed(1)}s / ${status(v)}`
+  if(v===current)b.className='active'
+  b.onclick=()=>{open(v);list();$('.desk').scrollIntoView({block:'nearest'})}
+  return b
+ }))
+}
+for(const name of new Set(videos.map(v=>v.brand)))$('#filter').add(new Option(name))
+$('#filter').onchange=$('#status').onchange=list
+notes.oninput=()=>update(status(current))
+function decide(value){
+ update(value===status(current)?'Chờ duyệt':value)
+ $('#info').textContent=$('#info').textContent.split(' · ').slice(0,3).concat(status(current)).join(' · ')
+ list()
+}
+$('#accept').onclick=()=>decide('Đã duyệt')
+$('#revise').onclick=()=>decide('Cần sửa')
+$('#export').onclick=()=>save(videos.map(v=>({...v,status:status(v),note:reviews[v.id]?.note||''})),'reviews')
+const app=$('#app'),recipe=$('#recipe'),dialog=$('dialog')
+catalog.forEach((a,i)=>app.add(new Option(a.name+' / '+a.platform,i)))
+const selected=()=>catalog[app.value].plans[recipe.value]
+recipe.onchange=()=>$('ol').replaceChildren(...selected().shots.map(s=>{
+ const li=document.createElement('li');li.textContent=s.seconds+'s · '+s.caption;return li
+}))
+app.onchange=()=>{
+ recipe.replaceChildren(...catalog[app.value].plans.map((p,i)=>new Option(p.recipe,i)));recipe.onchange()
+}
+$('#library').onclick=()=>{player.pause();dialog.showModal()}
+$('#close').onclick=()=>dialog.close()
+$('#save').onclick=()=>save({...selected(),ratio:$('#ratio').value},selected().recipe)
+app.onchange();list()
+</script>
+</html>

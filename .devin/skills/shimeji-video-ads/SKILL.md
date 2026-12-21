@@ -81,7 +81,7 @@ often, so answer with a real count and ETA.
 - A final ffmpeg concat failed with `-22 EINVAL` for clips with SAR != 1: the middle-clip filter must end
   with `setsar=1` (already done).
 - An AMF ffmpeg can hang forever at the final encode (mp4 without moov atom, work dir stays). Check
-  file mtime vs now, kill only your own render/ffmpeg processes, delete the work dir, re-run.
+  file mtime vs now, stop only your own hung render processes and retry in fresh scratch.
 - Failed renders leave 0-byte mp4s that fool "already exists" checks; test with `[ -s file ]` and size.
 - `genxmas.mjs` must be run from `kit/` (cwd based paths) or it fails silently.
 - Windows: `PYTHONIOENCODING=utf-8`, strip `\r`, files written by tools may be CRLF.
@@ -89,3 +89,11 @@ often, so answer with a real count and ETA.
   only for audio changes.
 - Google Drive: the token needs scope `drive`; the target `16.12_Shimeji` did not exist and
   had to be created with the user's OK.
+
+## Required cleanup before handoff
+
+Use isolated per-run scratch for frame sequences, intermediate muxes and test
+exports. Close workers before releasing only this run's disposable files.
+Preserve originals, generated artwork, narration, plans, final variants and
+review dependencies. Never purge existing jobs or shared assets. After QA
+recheck delivered files and report reclaimed space and large leftovers.

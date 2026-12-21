@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>Loan Planner | Internal screen study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:720px;height:1280px;overflow:hidden;color:#0d2422;background:#eff5f3;font:600 28px/1.2 'Segoe UI';font-variant-numeric:tabular-nums}
+main{padding:0 23px}
+header,nav,.row,.buttons,.terms,footer{display:flex;align-items:center;justify-content:space-between}
+header{height:51px;padding:0 20px;font-size:22px}
+nav{height:89px;font-size:34px;letter-spacing:-1px}
+nav img,nav span{width:60px;height:60px;border-radius:18px}
+nav span{background:white;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 9px #152a2621}
+h2{font-size:29px;margin:21px 0 13px;letter-spacing:-.6px}
+section{background:white;border-radius:27px;padding:14px 17px;box-shadow:0 4px 10px #103c3824}
+.row{padding:0 13px;height:60px;color:#586865}
+strong{color:#0c1e1c;font-size:29px}
+#amount{font-size:39px;color:#087769}
+.terms{gap:10px;margin:9px 10px 12px}
+button{border-radius:40px;border:2px solid #12796d;font:700 25px 'Segoe UI';background:white;color:#10776d;height:64px;flex:1}
+.terms button{border-radius:15px;height:57px;border-color:#dce7e5}
+button.on,#schedule{background:#10766d;color:white;border-color:#10766d}
+#payment{color:#11796e;font-size:25px;padding:8px 13px 12px;border-bottom:2px solid #dbe6e3}
+#monthly{display:block;font-size:63px;line-height:1.1;letter-spacing:-2px}
+#interest{color:#d74e2b}
+#schedule{margin-top:22px;width:100%;height:75px;font-size:29px}
+.buttons{margin-top:14px;gap:15px}
+.hot{outline:4px solid #f3b300;outline-offset:-2px;border-radius:15px;background-color:#fff5ce}
+#schedule.hot{outline-offset:4px;border-radius:50px}
+#captions{position:absolute;top:1044px;width:100%;text-align:center;font:34px/1.43 'Segoe UI Black';letter-spacing:-.8px}
+#captions span{background:#101715f5;color:white;border-radius:10px;padding:2px 11px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+b{color:#dbff43}
+footer{position:absolute;bottom:36px;width:100%;flex-direction:column;font-size:22px;color:#435852;line-height:1.45}
+footer div{font-weight:700}
+#home{position:absolute;bottom:12px;background:#243734;height:7px;border-radius:6px;width:166px;left:277px}
+#touch{position:absolute;width:82px;height:82px;border-radius:50%;background:#22cbb44a;border:4px solid #128975;pointer-events:none}
+</style>
+<main>
+<header>9:41 <svg width="111" height="24" fill="#152826"><path d="M0 22v-6h5v6h3V12h5v10h3V8h5v14h3V4h5v18Z M39 8Q53 -4 67 8L53 23Z"/><rect x="76" y="4" rx="4" width="31" height="17" stroke="#152826" fill="none" stroke-width="2"/><rect x="79" y="7" width="23" height="11" rx="2"/><path d="M109 9h2v7h-2z"/></svg></header>
+<nav><span>&larr;</span>Personal Loan<img src="../assets/icon.png"></nav>
+<h2>Loan Information</h2>
+<section>
+<div class="row" id="principal">Loan Amount<strong id="amount"></strong></div>
+<div class="row" id="rate">Interest Rate<strong>29% per year</strong></div>
+<div class="row">Loan Term<strong id="term"></strong></div>
+<div class="terms"></div>
+</section>
+<h2>Result after calculation</h2>
+<section>
+<div id="payment">Monthly Payment<strong id="monthly"></strong></div>
+<div id="totalRow" class="row">Total Payment<strong id="total"></strong></div>
+<div class="row">Total Interest Paid<strong id="interest"></strong></div>
+</section>
+<button id="schedule">Amortization Table</button>
+<div class="buttons"><button id="compare">+ Add to compare</button><button>Share PDF</button></div>
+</main>
+<div id="captions"></div><div id="touch"></div>
+<footer><div>Loan Planner: Loan Calculator &middot; Simulated example</div>
+Fast Loan audio for review only. Loan Planner does not lend.</footer>
+<div id="home"></div>
+<script>
+const el=id=>document.getElementById(id);
+let principal=500, months=12;
+function paint(){
+  const r=.29/12, due=principal*r/(1-(1+r)**-months);
+  el('amount').textContent='$'+principal;
+  el('term').textContent=months+' months';
+  el('monthly').textContent='$'+due.toFixed(2);
+  el('total').textContent='$'+(due*months).toFixed(2);
+  el('interest').textContent='$'+(due*months-principal).toFixed(2);
+  for(const button of document.querySelectorAll('.terms button'))
+    button.classList.toggle('on',button.value==months);
+}
+for(const n of [3,6,9,12]){
+  const button=document.createElement('button');
+  button.textContent=n+' mo';button.id='m'+n;button.value=n;
+  button.onclick=()=>{months=n;paint()};
+  document.querySelector('.terms').append(button);
+}
+paint();
+const {subs,taps}=window.cues;
+window.draw=f=>{
+  principal=Math.round(300+200*(1-Math.max(0,1-f/21)**2));paint();
+  const cap=subs.filter(([i])=>f>=i).at(-1)[1];
+  el('captions').innerHTML=cap?'<span>'+cap+'</span>':'';
+  const active=f<127?'principal':f<209?'schedule':f<349?'principal':f<435?'payment totalRow':f<489?'rate':f<518?'payment':f<668?'payment totalRow':f<737?'compare':'schedule';
+  document.querySelectorAll('.hot').forEach(x=>x.classList.remove('hot'));
+  active.split(' ').forEach(id=>el(id).classList.add('hot'));
+  const tap=taps.filter(([i])=>f>=i).at(-1);
+  el('touch').hidden=!tap||f-tap[0]>=15;
+  if(!el('touch').hidden){
+    const box=el('m'+tap[1]).getBoundingClientRect(),k=(f-tap[0])/15;
+    const body=document.body.getBoundingClientRect(),scale=body.width/document.body.offsetWidth;
+    Object.assign(el('touch').style,{left:(box.x+box.width/2-body.x)/scale-41+'px',top:(box.y+box.height/2-body.y)/scale-41+'px',opacity:1-k,transform:`scale(${.4+1.2*k})`});
+  }
+  return [principal,months,cap,active,el('touch').hidden?0:f];
+};
+</script></html>

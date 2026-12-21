@@ -1,0 +1,4 @@
+interface:
+  display_name: "Arcade Promo"
+  short_description: "Direct and edit original gameplay ads around a specific audience"
+  default_prompt: "Use $arcade-promo to find a distinctive story in the footage, choose the right visual treatment for the audience, then render and verify the ad."

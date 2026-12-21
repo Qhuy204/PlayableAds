@@ -1,0 +1,23 @@
+html{background:black}
+html::after{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:url(../assets/frame.png) center/100% 100% no-repeat;
+}
+body{
+  position:absolute;left:39px;top:40px;height:1640px;
+  transform-origin:top left;transform:scale(1.2);border-radius:140px;
+}
+header{height:133px;padding:0 35px 0 60px;font-size:29px}
+nav{height:106px;font-size:38px}
+h2{margin:30px 0 18px;font-size:32px}
+section{padding:21px 17px}
+.row{height:76px}
+.terms{margin:14px 10px}
+.terms button{height:67px}
+#monthly{font-size:76px}
+#schedule{height:84px;margin-top:28px}
+.buttons{margin-top:19px}
+.buttons button{height:76px}
+#captions{top:1342px}
+footer{bottom:76px;font-size:21px}
+#home{bottom:32px;left:239px;width:242px;height:9px}
