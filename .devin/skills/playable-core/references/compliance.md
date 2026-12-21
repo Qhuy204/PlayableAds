@@ -71,6 +71,14 @@ These get an ad rejected on most networks, and they are deceptive design in any 
 
 ## Claims and content
 
+- **Name the product in the ad itself.** Google rejects with *Unidentified business* when no frame
+  names the product, service or company. Put the exact store listing name (and ideally the app
+  icon) on the end card, plus a small persistent brand line that no UI element overlaps. Observed
+  rejection: December 2026, Mooshi playables whose end cards showed only character names.
+- **Fill the whole ad slot at every aspect ratio.** Google rejects with *Image quality* when the
+  creative leaves flat uniform margins (pillarbox/letterbox), or looks sideways, blurry or
+  strobing. Extend the scene art full-bleed (gradient/floor/decor across the whole canvas) and
+  keep gameplay in the central band — flat-color side bars still count as not filling the space.
 - Numbers on screen ("10M players", "4.9 stars", "free") must be true today and provable. When
   unsure, describe instead of claiming.
 - "Free" needs care when the app has subscriptions or paid features.

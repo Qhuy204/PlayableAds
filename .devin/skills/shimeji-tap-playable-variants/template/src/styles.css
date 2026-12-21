@@ -1,0 +1,109 @@
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#0b1b3a;touch-action:none}
+#fit{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:absolute;left:50%;top:50%;width:720px;height:1280px;margin:-640px 0 0 -360px;overflow:hidden;transform-origin:50% 50%;background:#0b1b3a}
+#world{position:absolute;inset:0}#bg,#phone{position:absolute;left:0;top:0;width:720px;height:1280px}
+#snow{position:absolute;inset:0;pointer-events:none}
+#snow i{position:absolute;border-radius:50%;background:#fff}
+#rope{position:absolute;left:0;top:0;pointer-events:none}
+#ropeShadow{fill:none;stroke:rgba(52,40,74,.6);stroke-width:4.2;stroke-linecap:round}
+#ropeLine{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+#ropeTint{fill:none;stroke:rgba(255,205,224,.8);stroke-width:1.3;stroke-linecap:round}
+#pin{fill:#fff;stroke:rgba(52,40,74,.75);stroke-width:1.2}
+#grip{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+#chars{position:absolute;left:0;top:0;width:0;height:0}
+.ch{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .09s linear;pointer-events:none}
+.ch img{position:absolute;display:block;max-width:none}
+#cap{position:absolute;left:0;right:0;top:236px;text-align:center;font:900 52px/1.02 "Rockwell Extra Bold","Rockwell","Georgia",serif;color:#fff;pointer-events:none}
+#cap b{display:block;font-weight:900;-webkit-text-stroke:11px #d61824;paint-order:stroke fill;text-shadow:0 4px 0 #96101c,0 0 22px rgba(255,90,70,.75);letter-spacing:1px}
+#cap #c2{font-size:44px;margin-top:6px}
+#brand{position:absolute;left:50%;top:14px;width:600px;margin-left:-300px;pointer-events:none}#brand img{display:block;width:100%}
+#cta{position:absolute;left:50%;bottom:22px;width:500px;margin-left:-250px;border:0;background:none;padding:0;animation:pulse 1.1s ease-in-out infinite;cursor:pointer}#cta img{display:block;width:100%;pointer-events:none}
+#hint{position:absolute;left:0;right:0;bottom:335px;text-align:center;font:700 28px system-ui,Arial,sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6);transition:opacity .4s;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#tray{position:absolute;left:0;right:0;bottom:196px;height:124px;display:flex;gap:18px;justify-content:center;overflow-x:auto;padding:10px 22px;background:rgba(10,20,50,.55);backdrop-filter:blur(6px);scrollbar-width:none;touch-action:pan-x}
+#tray::-webkit-scrollbar{display:none}
+.th{flex:0 0 auto;width:96px;height:104px;border:3px solid rgba(255,255,255,.5);border-radius:20px;background:rgba(255,255,255,.18);padding:6px;cursor:pointer}
+.th img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.th.on{border-color:#ffd84a;background:rgba(255,216,74,.35);transform:scale(1.07);box-shadow:0 0 18px rgba(255,216,74,.8)}
+#spark{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+#spark::before{content:"";position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;opacity:0;background:radial-gradient(circle,#fff 0,rgba(255,244,190,.9) 25%,rgba(255,244,190,0) 65%)}
+#spark.go::before{animation:burst .5s ease-out}
+@keyframes burst{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+
+#bg{filter:saturate(1.2) contrast(1.06) brightness(1.04)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(8,10,40,.55) 100%)}
+#halo{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+#halo::before{content:"";position:absolute;left:-150px;top:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,160,.55) 0,rgba(255,200,120,.22) 40%,rgba(255,200,120,0) 70%);mix-blend-mode:screen}
+.ch img{filter:drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 6px 10px rgba(10,10,50,.55))}
+#snow i{box-shadow:0 0 6px rgba(255,255,255,.9)}
+#stars{position:absolute;inset:0;pointer-events:none}
+#stars b{position:absolute;width:30px;height:30px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 6px #fff6c0);animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+#cap{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+#cap #c2{animation:bob 1.4s ease-in-out infinite}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes bob{50%{transform:translateY(-5px) scale(1.04)}}
+#brand{animation:drop .7s .15s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop{0%{transform:translateY(-160px)}100%{transform:none}}
+#cta{animation:pulse 1.1s ease-in-out infinite,glow 1.1s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,230,120,0)) brightness(1)}50%{filter:drop-shadow(0 0 18px rgba(255,225,110,.95)) brightness(1.12)}}
+.th{animation:bob2 1.8s ease-in-out infinite}.th:nth-child(2){animation-delay:.3s}.th:nth-child(3){animation-delay:.6s}
+@keyframes bob2{50%{transform:translateY(-4px)}}
+.th.on{animation:none}
+#hint{animation:blink 1s ease-in-out infinite;font-size:34px}
+@keyframes blink{50%{transform:scale(1.07)}}
+#finger{position:absolute;left:0;top:0;font-size:64px;pointer-events:none;animation:tap .9s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));transition:opacity .3s}
+@keyframes tap{0%,100%{transform:translate(var(--fx),var(--fy))}50%{transform:translate(var(--fx),calc(var(--fy) - 18px)) scale(.9)}}
+.cf{position:absolute;left:0;top:0;width:14px;height:22px;border-radius:3px;pointer-events:none;animation:cf .9s ease-out forwards}
+@keyframes cf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+
+.pop{position:absolute;z-index:40;width:230px;margin:0 0 0 -115px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%;animation:popout .38s cubic-bezier(.2,1.7,.4,1) both,glow 1s .4s ease-in-out infinite}
+.pop img{display:block;width:100%}
+@keyframes popout{from{transform:translateY(40px) scale(.1);opacity:0}to{transform:none;opacity:1}}
+.pop{cursor:pointer}
+.popx{position:absolute;right:-10px;top:-14px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#3a3a4a;color:#fff;font:700 30px/34px Arial,sans-serif;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+
+#brand{width:560px;margin-left:-280px}
+#end{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .6s;cursor:pointer}
+#end.on{opacity:1;pointer-events:auto}
+#endbg{position:absolute;inset:-30px;background:center/cover;filter:blur(7px) saturate(1.2) brightness(.6);z-index:-2}
+#end::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(150,12,30,.5),rgba(10,50,30,.6))}
+#end::after{content:"";position:absolute;inset:0;border:26px solid transparent;border-image:repeating-linear-gradient(45deg,#d61824 0 20px,#fff 20px 40px) 26;pointer-events:none}
+#e1{font:900 78px/1 "Rockwell Extra Bold","Rockwell","Georgia",serif;color:#fff;-webkit-text-stroke:14px #d61824;paint-order:stroke fill;text-shadow:0 5px 0 #96101c,0 0 26px rgba(255,90,70,.8);text-align:center;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+#ecard{width:600px;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+#e2{font:800 38px/1.1 system-ui,Arial,sans-serif;color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.7);text-align:center}
+#egp{width:560px;border:0;background:none;padding:0;cursor:pointer;animation:pulse 1.1s ease-in-out infinite,glow 1.1s ease-in-out infinite}
+#egp img{display:block;width:100%;pointer-events:none}
+#end>i{position:absolute;top:-20px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;opacity:.85;animation:fall linear infinite;pointer-events:none;z-index:-1}
+@keyframes fall{to{transform:translate(40px,1320px)}}
+
+#ecard{display:none}
+#eicon{position:relative;width:250px;height:250px;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+#eimg{display:block;width:100%;height:100%;border-radius:56px;border:8px solid #fff;box-shadow:0 0 0 8px #d61824,0 0 36px rgba(255,220,120,.8)}
+#hat{position:absolute;left:-34px;top:-62px;width:150px;transform:rotate(-14deg)}
+#ename{font:900 50px/1.1 "Rockwell Extra Bold","Rockwell","Georgia",serif;color:#fff;text-align:center;padding:0 40px;-webkit-text-stroke:9px #1d6b3a;paint-order:stroke fill;text-shadow:0 4px 0 #0f4424}
+#e1{font-size:62px;-webkit-text-stroke:12px #d61824;margin-bottom:34px}
+#egp{width:470px}
+#cap{font-size:46px}#cap #c2{font-size:40px}
+
+#hat{display:none}
+#end::after{display:none}
+#end::before{background:radial-gradient(ellipse at 50% 40%,rgba(255,236,170,.22),rgba(8,24,60,.82) 70%)}
+#endbg{filter:blur(9px) saturate(1.15) brightness(.55)}
+#eimg{border:6px solid #fff;border-radius:60px;box-shadow:0 0 0 0 transparent,0 0 44px rgba(255,226,140,.85)}
+#eicon{width:270px;height:270px}
+#e1{-webkit-text-stroke:0;color:#ffe9a8;text-shadow:0 3px 0 #b3202e,0 0 28px rgba(255,200,90,.7);font-size:58px}
+#ename{-webkit-text-stroke:0;color:#fff;font-size:46px;text-shadow:0 3px 10px rgba(0,0,0,.65)}
+#e2{color:#cfe8ff;font-size:34px}
+#e1{font-size:48px;max-width:540px;white-space:nowrap}
+#ename{font-size:42px;max-width:520px;padding:0}
+#e2{max-width:520px}
+#end{background:#0b1b3a}
+#e1{font-size:44px}
+
+
+#load{position:absolute;inset:0;z-index:90;background:radial-gradient(circle at 50% 40%,#1c3a73,#0b1b3a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;color:#ffe9a8;font:700 40px/1 system-ui,sans-serif;transition:opacity .35s}
+#load.off{opacity:0;pointer-events:none}
+#load .ld{width:96px;height:96px;border-radius:50%;border:10px solid rgba(255,233,168,.25);border-top-color:#ffe9a8;animation:ldspin .9s linear infinite}
+@keyframes ldspin{to{transform:rotate(360deg)}}

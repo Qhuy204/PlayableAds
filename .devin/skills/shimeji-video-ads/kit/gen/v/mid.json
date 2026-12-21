@@ -1,0 +1,386 @@
+{
+ "xm-pokemon-x4a": {
+  "src": "dist/dubbed/YT_XVdrQbKVKWs_7192490341_834331222946_447371792957_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-demon-slayer-x2a": {
+  "src": "src-zip/31_9257057876_834213934262_447171814446.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-vocaloid-2-x2b": {
+  "src": "dist/dubbed/33_9257057876_834213934262_447000278933_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-dragon-ball-x2b": {
+  "src": "src-zip/YT_pr0F8L6YZKU_7192490341_831236156632_438329569294.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-sailor-moon-x1a": {
+  "src": "src-zip/23_try_not_to_say_aww_7192490341_832246208624_441419035755.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-pokemon-x4b": {
+  "src": "src-zip/29_9257057876_834213934262_447171820932.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-spy-x-family-x3b": {
+  "src": "dist/dubbed/29_my_phone_is_officially_in_holiday_7192490341_832246208624_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-jujutsu-kaisen-x3a": {
+  "src": "dist/dubbed/YT_d2CegLPHVhc_7192490341_834331222946_447543049575_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-pokemon-x1b": {
+  "src": "dist/dubbed/YT_qTxkTxpZCs8_7192490341_834331222946_447474643210_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-naruto-x1a": {
+  "src": "dist/dubbed/33033_____EN_HC_720.mp4_3309615249_823223369755_403570291469_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-one-piece-x4a": {
+  "src": "dist/dubbed/Live_Anime_Shimeji_Pets_13_7192490341_816741976506_392337657_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-spy-x-family-x4b": {
+  "src": "dist/dubbed/YT_YheVUVFjN_c_7192490341_834331222946_447474641263_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-sailor-moon-x3b": {
+  "src": "src-zip/26_9257057876_834213934262_447000109976.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-jujutsu-kaisen-x3b": {
+  "src": "src-zip/Live_Anime_Shimeji_Pets_15_7192490341_816741976506_392337657905.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-vocaloid-x3b": {
+  "src": "dist/dubbed/Pet_0903_02_3309615249_823223327167_400255389785_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-demon-slayer-x3a": {
+  "src": "src-zip/Ads_15_7192490341_793367090148_324109078735.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-vocaloid-2-x3b": {
+  "src": "src-zip/24_why_is_everyone_getting_this_app_7192490341_832246208624_441241873712.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-naruto-x4a": {
+  "src": "dist/dubbed/Anime_Shimeji_Pets_On_Screen_3_7192490341_816744772770_39254_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-one-piece-x2b": {
+  "src": "dist/dubbed/19_your_phone_is_so_boring_without_7192490341_832246208624_4_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-vocaloid-2-x1a": {
+  "src": "src-zip/28_tell_me_this_isnt_the_cutest_7192490341_832246208624_441345997912.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-vocaloid-x1a": {
+  "src": "src-zip/Ads_17_7192490341_793367090148_324109078741.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-demon-slayer-x4b": {
+  "src": "dist/dubbed/YT_IIu5aEwRVoI_7192490341_834331222946_447474651571_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-dragon-ball-x1b": {
+  "src": "src-zip/24_9257057876_834213934262_447000145286.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-jujutsu-kaisen-x2a": {
+  "src": "src-zip/27_9257057876_834213934262_447000117773.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-dragon-ball-x4a": {
+  "src": "src-zip/30_9257057876_834213934262_447171902898.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-one-piece-x1b": {
+  "src": "dist/dubbed/25_pov_your_phone_pets_wont_let_7192490341_832246208624_4413_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-vocaloid-2-x2a": {
+  "src": "src-zip/Emoji_Battery_Icon_Customize_2026_08_05_ea5c656c1dfb999865a38dab448a59ec_0_3309615249_823223369755_406097168701.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-demon-slayer-x1b": {
+  "src": "dist/dubbed/YT_ER5AQXFmuK0_7192490341_834331222946_447474642511_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-sailor-moon-x2b": {
+  "src": "dist/dubbed/YT_MVLZZ_hjrhM_7192490341_834331222946_447371791517_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-naruto-x3b": {
+  "src": "src-zip/Live_Anime_Shimeji_Pets_46_7192490341_816848146298_392415483388.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-spy-x-family-x1a": {
+  "src": "dist/dubbed/Pet_2702_04_3309615249_823223327167_400255389767_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-naruto-x2b": {
+  "src": "dist/dubbed/YT_SbOy13RM5rk_7192490341_834331222946_447371792663_EN.mp4",
+  "start": 0.0,
+  "len": 7.5,
+  "dub": true
+ },
+ "xm-vocaloid-x4b": {
+  "src": "src-zip/Ads_14_7192490341_793367090148_324109078732.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-sailor-moon-x1b": {
+  "src": "src-zip/YT_qTxkTxpZCs8_7192490341_834331222946_447474643210.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-dragon-ball-x1a": {
+  "src": "src-zip/YT_jy6RMQMPcFY_7192490341_831236156632_438222877181.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-vocaloid-x3a": {
+  "src": "src-zip/Ads_20_7192490341_793367090148_324109078750.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-spy-x-family-x3a": {
+  "src": "src-zip/YT_pi0L9-dzU8w_7192490341_831236156632_438329569630.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-one-piece-x4b": {
+  "src": "src-zip/YT_d2CegLPHVhc_7192490341_834331222946_447543049575.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-jujutsu-kaisen-x4b": {
+  "src": "src-zip/Live_Anime_Shimeji_Pets_8_7192490341_816741976506_392337657893.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-pokemon-x2a": {
+  "src": "src-zip/10_5_25_V11044_16_1080x1920_3309615249_823223369755_316964826530.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-pokemon-x2b": {
+  "src": "src-zip/9_5_25_V11041_4_1080x1920_3309615249_823223369755_316964826524.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-jujutsu-kaisen-x4a": {
+  "src": "src-zip/Pet_0903_02_3309615249_823223327167_400255389785.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-one-piece-x1a": {
+  "src": "src-zip/34_9257057876_834213934262_447102556900.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-spy-x-family-x2a": {
+  "src": "src-zip/YT_uxOuA0Ebqtk_7192490341_831236156632_438406159107.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-vocaloid-x2b": {
+  "src": "src-zip/Live_Anime_Shimeji_Pets_12_7192490341_816741976506_392337657896.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-dragon-ball-x4b": {
+  "src": "src-zip/final-A-zombie-reaper-6s_7192490341_829578479188_433570864185.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-sailor-moon-x3a": {
+  "src": "src-zip/32_9257057876_834213934262_447102472288.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-naruto-x3a": {
+  "src": "src-zip/19_your_phone_is_so_boring_without_7192490341_832246208624_441419108484.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-vocaloid-2-x4b": {
+  "src": "src-zip/YT_YheVUVFjN_c_7192490341_834331222946_447474641263.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-demon-slayer-x3b": {
+  "src": "src-zip/Live_Anime_Shimeji_Pets_17_7192490341_816741976506_392337657908.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-demon-slayer-x1a": {
+  "src": "src-zip/Ads_16_7192490341_793367090148_324109078738.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-vocaloid-2-x3a": {
+  "src": "src-zip/33_9257057876_834213934262_447000278933.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-naruto-x1b": {
+  "src": "src-zip/Ads_18_7192490341_793367090148_324109078744.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-sailor-moon-x2a": {
+  "src": "src-zip/Ads_19_7192490341_793367090148_324109078747.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-dragon-ball-x3b": {
+  "src": "src-zip/YT_6f8Mrhba7U0_7192490341_831236156632_438406137408.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-vocaloid-x2a": {
+  "src": "src-zip/Anime_Shimeji_Pets_On_Screen_3_7192490341_816744772770_392541367794.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-spy-x-family-x1b": {
+  "src": "src-zip/25_9257057876_834213934262_447171657531.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-one-piece-x3b": {
+  "src": "src-zip/YT_IIu5aEwRVoI_7192490341_834331222946_447474651571.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-jujutsu-kaisen-x1a": {
+  "src": "src-zip/Live_Anime_Shimeji_Pets_44_7192490341_816848146298_392415483385.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-pokemon-x1a": {
+  "src": "src-zip/Live_Anime_Shimeji_Pets_34_7192490341_816744772770_392541367788.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-pokemon-x3a": {
+  "src": "src-zip/28_9257057876_834213934262_447171791781.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-jujutsu-kaisen-x2b": {
+  "src": "src-zip/Live_Anime_Shimeji_Pets_4_7192490341_816744772770_392541367797.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-one-piece-x2a": {
+  "src": "src-zip/30_theyre_decorating_my_home_screen_for_7192490341_832246208624_441242107937.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ },
+ "xm-spy-x-family-x4a": {
+  "src": "src-zip/33033_____EN_HC_720.mp4_3309615249_823223369755_403570291469.mp4",
+  "start": 1.0,
+  "len": 4.5,
+  "dub": false
+ }
+}

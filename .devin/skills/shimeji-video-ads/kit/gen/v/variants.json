@@ -1,0 +1,1922 @@
+{
+ "xm-pokemon-x4a": {
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-ash.png",
+    "fist": [
+     358,
+     176
+    ]
+   },
+   {
+    "file": "assets/x-misty.png",
+    "fist": [
+     310,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-brock.png",
+    "fist": [
+     347,
+     191
+    ]
+   }
+  ],
+  "caption": [
+   "POKEMON CHRISTMAS",
+   "CHRISTMAS MARKET"
+  ]
+ },
+ "xm-demon-slayer-x2a": {
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   },
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-zenitsu.png",
+    "fist": [
+     188,
+     163
+    ]
+   }
+  ],
+  "caption": [
+   "DEMON SLAYER CHRISTMAS",
+   "COZY CHRISTMAS EVE"
+  ]
+ },
+ "xm-vocaloid-2-x2b": {
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-luka.png",
+    "fist": [
+     306,
+     170
+    ]
+   },
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-gumi.png",
+    "fist": [
+     213,
+     160
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "SWEET CANDY CHRISTMAS"
+  ]
+ },
+ "xm-dragon-ball-x2b": {
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-vegeta.png",
+    "fist": [
+     381,
+     189
+    ]
+   },
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   }
+  ],
+  "caption": [
+   "DRAGON BALL CHRISTMAS",
+   "SWEET CANDY CHRISTMAS"
+  ]
+ },
+ "xm-sailor-moon-x1a": {
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-moon.png",
+    "fist": [
+     457,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mercury.png",
+    "fist": [
+     186,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   }
+  ],
+  "caption": [
+   "SAILOR MOON CHRISTMAS",
+   "SILENT NIGHT"
+  ]
+ },
+ "xm-pokemon-x4b": {
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-ash.png",
+    "fist": [
+     358,
+     176
+    ]
+   },
+   {
+    "file": "assets/x-misty.png",
+    "fist": [
+     310,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-brock.png",
+    "fist": [
+     347,
+     191
+    ]
+   }
+  ],
+  "caption": [
+   "POKEMON CHRISTMAS",
+   "FLYING WITH SANTA"
+  ]
+ },
+ "xm-spy-x-family-x3b": {
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   },
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   }
+  ],
+  "caption": [
+   "SPY X FAMILY CHRISTMAS",
+   "SNOWY SUNSET XMAS"
+  ]
+ },
+ "xm-jujutsu-kaisen-x3a": {
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   },
+   {
+    "file": "assets/x-gojo.png",
+    "fist": [
+     320,
+     154
+    ]
+   },
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   }
+  ],
+  "caption": [
+   "JUJUTSU KAISEN CHRISTMAS",
+   "MAGICAL CHRISTMAS"
+  ]
+ },
+ "xm-pokemon-x1b": {
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-ash.png",
+    "fist": [
+     358,
+     176
+    ]
+   },
+   {
+    "file": "assets/x-misty.png",
+    "fist": [
+     310,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-brock.png",
+    "fist": [
+     347,
+     191
+    ]
+   }
+  ],
+  "caption": [
+   "POKEMON CHRISTMAS",
+   "WINTER WONDERLAND"
+  ]
+ },
+ "xm-naruto-x1a": {
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-naruto.png",
+    "fist": [
+     271,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sasuke.png",
+    "fist": [
+     197,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   }
+  ],
+  "caption": [
+   "NARUTO CHRISTMAS",
+   "SILENT NIGHT"
+  ]
+ },
+ "xm-one-piece-x4a": {
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   },
+   {
+    "file": "assets/x-zoro.png",
+    "fist": [
+     224,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-nami.png",
+    "fist": [
+     225,
+     165
+    ]
+   }
+  ],
+  "caption": [
+   "ONE PIECE CHRISTMAS",
+   "CHRISTMAS MARKET"
+  ]
+ },
+ "xm-spy-x-family-x4b": {
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   },
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   }
+  ],
+  "caption": [
+   "SPY X FAMILY CHRISTMAS",
+   "FLYING WITH SANTA"
+  ]
+ },
+ "xm-sailor-moon-x3b": {
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-moon.png",
+    "fist": [
+     457,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mercury.png",
+    "fist": [
+     186,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   }
+  ],
+  "caption": [
+   "SAILOR MOON CHRISTMAS",
+   "SNOWY SUNSET XMAS"
+  ]
+ },
+ "xm-jujutsu-kaisen-x3b": {
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   },
+   {
+    "file": "assets/x-gojo.png",
+    "fist": [
+     320,
+     154
+    ]
+   },
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   }
+  ],
+  "caption": [
+   "JUJUTSU KAISEN CHRISTMAS",
+   "SNOWY SUNSET XMAS"
+  ]
+ },
+ "xm-vocaloid-x3b": {
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-miku.png",
+    "fist": [
+     357,
+     182
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "SNOWY SUNSET XMAS"
+  ]
+ },
+ "xm-demon-slayer-x3a": {
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   },
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-zenitsu.png",
+    "fist": [
+     188,
+     163
+    ]
+   }
+  ],
+  "caption": [
+   "DEMON SLAYER CHRISTMAS",
+   "MAGICAL CHRISTMAS"
+  ]
+ },
+ "xm-vocaloid-2-x3b": {
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-luka.png",
+    "fist": [
+     306,
+     170
+    ]
+   },
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-gumi.png",
+    "fist": [
+     213,
+     160
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "SNOWY SUNSET XMAS"
+  ]
+ },
+ "xm-naruto-x4a": {
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-naruto.png",
+    "fist": [
+     271,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sasuke.png",
+    "fist": [
+     197,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   }
+  ],
+  "caption": [
+   "NARUTO CHRISTMAS",
+   "CHRISTMAS MARKET"
+  ]
+ },
+ "xm-one-piece-x2b": {
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   },
+   {
+    "file": "assets/x-zoro.png",
+    "fist": [
+     224,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-nami.png",
+    "fist": [
+     225,
+     165
+    ]
+   }
+  ],
+  "caption": [
+   "ONE PIECE CHRISTMAS",
+   "SWEET CANDY CHRISTMAS"
+  ]
+ },
+ "xm-vocaloid-2-x1a": {
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-luka.png",
+    "fist": [
+     306,
+     170
+    ]
+   },
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-gumi.png",
+    "fist": [
+     213,
+     160
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "SILENT NIGHT"
+  ]
+ },
+ "xm-vocaloid-x1a": {
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-miku.png",
+    "fist": [
+     357,
+     182
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "SILENT NIGHT"
+  ]
+ },
+ "xm-demon-slayer-x4b": {
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   },
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-zenitsu.png",
+    "fist": [
+     188,
+     163
+    ]
+   }
+  ],
+  "caption": [
+   "DEMON SLAYER CHRISTMAS",
+   "FLYING WITH SANTA"
+  ]
+ },
+ "xm-dragon-ball-x1b": {
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-vegeta.png",
+    "fist": [
+     381,
+     189
+    ]
+   },
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   }
+  ],
+  "caption": [
+   "DRAGON BALL CHRISTMAS",
+   "WINTER WONDERLAND"
+  ]
+ },
+ "xm-jujutsu-kaisen-x2a": {
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   },
+   {
+    "file": "assets/x-gojo.png",
+    "fist": [
+     320,
+     154
+    ]
+   },
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   }
+  ],
+  "caption": [
+   "JUJUTSU KAISEN CHRISTMAS",
+   "COZY CHRISTMAS EVE"
+  ]
+ },
+ "xm-dragon-ball-x4a": {
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-vegeta.png",
+    "fist": [
+     381,
+     189
+    ]
+   },
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   }
+  ],
+  "caption": [
+   "DRAGON BALL CHRISTMAS",
+   "CHRISTMAS MARKET"
+  ]
+ },
+ "xm-one-piece-x1b": {
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   },
+   {
+    "file": "assets/x-zoro.png",
+    "fist": [
+     224,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-nami.png",
+    "fist": [
+     225,
+     165
+    ]
+   }
+  ],
+  "caption": [
+   "ONE PIECE CHRISTMAS",
+   "WINTER WONDERLAND"
+  ]
+ },
+ "xm-vocaloid-2-x2a": {
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-luka.png",
+    "fist": [
+     306,
+     170
+    ]
+   },
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-gumi.png",
+    "fist": [
+     213,
+     160
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "COZY CHRISTMAS EVE"
+  ]
+ },
+ "xm-demon-slayer-x1b": {
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   },
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-zenitsu.png",
+    "fist": [
+     188,
+     163
+    ]
+   }
+  ],
+  "caption": [
+   "DEMON SLAYER CHRISTMAS",
+   "WINTER WONDERLAND"
+  ]
+ },
+ "xm-sailor-moon-x2b": {
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-moon.png",
+    "fist": [
+     457,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mercury.png",
+    "fist": [
+     186,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   }
+  ],
+  "caption": [
+   "SAILOR MOON CHRISTMAS",
+   "SWEET CANDY CHRISTMAS"
+  ]
+ },
+ "xm-naruto-x3b": {
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-naruto.png",
+    "fist": [
+     271,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sasuke.png",
+    "fist": [
+     197,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   }
+  ],
+  "caption": [
+   "NARUTO CHRISTMAS",
+   "SNOWY SUNSET XMAS"
+  ]
+ },
+ "xm-spy-x-family-x1a": {
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   },
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   }
+  ],
+  "caption": [
+   "SPY X FAMILY CHRISTMAS",
+   "SILENT NIGHT"
+  ]
+ },
+ "xm-naruto-x2b": {
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-naruto.png",
+    "fist": [
+     271,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sasuke.png",
+    "fist": [
+     197,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   }
+  ],
+  "caption": [
+   "NARUTO CHRISTMAS",
+   "SWEET CANDY CHRISTMAS"
+  ]
+ },
+ "xm-vocaloid-x4b": {
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-miku.png",
+    "fist": [
+     357,
+     182
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "FLYING WITH SANTA"
+  ]
+ },
+ "xm-sailor-moon-x1b": {
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-moon.png",
+    "fist": [
+     457,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mercury.png",
+    "fist": [
+     186,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   }
+  ],
+  "caption": [
+   "SAILOR MOON CHRISTMAS",
+   "WINTER WONDERLAND"
+  ]
+ },
+ "xm-dragon-ball-x1a": {
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-vegeta.png",
+    "fist": [
+     381,
+     189
+    ]
+   },
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   }
+  ],
+  "caption": [
+   "DRAGON BALL CHRISTMAS",
+   "SILENT NIGHT"
+  ]
+ },
+ "xm-vocaloid-x3a": {
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-miku.png",
+    "fist": [
+     357,
+     182
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "MAGICAL CHRISTMAS"
+  ]
+ },
+ "xm-spy-x-family-x3a": {
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   },
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   }
+  ],
+  "caption": [
+   "SPY X FAMILY CHRISTMAS",
+   "MAGICAL CHRISTMAS"
+  ]
+ },
+ "xm-one-piece-x4b": {
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   },
+   {
+    "file": "assets/x-zoro.png",
+    "fist": [
+     224,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-nami.png",
+    "fist": [
+     225,
+     165
+    ]
+   }
+  ],
+  "caption": [
+   "ONE PIECE CHRISTMAS",
+   "FLYING WITH SANTA"
+  ]
+ },
+ "xm-jujutsu-kaisen-x4b": {
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   },
+   {
+    "file": "assets/x-gojo.png",
+    "fist": [
+     320,
+     154
+    ]
+   },
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   }
+  ],
+  "caption": [
+   "JUJUTSU KAISEN CHRISTMAS",
+   "FLYING WITH SANTA"
+  ]
+ },
+ "xm-pokemon-x2a": {
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-ash.png",
+    "fist": [
+     358,
+     176
+    ]
+   },
+   {
+    "file": "assets/x-misty.png",
+    "fist": [
+     310,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-brock.png",
+    "fist": [
+     347,
+     191
+    ]
+   }
+  ],
+  "caption": [
+   "POKEMON CHRISTMAS",
+   "COZY CHRISTMAS EVE"
+  ]
+ },
+ "xm-pokemon-x2b": {
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-ash.png",
+    "fist": [
+     358,
+     176
+    ]
+   },
+   {
+    "file": "assets/x-misty.png",
+    "fist": [
+     310,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-brock.png",
+    "fist": [
+     347,
+     191
+    ]
+   }
+  ],
+  "caption": [
+   "POKEMON CHRISTMAS",
+   "SWEET CANDY CHRISTMAS"
+  ]
+ },
+ "xm-jujutsu-kaisen-x4a": {
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   },
+   {
+    "file": "assets/x-gojo.png",
+    "fist": [
+     320,
+     154
+    ]
+   },
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   }
+  ],
+  "caption": [
+   "JUJUTSU KAISEN CHRISTMAS",
+   "CHRISTMAS MARKET"
+  ]
+ },
+ "xm-one-piece-x1a": {
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   },
+   {
+    "file": "assets/x-zoro.png",
+    "fist": [
+     224,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-nami.png",
+    "fist": [
+     225,
+     165
+    ]
+   }
+  ],
+  "caption": [
+   "ONE PIECE CHRISTMAS",
+   "SILENT NIGHT"
+  ]
+ },
+ "xm-spy-x-family-x2a": {
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   },
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   }
+  ],
+  "caption": [
+   "SPY X FAMILY CHRISTMAS",
+   "COZY CHRISTMAS EVE"
+  ]
+ },
+ "xm-vocaloid-x2b": {
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-miku.png",
+    "fist": [
+     357,
+     182
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "SWEET CANDY CHRISTMAS"
+  ]
+ },
+ "xm-dragon-ball-x4b": {
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-vegeta.png",
+    "fist": [
+     381,
+     189
+    ]
+   },
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   }
+  ],
+  "caption": [
+   "DRAGON BALL CHRISTMAS",
+   "FLYING WITH SANTA"
+  ]
+ },
+ "xm-sailor-moon-x3a": {
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-moon.png",
+    "fist": [
+     457,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mercury.png",
+    "fist": [
+     186,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   }
+  ],
+  "caption": [
+   "SAILOR MOON CHRISTMAS",
+   "MAGICAL CHRISTMAS"
+  ]
+ },
+ "xm-naruto-x3a": {
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-naruto.png",
+    "fist": [
+     271,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sasuke.png",
+    "fist": [
+     197,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   }
+  ],
+  "caption": [
+   "NARUTO CHRISTMAS",
+   "MAGICAL CHRISTMAS"
+  ]
+ },
+ "xm-vocaloid-2-x4b": {
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-luka.png",
+    "fist": [
+     306,
+     170
+    ]
+   },
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-gumi.png",
+    "fist": [
+     213,
+     160
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "FLYING WITH SANTA"
+  ]
+ },
+ "xm-demon-slayer-x3b": {
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   },
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-zenitsu.png",
+    "fist": [
+     188,
+     163
+    ]
+   }
+  ],
+  "caption": [
+   "DEMON SLAYER CHRISTMAS",
+   "SNOWY SUNSET XMAS"
+  ]
+ },
+ "xm-demon-slayer-x1a": {
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   },
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-zenitsu.png",
+    "fist": [
+     188,
+     163
+    ]
+   }
+  ],
+  "caption": [
+   "DEMON SLAYER CHRISTMAS",
+   "SILENT NIGHT"
+  ]
+ },
+ "xm-vocaloid-2-x3a": {
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-luka.png",
+    "fist": [
+     306,
+     170
+    ]
+   },
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-gumi.png",
+    "fist": [
+     213,
+     160
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "MAGICAL CHRISTMAS"
+  ]
+ },
+ "xm-naruto-x1b": {
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-naruto.png",
+    "fist": [
+     271,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sasuke.png",
+    "fist": [
+     197,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   }
+  ],
+  "caption": [
+   "NARUTO CHRISTMAS",
+   "WINTER WONDERLAND"
+  ]
+ },
+ "xm-sailor-moon-x2a": {
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-moon.png",
+    "fist": [
+     457,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mercury.png",
+    "fist": [
+     186,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   }
+  ],
+  "caption": [
+   "SAILOR MOON CHRISTMAS",
+   "COZY CHRISTMAS EVE"
+  ]
+ },
+ "xm-dragon-ball-x3b": {
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-vegeta.png",
+    "fist": [
+     381,
+     189
+    ]
+   },
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   }
+  ],
+  "caption": [
+   "DRAGON BALL CHRISTMAS",
+   "SNOWY SUNSET XMAS"
+  ]
+ },
+ "xm-vocaloid-x2a": {
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-miku.png",
+    "fist": [
+     357,
+     182
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   }
+  ],
+  "caption": [
+   "VOCALOID CHRISTMAS",
+   "COZY CHRISTMAS EVE"
+  ]
+ },
+ "xm-spy-x-family-x1b": {
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   },
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   }
+  ],
+  "caption": [
+   "SPY X FAMILY CHRISTMAS",
+   "WINTER WONDERLAND"
+  ]
+ },
+ "xm-one-piece-x3b": {
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   },
+   {
+    "file": "assets/x-zoro.png",
+    "fist": [
+     224,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-nami.png",
+    "fist": [
+     225,
+     165
+    ]
+   }
+  ],
+  "caption": [
+   "ONE PIECE CHRISTMAS",
+   "SNOWY SUNSET XMAS"
+  ]
+ },
+ "xm-jujutsu-kaisen-x1a": {
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   },
+   {
+    "file": "assets/x-gojo.png",
+    "fist": [
+     320,
+     154
+    ]
+   },
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   }
+  ],
+  "caption": [
+   "JUJUTSU KAISEN CHRISTMAS",
+   "SILENT NIGHT"
+  ]
+ },
+ "xm-pokemon-x1a": {
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-ash.png",
+    "fist": [
+     358,
+     176
+    ]
+   },
+   {
+    "file": "assets/x-misty.png",
+    "fist": [
+     310,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-brock.png",
+    "fist": [
+     347,
+     191
+    ]
+   }
+  ],
+  "caption": [
+   "POKEMON CHRISTMAS",
+   "SILENT NIGHT"
+  ]
+ },
+ "xm-pokemon-x3a": {
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-ash.png",
+    "fist": [
+     358,
+     176
+    ]
+   },
+   {
+    "file": "assets/x-misty.png",
+    "fist": [
+     310,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-brock.png",
+    "fist": [
+     347,
+     191
+    ]
+   }
+  ],
+  "caption": [
+   "POKEMON CHRISTMAS",
+   "MAGICAL CHRISTMAS"
+  ]
+ },
+ "xm-jujutsu-kaisen-x2b": {
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   },
+   {
+    "file": "assets/x-gojo.png",
+    "fist": [
+     320,
+     154
+    ]
+   },
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   }
+  ],
+  "caption": [
+   "JUJUTSU KAISEN CHRISTMAS",
+   "SWEET CANDY CHRISTMAS"
+  ]
+ },
+ "xm-one-piece-x2a": {
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   },
+   {
+    "file": "assets/x-zoro.png",
+    "fist": [
+     224,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-nami.png",
+    "fist": [
+     225,
+     165
+    ]
+   }
+  ],
+  "caption": [
+   "ONE PIECE CHRISTMAS",
+   "COZY CHRISTMAS EVE"
+  ]
+ },
+ "xm-spy-x-family-x4a": {
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   },
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   }
+  ],
+  "caption": [
+   "SPY X FAMILY CHRISTMAS",
+   "CHRISTMAS MARKET"
+  ]
+ }
+}

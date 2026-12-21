@@ -1,0 +1,1802 @@
+[
+ {
+  "id": "mix-01",
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   },
+   {
+    "file": "assets/x-gumi.png",
+    "fist": [
+     213,
+     160
+    ]
+   }
+  ],
+  "franchises": [
+   "spy-x-family",
+   "vocaloid",
+   "vocaloid-2"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-02",
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   },
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   }
+  ],
+  "franchises": [
+   "naruto",
+   "jujutsu-kaisen",
+   "spy-x-family"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-03",
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   },
+   {
+    "file": "assets/x-nami.png",
+    "fist": [
+     225,
+     165
+    ]
+   }
+  ],
+  "franchises": [
+   "dragon-ball",
+   "spy-x-family",
+   "one-piece"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-04",
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-zenitsu.png",
+    "fist": [
+     188,
+     163
+    ]
+   },
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   }
+  ],
+  "franchises": [
+   "demon-slayer",
+   "sailor-moon",
+   "spy-x-family"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-05",
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   },
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   },
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "jujutsu-kaisen",
+   "demon-slayer",
+   "dragon-ball"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-06",
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-sasuke.png",
+    "fist": [
+     197,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   }
+  ],
+  "franchises": [
+   "naruto",
+   "demon-slayer",
+   "spy-x-family"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-07",
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "naruto",
+   "vocaloid",
+   "vocaloid-2"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-08",
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-zenitsu.png",
+    "fist": [
+     188,
+     163
+    ]
+   },
+   {
+    "file": "assets/x-vegeta.png",
+    "fist": [
+     381,
+     189
+    ]
+   },
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   }
+  ],
+  "franchises": [
+   "demon-slayer",
+   "dragon-ball",
+   "spy-x-family"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-09",
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-nami.png",
+    "fist": [
+     225,
+     165
+    ]
+   }
+  ],
+  "franchises": [
+   "vocaloid",
+   "dragon-ball",
+   "one-piece"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-10",
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-nami.png",
+    "fist": [
+     225,
+     165
+    ]
+   },
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   },
+   {
+    "file": "assets/x-vegeta.png",
+    "fist": [
+     381,
+     189
+    ]
+   }
+  ],
+  "franchises": [
+   "one-piece",
+   "demon-slayer",
+   "dragon-ball"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-11",
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   },
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   }
+  ],
+  "franchises": [
+   "dragon-ball",
+   "one-piece",
+   "sailor-moon"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-12",
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   },
+   {
+    "file": "assets/x-sasuke.png",
+    "fist": [
+     197,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "demon-slayer",
+   "naruto",
+   "vocaloid"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-13",
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-gumi.png",
+    "fist": [
+     213,
+     160
+    ]
+   },
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "sailor-moon",
+   "vocaloid-2",
+   "dragon-ball"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-14",
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-zoro.png",
+    "fist": [
+     224,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-misty.png",
+    "fist": [
+     310,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "one-piece",
+   "pokemon",
+   "dragon-ball"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-15",
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-moon.png",
+    "fist": [
+     457,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   },
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   }
+  ],
+  "franchises": [
+   "sailor-moon",
+   "dragon-ball",
+   "jujutsu-kaisen"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-16",
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-luka.png",
+    "fist": [
+     306,
+     170
+    ]
+   },
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   }
+  ],
+  "franchises": [
+   "demon-slayer",
+   "vocaloid-2",
+   "spy-x-family"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-17",
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   },
+   {
+    "file": "assets/x-naruto.png",
+    "fist": [
+     271,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   }
+  ],
+  "franchises": [
+   "vocaloid",
+   "naruto",
+   "spy-x-family"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-18",
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   },
+   {
+    "file": "assets/x-mercury.png",
+    "fist": [
+     186,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "jujutsu-kaisen",
+   "sailor-moon",
+   "vocaloid"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-19",
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   }
+  ],
+  "franchises": [
+   "naruto",
+   "demon-slayer",
+   "one-piece"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-20",
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   },
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   }
+  ],
+  "franchises": [
+   "naruto",
+   "jujutsu-kaisen",
+   "sailor-moon"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-21",
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-gojo.png",
+    "fist": [
+     320,
+     154
+    ]
+   }
+  ],
+  "franchises": [
+   "dragon-ball",
+   "demon-slayer",
+   "jujutsu-kaisen"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-22",
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-ash.png",
+    "fist": [
+     358,
+     176
+    ]
+   },
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   }
+  ],
+  "franchises": [
+   "demon-slayer",
+   "pokemon",
+   "one-piece"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-23",
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "dragon-ball",
+   "naruto",
+   "vocaloid"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-24",
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-brock.png",
+    "fist": [
+     347,
+     191
+    ]
+   },
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   }
+  ],
+  "franchises": [
+   "pokemon",
+   "spy-x-family",
+   "jujutsu-kaisen"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-25",
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   },
+   {
+    "file": "assets/x-moon.png",
+    "fist": [
+     457,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "jujutsu-kaisen",
+   "sailor-moon",
+   "vocaloid-2"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-26",
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-naruto.png",
+    "fist": [
+     271,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-gumi.png",
+    "fist": [
+     213,
+     160
+    ]
+   },
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   }
+  ],
+  "franchises": [
+   "naruto",
+   "vocaloid-2",
+   "vocaloid"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-27",
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-moon.png",
+    "fist": [
+     457,
+     144
+    ]
+   }
+  ],
+  "franchises": [
+   "vocaloid",
+   "naruto",
+   "sailor-moon"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-28",
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-moon.png",
+    "fist": [
+     457,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   },
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   }
+  ],
+  "franchises": [
+   "sailor-moon",
+   "demon-slayer",
+   "dragon-ball"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-29",
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-zoro.png",
+    "fist": [
+     224,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-sasuke.png",
+    "fist": [
+     197,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   }
+  ],
+  "franchises": [
+   "one-piece",
+   "naruto",
+   "sailor-moon"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-30",
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   },
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   },
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   }
+  ],
+  "franchises": [
+   "spy-x-family",
+   "one-piece",
+   "jujutsu-kaisen"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-31",
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-sasuke.png",
+    "fist": [
+     197,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   },
+   {
+    "file": "assets/x-goku.png",
+    "fist": [
+     335,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "naruto",
+   "spy-x-family",
+   "dragon-ball"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-32",
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-vegeta.png",
+    "fist": [
+     381,
+     189
+    ]
+   },
+   {
+    "file": "assets/x-luffy.png",
+    "fist": [
+     290,
+     169
+    ]
+   }
+  ],
+  "franchises": [
+   "demon-slayer",
+   "dragon-ball",
+   "one-piece"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-33",
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-nobara.png",
+    "fist": [
+     182,
+     164
+    ]
+   }
+  ],
+  "franchises": [
+   "demon-slayer",
+   "vocaloid-2",
+   "jujutsu-kaisen"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-34",
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   },
+   {
+    "file": "assets/x-vegeta.png",
+    "fist": [
+     381,
+     189
+    ]
+   }
+  ],
+  "franchises": [
+   "vocaloid-2",
+   "jujutsu-kaisen",
+   "dragon-ball"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-35",
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-brock.png",
+    "fist": [
+     347,
+     191
+    ]
+   },
+   {
+    "file": "assets/x-miku.png",
+    "fist": [
+     357,
+     182
+    ]
+   },
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   }
+  ],
+  "franchises": [
+   "pokemon",
+   "vocaloid",
+   "jujutsu-kaisen"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-36",
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   },
+   {
+    "file": "assets/x-ash.png",
+    "fist": [
+     358,
+     176
+    ]
+   },
+   {
+    "file": "assets/x-nami.png",
+    "fist": [
+     225,
+     165
+    ]
+   }
+  ],
+  "franchises": [
+   "spy-x-family",
+   "pokemon",
+   "one-piece"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-37",
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   },
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "dragon-ball",
+   "spy-x-family",
+   "vocaloid-2"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-38",
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-gojo.png",
+    "fist": [
+     320,
+     154
+    ]
+   },
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "jujutsu-kaisen",
+   "dragon-ball",
+   "vocaloid"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-39",
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-itadori.png",
+    "fist": [
+     344,
+     166
+    ]
+   },
+   {
+    "file": "assets/x-brock.png",
+    "fist": [
+     347,
+     191
+    ]
+   }
+  ],
+  "franchises": [
+   "demon-slayer",
+   "jujutsu-kaisen",
+   "pokemon"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-40",
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-anya.png",
+    "fist": [
+     204,
+     146
+    ]
+   },
+   {
+    "file": "assets/x-vegeta.png",
+    "fist": [
+     381,
+     189
+    ]
+   },
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   }
+  ],
+  "franchises": [
+   "spy-x-family",
+   "dragon-ball",
+   "sailor-moon"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-41",
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-zenitsu.png",
+    "fist": [
+     188,
+     163
+    ]
+   },
+   {
+    "file": "assets/x-moon.png",
+    "fist": [
+     457,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   }
+  ],
+  "franchises": [
+   "demon-slayer",
+   "sailor-moon",
+   "vocaloid"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-42",
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   },
+   {
+    "file": "assets/x-luka.png",
+    "fist": [
+     306,
+     170
+    ]
+   },
+   {
+    "file": "assets/x-rin.png",
+    "fist": [
+     378,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "dragon-ball",
+   "vocaloid-2",
+   "vocaloid"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-43",
+  "bg": "assets/bg-x2a.png",
+  "sprites": [
+   {
+    "file": "assets/x-mars.png",
+    "fist": [
+     337,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-brock.png",
+    "fist": [
+     347,
+     191
+    ]
+   },
+   {
+    "file": "assets/x-gumi.png",
+    "fist": [
+     213,
+     160
+    ]
+   }
+  ],
+  "franchises": [
+   "sailor-moon",
+   "pokemon",
+   "vocaloid-2"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-44",
+  "bg": "assets/bg-x2b.png",
+  "sprites": [
+   {
+    "file": "assets/x-yor.png",
+    "fist": [
+     275,
+     153
+    ]
+   },
+   {
+    "file": "assets/x-luka.png",
+    "fist": [
+     306,
+     170
+    ]
+   },
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   }
+  ],
+  "franchises": [
+   "spy-x-family",
+   "vocaloid-2",
+   "vocaloid"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-45",
+  "bg": "assets/bg-x3a.png",
+  "sprites": [
+   {
+    "file": "assets/x-kaito.png",
+    "fist": [
+     357,
+     155
+    ]
+   },
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   },
+   {
+    "file": "assets/x-zoro.png",
+    "fist": [
+     224,
+     177
+    ]
+   }
+  ],
+  "franchises": [
+   "vocaloid",
+   "demon-slayer",
+   "one-piece"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-46",
+  "bg": "assets/bg-x3b.png",
+  "sprites": [
+   {
+    "file": "assets/x-nezuko.png",
+    "fist": [
+     313,
+     180
+    ]
+   },
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-bulma.png",
+    "fist": [
+     336,
+     179
+    ]
+   }
+  ],
+  "franchises": [
+   "demon-slayer",
+   "naruto",
+   "dragon-ball"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-47",
+  "bg": "assets/bg-x4a.png",
+  "sprites": [
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-zoro.png",
+    "fist": [
+     224,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-tanjiro.png",
+    "fist": [
+     322,
+     156
+    ]
+   }
+  ],
+  "franchises": [
+   "spy-x-family",
+   "one-piece",
+   "demon-slayer"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-48",
+  "bg": "assets/bg-x4b.png",
+  "sprites": [
+   {
+    "file": "assets/x-len.png",
+    "fist": [
+     340,
+     145
+    ]
+   },
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-gojo.png",
+    "fist": [
+     320,
+     154
+    ]
+   }
+  ],
+  "franchises": [
+   "vocaloid-2",
+   "naruto",
+   "jujutsu-kaisen"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-49",
+  "bg": "assets/bg-x1a.png",
+  "sprites": [
+   {
+    "file": "assets/x-loid.png",
+    "fist": [
+     201,
+     151
+    ]
+   },
+   {
+    "file": "assets/x-sakura.png",
+    "fist": [
+     200,
+     177
+    ]
+   },
+   {
+    "file": "assets/x-misty.png",
+    "fist": [
+     310,
+     145
+    ]
+   }
+  ],
+  "franchises": [
+   "spy-x-family",
+   "naruto",
+   "pokemon"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ },
+ {
+  "id": "mix-50",
+  "bg": "assets/bg-x1b.png",
+  "sprites": [
+   {
+    "file": "assets/x-naruto.png",
+    "fist": [
+     271,
+     185
+    ]
+   },
+   {
+    "file": "assets/x-mercury.png",
+    "fist": [
+     186,
+     144
+    ]
+   },
+   {
+    "file": "assets/x-luka.png",
+    "fist": [
+     306,
+     170
+    ]
+   }
+  ],
+  "franchises": [
+   "naruto",
+   "sailor-moon",
+   "vocaloid-2"
+  ],
+  "endTitle": "MERRY CHRISTMAS!", "caption": [
+   "MERRY CHRISTMAS",
+   "PICK YOUR SHIMEJI"
+  ]
+ }
+]

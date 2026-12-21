@@ -1,0 +1,1 @@
+{"name":"mooshi-battery-swing-tap","private":true,"version":"0.1.0","type":"module","scripts":{"prep":"python tools/prep.py","build":"node tools/build.mjs"},"devDependencies":{"esbuild":"0.27.0"}}
