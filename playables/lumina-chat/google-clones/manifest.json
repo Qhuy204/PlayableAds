@@ -1,0 +1,414 @@
+[
+  {
+    "file": "01-pick-isadora-bianca-google.zip",
+    "preview": "01-pick-isadora-bianca.html",
+    "creative": "Pick Your Girl",
+    "kind": "pick",
+    "characters": [
+      "Ayla",
+      "Bianca"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Ayla",
+        "style": "Supplied image 12",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-12.jpg"
+      },
+      {
+        "persona": "Bianca",
+        "style": "Bali Days",
+        "styleId": "tpl-1780904437208-qer0pfu",
+        "source": "api-style-catalog",
+        "asset": "style-bali-days.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "02-pick-lila-rosie-google.zip",
+    "preview": "02-pick-lila-rosie.html",
+    "creative": "Pick Your Girl",
+    "kind": "pick",
+    "characters": [
+      "Ayla",
+      "Rosie"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Ayla",
+        "style": "Supplied image 13",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-13.jpg"
+      },
+      {
+        "persona": "Rosie",
+        "style": "Tropical Wink",
+        "styleId": "tpl-1780906988359-s37s4yx",
+        "source": "api-style-catalog",
+        "asset": "candidate-tropical-wink.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "03-pick-scarlett-tessa-google.zip",
+    "preview": "03-pick-scarlett-tessa.html",
+    "creative": "Pick Your Girl",
+    "kind": "pick",
+    "characters": [
+      "Scarlett",
+      "Tessa"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Scarlett",
+        "style": "Red Horizon",
+        "styleId": "tpl-1781345520801-n58gn0u",
+        "source": "api-style-catalog",
+        "asset": "style-red-horizon.jpg"
+      },
+      {
+        "persona": "Tessa",
+        "style": "Black Elegance",
+        "styleId": "tpl-1781370865078-gxb0ztk",
+        "source": "api-style-catalog",
+        "asset": "style-black-elegance.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "04-pick-ivy-celeste-google.zip",
+    "preview": "04-pick-ivy-celeste.html",
+    "creative": "Pick Your Girl",
+    "kind": "pick",
+    "characters": [
+      "Ivy",
+      "Celeste"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Ivy",
+        "style": "Resort Muse",
+        "styleId": "tpl-1781372662189-q5iolq7",
+        "source": "api-style-catalog",
+        "asset": "style-resort-muse.jpg"
+      },
+      {
+        "persona": "Celeste",
+        "style": "Wild Falls",
+        "styleId": "tpl-1780907577400-x75510e",
+        "source": "api-style-catalog",
+        "asset": "candidate-wild-falls.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "05-chat-soleil-daily-talk-google.zip",
+    "preview": "05-chat-soleil-daily-talk.html",
+    "creative": "Make Her Smile",
+    "kind": "chat",
+    "characters": [
+      "Soleil"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Soleil",
+        "style": "Golden Coast",
+        "styleId": "tpl-1781371412613-1l6ul31",
+        "source": "api-style-catalog",
+        "asset": "style-golden-coast.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "06-chat-maren-travel-google.zip",
+    "preview": "06-chat-maren-travel.html",
+    "creative": "Make Her Smile",
+    "kind": "chat",
+    "characters": [
+      "Maren"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Maren",
+        "style": "Endless Summer",
+        "styleId": "tpl-1780822290423-85q1pqa",
+        "source": "api-style-catalog",
+        "asset": "candidate-endless-summer.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "07-chat-rue-cooking-google.zip",
+    "preview": "07-chat-rue-cooking.html",
+    "creative": "Make Her Smile",
+    "kind": "chat",
+    "characters": [
+      "Rue"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Rue",
+        "style": "Deep Sea",
+        "styleId": "tpl-1781078409135-1f2xjrp",
+        "source": "api-style-catalog",
+        "asset": "candidate-deep-sea.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "08-chat-hazel-study-google.zip",
+    "preview": "08-chat-hazel-study.html",
+    "creative": "Make Her Smile",
+    "kind": "chat",
+    "characters": [
+      "Hazel"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Hazel",
+        "style": "Pink Sunset",
+        "styleId": "tpl-1781001275054-y8z06wy",
+        "source": "api-style-catalog",
+        "asset": "candidate-pink-sunset.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "09-first-move-quinn-google.zip",
+    "preview": "09-first-move-quinn.html",
+    "creative": "First Move",
+    "kind": "hero",
+    "characters": [
+      "Quinn"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Quinn",
+        "style": "Elevator Chic",
+        "styleId": "tpl-1780821560810-u23jotf",
+        "source": "api-style-catalog",
+        "asset": "candidate-elevator-chic.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "10-first-move-piper-google.zip",
+    "preview": "10-first-move-piper.html",
+    "creative": "First Move",
+    "kind": "hero",
+    "characters": [
+      "Ayla"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Ayla",
+        "style": "Supplied image 1",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-01.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "11-first-move-marisol-google.zip",
+    "preview": "11-first-move-marisol.html",
+    "creative": "First Move",
+    "kind": "hero",
+    "characters": [
+      "Celine"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Celine",
+        "style": "Supplied image 2",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-02.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "12-first-move-alina-google.zip",
+    "preview": "12-first-move-alina.html",
+    "creative": "First Move",
+    "kind": "hero",
+    "characters": [
+      "Nyra"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Nyra",
+        "style": "Supplied image 3",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-03.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "13-new-photo-rhea-google.zip",
+    "preview": "13-new-photo-rhea.html",
+    "creative": "One New Photo",
+    "kind": "hero",
+    "characters": [
+      "Liora"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Liora",
+        "style": "Supplied image 4",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-04.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "14-new-photo-talia-google.zip",
+    "preview": "14-new-photo-talia.html",
+    "creative": "One New Photo",
+    "kind": "hero",
+    "characters": [
+      "Liora"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Liora",
+        "style": "Supplied image 5",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-05.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "15-new-photo-elodie-google.zip",
+    "preview": "15-new-photo-elodie.html",
+    "creative": "One New Photo",
+    "kind": "hero",
+    "characters": [
+      "Mika"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Mika",
+        "style": "Supplied image 6",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-06.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "16-new-photo-mei-google.zip",
+    "preview": "16-new-photo-mei.html",
+    "creative": "One New Photo",
+    "kind": "hero",
+    "characters": [
+      "Sasha"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Sasha",
+        "style": "Supplied image 7",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-07.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "17-late-night-flora-google.zip",
+    "preview": "17-late-night-flora.html",
+    "creative": "Late Night Chat",
+    "kind": "hero",
+    "characters": [
+      "Rina"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Rina",
+        "style": "Supplied image 8",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-08.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "18-late-night-clara-google.zip",
+    "preview": "18-late-night-clara.html",
+    "creative": "Late Night Chat",
+    "kind": "hero",
+    "characters": [
+      "Mina"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Mina",
+        "style": "Supplied image 9",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-09.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "19-late-night-etta-google.zip",
+    "preview": "19-late-night-etta.html",
+    "creative": "Late Night Chat",
+    "kind": "hero",
+    "characters": [
+      "Ayla"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Ayla",
+        "style": "Supplied image 10",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-10.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  },
+  {
+    "file": "20-late-night-mae-google.zip",
+    "preview": "20-late-night-mae.html",
+    "creative": "Late Night Chat",
+    "kind": "hero",
+    "characters": [
+      "Ayla"
+    ],
+    "portraitStyles": [
+      {
+        "persona": "Ayla",
+        "style": "Supplied image 11",
+        "styleId": null,
+        "source": "user-supplied",
+        "asset": "user-portrait-11.jpg"
+      }
+    ],
+    "store": "https://play.google.com/store/apps/details?id=com.asiadragon.aichat.roleplay"
+  }
+]
