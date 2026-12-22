@@ -39,12 +39,15 @@ Google rules baked in: exact product name on the end card and persistent line; n
 ## Set up a project
 
 ```powershell
-Copy-Item -Recurse D:\PlayableAds\.devin\skills\shimeji-tap-playable-variants\template D:\PlayableAds\playables\<slug>
-cd D:\PlayableAds\playables\<slug>; npm install      # esbuild pinned to 0.27.0 (0.28.x does not start here)
+# from the workspace root, wherever it is cloned
+Copy-Item -Recurse .devin/skills/shimeji-tap-playable-variants/template playables/<slug>
+cd playables/<slug>; npm install      # keep esbuild pinned to 0.27.0
+npx playwright install chromium       # once per machine, for QA and thumbnails
+python -m pip install pillow numpy scipy    # once per machine
 ```
-The project must sit directly under `playables/` (it resolves `../../.devin` and
-`../pet-fusion/node_modules/playwright` for QA). `tools/prep.py` reads the art kit from
-`KIT` (default `D:/PlayableAds/video-ads/mooshi`, env-overridable): backgrounds, character PNGs
+The project must sit directly under `playables/` (it resolves `../../.devin`). `tools/prep.py` reads the art kit from
+the `shimeji-video-ads` skill's `kit/`, found by walking up from the project (`tools/kit.py`; set
+`KIT` to use another folder): backgrounds, character PNGs
 with a `fist` anchor, phone mockup, battery badges, `render_ad_diagonal.py`, `swing.py`.
 
 ## Make a new theme (the only thing that changes)
@@ -85,7 +88,7 @@ nohup node tools/mix-sync.mjs --watch > dist/sync.log 2>&1 &    # adopts into di
 50 variants take ~12-15 min. Done when all 4 shard logs end `DONE n / n` and sync prints
 `READY 50 / 50`. Do NOT edit `src/` or run `prep.py` in the project dir while shards run (edits are
 copied at shard start; a rebuild afterwards is the clean way). To stop: kill only your own
-processes (`qa/kill.ps1`, run ALONE in its own call; a kill pattern matching its parent shell kills
+processes (`qa/kill.ps1`, Windows only, run ALONE in its own call; a kill pattern matching its parent shell kills
 the caller).
 
 Pack for hand-off:
@@ -96,14 +99,13 @@ powershell -c "Compress-Archive -Path dist/_pack/* -DestinationPath dist/<slug>-
 
 ## Preview hub
 
-`D:\PlayableAds\tools\preview-hub.mjs` (port 5190, `mixEntries()` lists `dist/variants` live, so the
+`tools/preview-hub.mjs` in the workspace root (port 5190, `mixEntries()` lists `dist/variants` live, so the
 page `/app/mooshi-mix` updates while building). Start with `preview_start {name:"preview-hub"}`.
 Public link: `cloudflared tunnel run` (named tunnel in `~/.cloudflared/config.yml`, host
 `playable.qhuy204.id.vn` -> 127.0.0.1:5190). The tunnel is outward-facing: only on the user's request.
 The viewer iframe needs `allow="autoplay"` for music.
 
-## QA (Playwright from `../pet-fusion/node_modules`, Chromium with
-`--use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist`)
+## QA (Playwright from the project, GPU flags per OS in `qa/browser.mjs`)
 
 - `qa/load.mjs`: loader present at start, gone after decode, 3 characters rendered, no page errors.
 - `qa/audio.mjs`: `play()` is blocked at load, succeeds after the first tap, `currentTime` advances.

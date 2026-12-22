@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import swing
 import bubble_text
+import encoder
 
 
 PROJECT = Path(__file__).resolve().parent
@@ -51,14 +52,6 @@ BATTERY_ART = [
     PROJECT / "assets" / "Festive Christmas Battery Sticker-3.png",
 ]
 
-
-# GPU encode (AMD AMF) by default; set GPU=0 for CPU libx264.
-VENC = (["-c:v", "h264_amf", "-quality", "quality", "-rc", "cqp", "-qp_i", "16", "-qp_p", "16", "-qp_b", "16"]
-        if os.environ.get("GPU", "1") != "0" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16"])
-
-# Final encode targets < 15 MB for ~26 s: ~4 Mbit/s average.
-FINALENC = (["-c:v", "h264_amf", "-quality", "quality", "-rc", "vbr_peak", "-b:v", "4M", "-maxrate", "6M", "-bufsize", "8M"]
-            if os.environ.get("GPU", "1") != "0" else ["-c:v", "libx264", "-preset", "medium", "-b:v", "4M", "-maxrate", "6M", "-bufsize", "8M"])
 
 def run(args: list[str]) -> None:
     subprocess.run(args, check=True)
@@ -418,6 +411,8 @@ class EndCard:
 def main() -> None:
     if not SOURCE.exists() or not MOCKUP.exists() or not BACKGROUND.exists():
         raise FileNotFoundError("A supplied source, phone mockup, or generated background is missing.")
+    if "--intro-only" not in sys.argv:
+        print("encoder:", encoder.pick())  # stop here, before drawing frames, if no GPU encoder works
     OUT.mkdir(parents=True, exist_ok=True)
     if TMP.exists():
         shutil.rmtree(TMP)
@@ -479,14 +474,14 @@ def main() -> None:
         print("intro frames:", TMP)
         return
 
-    ffmpeg("-ss", str(MID_START), "-t", str(MID_S), "-i", str(MID_SRC or SOURCE), "-an", "-vf", ("scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1,fps=30" if MID_SRC else "fps=30") if MID_SLOW == 1.0 else f"setpts={MID_SLOW}*PTS,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1", *VENC, "-pix_fmt", "yuv420p", str(TMP / "middle.mp4"))
+    ffmpeg("-ss", str(MID_START), "-t", str(MID_S), "-i", str(MID_SRC or SOURCE), "-an", "-vf", ("scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1,fps=30" if MID_SRC else "fps=30") if MID_SLOW == 1.0 else f"setpts={MID_SLOW}*PTS,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1", *encoder.intermediate(), "-pix_fmt", "yuv420p", str(TMP / "middle.mp4"))
 
     end = EndCard()
     for frame in range(round(OUTRO_S * FPS)):
         end.frame(frame / FPS).convert("RGB").save(TMP / f"outro-{frame:04d}.jpg", quality=94)
 
-    ffmpeg("-framerate", str(FPS), "-i", str(TMP / "intro-%04d.jpg"), *VENC, "-pix_fmt", "yuv420p", str(TMP / "intro.mp4"))
-    ffmpeg("-framerate", str(FPS), "-i", str(TMP / "outro-%04d.jpg"), *VENC, "-pix_fmt", "yuv420p", str(TMP / "outro.mp4"))
+    ffmpeg("-framerate", str(FPS), "-i", str(TMP / "intro-%04d.jpg"), *encoder.intermediate(), "-pix_fmt", "yuv420p", str(TMP / "intro.mp4"))
+    ffmpeg("-framerate", str(FPS), "-i", str(TMP / "outro-%04d.jpg"), *encoder.intermediate(), "-pix_fmt", "yuv420p", str(TMP / "outro.mp4"))
     total = INTRO_S + MID_OUT_S + OUTRO_S
     audio = TMP / "music.m4a"
     ffmpeg("-i", str(BASE_AUDIO), "-vn", "-t", str(total), "-c:a", "aac", "-b:a", "128k", str(audio))
@@ -500,7 +495,7 @@ def main() -> None:
     ffmpeg(
         "-i", str(TMP / "intro.mp4"), "-i", str(TMP / "middle.mp4"), "-i", str(TMP / "outro.mp4"), "-i", str(audio),
         "-filter_complex", f"[0:v][1:v][2:v]concat=n=3:v=1:a=0[v];[3:a]atrim=0:{total},asetpts=PTS-STARTPTS,afade=t=in:d=0.15,afade=t=out:st={total-0.25}:d=0.25[a]",
-        "-map", "[v]", "-map", "[a]", *FINALENC, "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(OUT / (f"mooshi-ad-{VARIANT}.mp4" if VARIANT else "mooshi-xmas-anime-ad-v2.mp4")),
+        "-map", "[v]", "-map", "[a]", *encoder.final(), "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(OUT / (f"mooshi-ad-{VARIANT}.mp4" if VARIANT else "mooshi-xmas-anime-ad-v2.mp4")),
     )
     Image.open(TMP / "intro-0036.jpg").save(OUT / f"preview-swing{VARIANT or ''}.jpg", quality=95)
     if not os.environ.get("KEEP"): shutil.rmtree(TMP, ignore_errors=True)  # no frames kept

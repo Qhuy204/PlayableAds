@@ -18,7 +18,7 @@ allowed-tools:
 # Shimeji video ads (Mooshi)
 
 Everything lives in `kit/` (self-contained: no absolute paths, copy the folder anywhere). Needs on PATH: Python with
-PIL/numpy/scipy, ffmpeg + ffprobe (GPU encode `h264_amf`; falls back only if the user allows), Node 22+ and
+PIL/numpy/scipy, ffmpeg + ffprobe (`kit/encoder.py` picks the GPU encoder that works: NVIDIA, AMD, Intel or macOS; CPU only if the user allows), Node 22+ and
 the `codex` CLI for image generation (or set `CODEX_BIN`), bash (Git Bash on Windows). Secrets: copy
 `kit/.env.example` to `kit/.env` (or export the variables / set `SHIMEJI_ENV` to a file); never print them.
 Fonts are bundled in `kit/assets/fonts`. Scripts chdir to `kit/` themselves. Reply to the user in Vietnamese, short; they ask "Xong chưa"
@@ -42,7 +42,8 @@ often, so answer with a real count and ETA.
   Christmas scenes.
 - Each video: the 3 shimeji come from one anime/film; one battery icon per video; background does not
   jump.
-- GPU encode (`h264_amf`) is the default; never switch to CPU. Under 15 MB each.
+- GPU encode always (`kit/encoder.py` picks the encoder; `ENCODER=<name>` forces one). Never switch to CPU
+  (`GPU=0`) without the user's permission. Under 15 MB each.
 - Do not keep rendered frames (the script deletes its work dir; `KEEP=1` only for debugging).
 - Image generation is BATCHED (sprite sheet of 6 characters per image, 2 backgrounds per image) to save
   quota. Do not spawn subagents unless asked.
@@ -70,7 +71,7 @@ often, so answer with a real count and ETA.
    3 workers. Poll with a loop of `sleep 10` and a file check (the Bash tool backgrounds long sleeps).
 5. **Verify** every video: duration >= 25 s, size <= 15 MB (`ffprobe`), no `Traceback` in
    `dist/log-*.txt`, no leftover `dist/diagonal-work*`. Delete 0-byte / <1 MB mp4s before re-running.
-   If one is over 15 MB, re-encode: `-c:v h264_amf -b:v 3.4M -maxrate 5M -bufsize 7M -c:a copy`.
+   If one is over 15 MB, re-encode: `python encoder.py shrink in.mp4 out.mp4`.
 6. **Upload** (only when the user says so): `PYTHONIOENCODING=utf-8 python tools/drive_up.py` reads
    `GOOGLE_DRIVE_*` and `DRIVE_PARENT_ID` from `.env`, creates `<root>/<person>` folders and uploads
    resumably: `python tools/drive_up.py --root 16.12_Shimeji --people Tiến:10,Xuân:rest`. The user splits

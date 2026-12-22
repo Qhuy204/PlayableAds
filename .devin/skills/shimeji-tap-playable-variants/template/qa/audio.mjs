@@ -1,9 +1,8 @@
-import { createRequire } from 'module'; const require = createRequire(import.meta.url);
-const { chromium } = require('../../pet-fusion/node_modules/playwright');
+import { chromium, page } from './browser.mjs';
 const b = await chromium.launch({ args: ['--autoplay-policy=document-user-activation-required'] });
 const p = await b.newPage({ viewport: { width: 390, height: 844 } }); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(() => { const o = HTMLMediaElement.prototype.play; window.__pl = []; HTMLMediaElement.prototype.play = function () { const r = o.call(this); const el = this; window.__pl.push(r); r.then(() => (el.__ok = true)).catch(() => {}); window.__el = this; return r; }; });
-await p.goto('file://' + process.cwd().replace(/\\/g,'/') + '/dist/build/preview.html'); await p.waitForTimeout(800);
+await p.goto(page('build/preview.html')); await p.waitForTimeout(800);
 const s = () => p.evaluate(() => ({ calls: window.__pl.length, paused: window.__el.paused, t: +window.__el.currentTime.toFixed(2), ok: !!window.__el.__ok }));
 console.log('load', await s());
 await p.mouse.click(200, 400); await p.waitForTimeout(1500);

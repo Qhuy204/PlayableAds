@@ -5,12 +5,14 @@ import json, subprocess, sys, shutil, os, argparse
 from pathlib import Path
 ap = argparse.ArgumentParser(); ap.add_argument("--shard", type=int, default=0); ap.add_argument("--of", type=int, default=1); a = ap.parse_args()
 root = Path(__file__).resolve().parent.parent
-mix = [m["id"] for m in json.load(open(root / "tools/mix.json"))]
+mix = [m["id"] for m in json.load(open(root / "tools/mix.json", encoding="utf-8"))]
 mine = [v for i, v in enumerate(mix) if i % a.of == a.shard]
 work = root.parent / f"_bst-shard-{a.shard}"  # sibling of the project so ../../.devin resolves
 if work.exists(): shutil.rmtree(work, ignore_errors=True)
 shutil.copytree(root, work, ignore=shutil.ignore_patterns("node_modules", "dist", "qa"))
-subprocess.run(["cmd", "/c", "mklink", "/J", str(work / "node_modules"), str(root / "node_modules")], check=True, capture_output=True)
+link = work / "node_modules"
+if os.name == "nt": subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(root / "node_modules")], check=True, capture_output=True)
+else: link.symlink_to(root / "node_modules", target_is_directory=True)
 out = root / "dist/variants"; out.mkdir(parents=True, exist_ok=True); ok = []
 for i, v in enumerate(mine, 1):
     try:
@@ -22,6 +24,6 @@ for i, v in enumerate(mine, 1):
         ok.append(v); print(i, "OK", v, flush=True)
     except Exception as e:
         print(i, "FAIL", v, str(getattr(e, "stderr", b"") or e)[-300:], flush=True)
-os.rmdir(work / "node_modules")  # remove the junction only, never the target
+(os.rmdir if os.name == "nt" else os.unlink)(link)  # remove the link only, never the target
 shutil.rmtree(work, ignore_errors=True)
 print("DONE", len(ok), "/", len(mine))

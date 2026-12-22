@@ -1,9 +1,11 @@
 """Builds the web assets from the video kit. usage: python tools/prep.py <variant>   (default xm-naruto-x1a)"""
 import os, sys, json, math
 from pathlib import Path
-KIT = Path(os.environ.get("KIT", r"D:/PlayableAds/video-ads/mooshi")).resolve()
+sys.dont_write_bytecode = True  # keep the shared kit clean
+from kit import find_kit
+KIT = find_kit()
 V = sys.argv[1] if len(sys.argv) > 1 else "xm-naruto-x1a"
-MIX = next((m for m in json.load(open(Path(__file__).resolve().parent / "mix.json")) if m["id"] == V), None) if V.startswith("mix-") else None
+MIX = next((m for m in json.load(open(Path(__file__).resolve().parent / "mix.json", encoding="utf-8")) if m["id"] == V), None) if V.startswith("mix-") else None
 os.environ["VARIANT"] = "xm-naruto-x1a" if MIX else V; sys.path.insert(0, str(KIT)); os.chdir(KIT)
 import render_ad_diagonal as R, swing
 if MIX: R.VCFG = MIX; R.BACKGROUND = KIT / MIX["bg"]

@@ -2,7 +2,10 @@
 import os, sys, numpy as np
 from pathlib import Path
 from PIL import Image, ImageDraw
-KIT = Path(os.environ.get("KIT", r"D:/PlayableAds/video-ads/mooshi"))
+from kit import find_kit
+KIT = find_kit()
+for need in ("gen/ui/sheet-ui.png", "gen/ui/icon-store.png"):
+    if not (KIT / need).is_file(): sys.exit(f"Missing {KIT / need}: generate the UI sheet first, or keep the ready card.webp and btn.webp.")
 OUT = Path(__file__).resolve().parent.parent / "src" / "assets"
 sh = Image.open(KIT / "gen/ui/sheet-ui.png").convert("RGB")
 a = np.asarray(sh).astype(np.int32); r, g, b = a[..., 0], a[..., 1], a[..., 2]
