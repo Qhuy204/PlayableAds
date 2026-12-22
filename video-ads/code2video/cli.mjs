@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve, dirname, basename, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 function run(bin, args, options = {}) {
   const p = spawnSync(bin, args, { encoding: 'utf8', windowsHide: true, maxBuffer: 64 * 1024 * 1024, ...options });
@@ -47,27 +48,43 @@ function subtitles(seconds, caption, brand, cta, end = false) {
   }
   return header + body;
 }
+const finder = resolve(dirname(fileURLToPath(import.meta.url)), '../core/highlights.py');
+function python(args) {
+  if (!existsSync(finder)) throw new Error(`Missing highlight finder: ${finder}`);
+  const problems = [];
+  for (const bin of process.env.PYTHON ? [process.env.PYTHON] : ['python', 'python3', 'py']) {
+    try { return run(bin, ['-B', ...args]); } catch (error) { problems.push(error.message); }
+  }
+  throw new Error(`Finding highlights needs Python with numpy, scipy and Pillow.\n${problems.join('\n')}`);
+}
 function analyze(input, planPath, target = 24) {
   const source = resolve(input), out = resolve(planPath);
   if (existsSync(out)) throw new Error(`Plan already exists: ${out}`);
   if (!(target >= 6 && target <= 120)) throw new Error('Target must be 6–120 seconds.');
   const info = probe(source), total = duration(info);
   if (!info.streams.some(s => s.codec_type === 'video')) throw new Error('No video stream.');
-  const scan = run('ffmpeg', ['-hide_banner', '-nostdin', '-i', source, '-vf', "select=gt(scene\\,0.32),showinfo", '-an', '-f', 'null', '-']);
-  const cuts = [...scan.stderr.matchAll(/pts_time:([\d.]+)/g)].map(m => Number(m[1]));
   const footage = Math.min(total, target - 3), count = Math.min(5, Math.max(1, Math.floor(footage / 3)));
-  const length = footage / count, segments = [];
-  for (let i = 0; i < count; i++) {
-    const lo = i * total / count, hi = (i + 1) * total / count;
-    const preferred = Math.min(lo + (hi - lo - length) / 2, total - length);
-    const candidates = cuts.filter(t => t >= lo && t + length <= hi + 0.001);
-    const start = candidates.length ? candidates.reduce((a, b) => Math.abs(b - preferred) < Math.abs(a - preferred) ? b : a) : Math.max(lo, preferred);
-    segments.push({ start: +start.toFixed(3), duration: +length.toFixed(3), caption: '' });
+  const length = footage / count, review = `${out.replace(/\.json$/i, '')}-review`;
+  python([finder, 'scan', source, review, '--seconds', String(footage), '--count', String(count)]);
+  const found = JSON.parse(readFileSync(join(review, 'moments.json'), 'utf8'));
+  const cuts = found.cuts.map(c => ({ start: c.start, duration: c.duration, peak: c.peak }));
+  const missing = count - cuts.length;
+  // Not enough distinct hits: fill the largest gaps, and say so. These are not highlights.
+  while (cuts.length < count) {
+    const edges = [0, ...cuts.flatMap(c => [c.start, c.start + c.duration]), total];
+    let gap = [0, 0];
+    for (let i = 0; i < edges.length; i += 2) if (edges[i + 1] - edges[i] > gap[1] - gap[0]) gap = [edges[i], edges[i + 1]];
+    const size = Math.min(length, gap[1] - gap[0]);
+    if (size < 0.5) break;
+    cuts.push({ start: +((gap[0] + gap[1] - size) / 2).toFixed(3), duration: +(size - 0.0005).toFixed(3), peak: null });
+    cuts.sort((a, b) => a.start - b.start);
   }
+  const segments = cuts.map(c => ({ ...c, caption: '' }));
   mkdirSync(dirname(out), { recursive: true });
   const plan = { source, brand: basename(source).replace(/\.[^.]+$/, '').replace(/[-_]/g, ' '), cta: 'Learn more', endSeconds: 3, segments };
   writeFileSync(out, JSON.stringify(plan, null, 2) + '\n', { flag: 'wx' });
-  console.log(`Draft plan: ${out}\n${cuts.length} scene changes detected. Review segments, brand and captions before rendering.`);
+  console.log(`Draft plan: ${out}\nLook at ${join(review, 'moments.jpg')} and overview.jpg before rendering: the finder sees motion and sound, not meaning.`);
+  if (missing) console.log(`${missing} of ${count} segments have no detected highlight (peak: null). Choose them yourself.`);
 }
 function render(planPath, output) {
   const planFile = resolve(planPath), p = JSON.parse(readFileSync(planFile, 'utf8'));

@@ -1,6 +1,6 @@
 # Cutroom - dựng video quảng cáo local
 
-Chạy từ `D:\PlayableAds`. Cần Python 3.10+, Pillow 10.4+, FFmpeg có libx264,
+Chạy từ thư mục gốc của workspace. Cần Python 3.10+, Pillow 10.4+, FFmpeg có libx264,
 ffprobe và Node 22+. Font mặc định là Segoe UI Bold trên Windows.
 
 ## Dọn sau khi xuất (bắt buộc)
@@ -130,6 +130,48 @@ https://creativecommons.org/licenses/by/3.0/ . Chỉ dựng trích đoạn phim,
 dùng soundtrack rời. `inspect_cut.py` cần OpenCV; xuất contact sheet và đo
 LUFS/true peak trên file đã encode. Xem lại hình và nghe bằng tai trước khi chạy.
 
+## Tải video nguồn
+
+`channel_dl.py` liệt kê hoặc tải video, audio, phụ đề của một kênh hay một link
+(YouTube, TikTok và các trang yt-dlp hỗ trợ). Cần FFmpeg, Node.js và
+`python -m pip install -U "yt-dlp[default]"`.
+
+```powershell
+python video-ads/core/channel_dl.py <link> --mode list
+python video-ads/core/channel_dl.py <link> --mode video --top 5 --yes
+```
+
+Chạy `list` trước để xem danh sách, chưa tải gì. File nằm ở `dist/ref/<tên_kênh>/`,
+đổi bằng `--out`. Chạy lại chỉ tải phần còn thiếu. Bị chặn (429/captcha) thì script
+dừng, đừng chạy lại liên tục. Chỉ đưa footage vào quảng cáo khi có quyền dùng.
+Tải xong thì chọn đoạn theo mục dưới.
+
+## Chọn đúng highlight (bắt buộc khi cắt từ footage)
+
+Máy chỉ thấy chuyển động và âm thanh, không hiểu nội dung. Đừng render bản đề
+xuất tự động khi chưa xem ảnh. Cần Python với numpy, scipy, Pillow, và FFmpeg.
+
+```powershell
+python -B video-ads/core/highlights.py scan <video> <thư-mục-mới> --seconds 20 --count 5
+python -B video-ads/core/highlights.py look <video> <ảnh.jpg> <từ-giây> <đến-giây> --every 0.15
+python -B video-ads/core/highlights.py check <plan.json> <thư-mục>/moments.json
+```
+
+1. Chạy `scan` trên toàn bộ video. Mở `moments.jpg` (các ứng viên) và
+   `overview.jpg` (cả video). Tìm trong overview cả những khoảnh khắc đáng giá
+   mà máy bỏ sót: cảnh yên, câu thoại, kết quả hiện chậm.
+2. Có lời thoại thì đọc transcript trước. Câu nói quyết định điểm cắt, đỉnh âm
+   thanh thì không.
+3. Với mỗi đoạn, ghi được ba ý: chuẩn bị, cú chính, kết quả. Không gọi tên được
+   cú chính thì bỏ đoạn đó, dù điểm cao. Menu, chuyển cảnh, credit không phải highlight.
+4. Dùng `look` quanh cú chính để lấy giây chính xác. Vào trước cú chính đủ để
+   hiểu chuyện gì sắp xảy ra, ra sau khi thấy kết quả.
+5. Chọn theo ý nghĩa và lời hứa của quảng cáo, không theo thứ tự điểm. Đổi điểm
+   cắt thì sửa luôn `peak`, và `hits` nếu plan có.
+6. Chạy `check`. Nó báo cú chính bị cắt cụt hoặc trượt sát mép. Cảnh báo ở đoạn
+   chọn có chủ ý thì xem lại bằng `look` rồi quyết định.
+7. Sau khi render, dùng `look` trên file MP4 để xác nhận từng cú chính và kết quả còn nguyên.
+
 ## Chọn cảnh và tạo A/B tự động
 
 Chạy tại root. Dùng `faster-whisper` và model `small` đã cache (CPU int8),
@@ -159,11 +201,11 @@ Nếu thời điểm tải trang thay đổi, kiểm tra lại offset/length. Tr
   local, `transcribe:false` để bỏ qua. Nếu có SRT, timecode tính theo phim
   gốc; giữ ASR riêng nhưng dùng SRT thay cho lời dự đoán. `film-reviewed.srt`
   chỉnh từ TOS-en.srt theo cùng giấy phép và credit phim ở trên.
-- Chấm điểm tương đối từ chuyển động 4 fps, độ biến thiên hình, RMS, câu hỏi,
+- Chấm điểm theo mức bật lên của hình và tiếng so với đoạn xung quanh, câu hỏi,
   độ phủ lời thoại và thời lượng. `peak` là đỉnh tín hiệu trong cửa sổ, không
   phải xác nhận cao trào kịch bản. Mặc định giữ mạch thoại. `montage:true`
   chọn tối đa 3 cửa sổ không giao nhau theo thứ tự gốc, hoặc trạng thái ổn định
-  sau chuyển màn hình. Duyệt lại ý nghĩa từng câu, độ dài chữ, ngữ cảnh và CTA.
+  sau chuyển màn hình (chỉ với bản quay không tiếng, dài tối đa 90 giây). Duyệt lại ý nghĩa từng câu, độ dài chữ, ngữ cảnh và CTA.
 - `hooks` là các câu mở đầu khác nhau, dùng chung timeline và audio; `voiceText`
   đọc ở CTA, tăng `endSeconds` nếu câu quá dài. Tắt bằng cách bỏ `voiceText`.
   `mute:true` tắt tiếng video gốc. Không tự dịch hay bịa thêm tính năng.

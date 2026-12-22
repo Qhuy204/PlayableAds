@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+import highlights
 import studio as s
 from inspect_cut import audit
 
@@ -45,14 +46,30 @@ def metrics(src, offset, length, audio):
     raw = decode(src,offset,length,"-an","-vf","fps=4,scale=96:54,format=gray","-f","rawvideo")
     video = np.frombuffer(raw,np.uint8).reshape(-1,96*54).astype(np.float32)
     motion = np.abs(np.diff(video,axis=0,prepend=video[:1])).mean(axis=1)
-    energy = np.zeros(len(video))
-    n = min(len(video),len(audio)//4000)
-    if n:
-        energy[:n] = np.sqrt(np.mean(audio[:n*4000].reshape(n,4000)**2,axis=1))
-    def relative(x):
-        return np.minimum(x/max(float(np.percentile(x,95)),.001),1)
-    activity = .48*relative(motion)+.32*relative(energy)+.2*relative(video.std(axis=1))
+    # Surges in picture and sound, not a busy average. Scene changes are not action.
+    surge = highlights.signals(src,offset,length,audio=len(audio)>0)["total"]
+    surge = surge[:len(surge)//2*2].reshape(-1,2).max(axis=1)
+    activity = np.zeros(len(video))
+    n = min(len(video),len(surge))
+    activity[:n] = np.minimum(surge[:n]/max(float(surge.max()),.3),1)
     return activity,motion
+
+
+def payoff(x):
+    """The strongest hit that still has setup before it and its result after it."""
+    a,b = min(2,len(x)//4),len(x)-min(3,len(x)//4)
+    late = float(x[b:].max()) if b<len(x) else 0
+    inside = float(x[a:b].max())
+    return inside-.5*max(0,late-inside)
+
+
+def peaks(activity, gap=16, limit=24):
+    left,found = np.array(activity,dtype=float),[]
+    while len(left) and len(found)<limit and left.max()>.25:
+        k = int(left.argmax())
+        found.append(dict(peak=k/4,score=float(left[k])))
+        left[max(0,k-gap):k+gap+1] = 0
+    return found
 
 
 def windows(activity, motion, lines, target, length):
@@ -72,6 +89,8 @@ def windows(activity, motion, lines, target, length):
     else:
         starts = [0]+[i/4 for i,x in enumerate(motion) if x>22]
         starts += list(range(1,int(length),max(1,int(target/2))))
+        # Leave the result on screen: the hit sits past the middle, not on the last frame.
+        starts += [max(0,min(length-target,m["peak"]-.6*target)) for m in peaks(activity)]
         spans = [(a,min(length,a+target),[]) for a in sorted(set(starts)) if length-a>=.6]
     ranked = []
     for a,b,group in spans:
@@ -79,7 +98,7 @@ def windows(activity, motion, lines, target, length):
         if not len(x):
             continue
         hook = bool(group and re.search(r"[?!]",group[0]["text"]))
-        score = float(x.mean()+.24*x[-min(12,len(x)):].mean()+.22*hook-.8*abs(1-(b-a)/target))
+        score = float(.9*payoff(x)+.3*x.mean()+.22*hook-.8*abs(1-(b-a)/target))
         if group:
             coverage = sum(l["end"]-l["start"] for l in group)/(b-a)
             score += .48*coverage + .14*("?" in group[0]["text"])
@@ -184,7 +203,8 @@ def build(cfg, job):
 
 def select_montage(activity,motion,lines,target,length):
     chosen = []
-    if not lines:
+    if not lines and length<=90:
+        # Short screen capture: first, best and last screen.
         # A swipe has two edges. Start on the settled state, not mid-swipe.
         changes = [i/4 for i,x in enumerate(motion) if x>22]
         stable = []
@@ -192,7 +212,7 @@ def select_montage(activity,motion,lines,target,length):
             until = changes[i+1] if i+1<len(changes) else length
             a,b = t+.25,min(until-.18,t+.25+target/3)
             if b-a>=1.5:
-                score = float(activity[int(a*4):int(b*4)].mean())
+                score = payoff(activity[int(a*4):int(b*4)])
                 stable.append(dict(start=a,end=b,peak=t,score=score,lines=[]))
         if len(stable)>=3:
             return [stable[0],max(stable[1:-1],key=lambda item:item["score"]),stable[-1]]

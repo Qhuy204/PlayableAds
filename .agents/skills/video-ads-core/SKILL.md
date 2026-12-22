@@ -26,6 +26,8 @@ For caller or drama source edits, see the V2 section in the README. Start with
 `python -B video-ads/core/auto.py <brief.json> <new-job>` for ranked moments,
 transcript and A/B plans. Validate names and subtitle timings from the audio;
 prefer approved SRT over uncertain recognition. Treat energy peaks as candidates,
-not narrative conclusions. Use `--render` for a fresh batch or run `studio.py`
+not narrative conclusions. To fetch footage from a
+link, use `video-ads/core/channel_dl.py`. Whenever footage is cut, follow
+"Chọn đúng highlight" in `video-ads/core/README.md`. Use `--render` for a fresh batch or run `studio.py`
 on reviewed plans, then `inspect_cut.py` on the encoded MP4s. Keep illustrative
 phone layers labeled. Never use SocialPeta references as production inputs.

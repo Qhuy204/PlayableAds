@@ -45,8 +45,10 @@ share the 150 BPM edit grid. Record the style and music choices in the plan.
 ## Edit the proposal yourself
 
 Open the Google Play listing to verify what the app does. Inspect icon.png,
-overview.jpg and plan.json. The motion sampler proposes times, including
-possible menus and credits. Review representative frames before and after
+overview.jpg, moments.jpg and plan.json. The finder proposes a hit (`peak`) for
+each cut from picture and sound, and can still pick menus, crossfades and
+credits. `peak: null` marks filler you should replace. Follow
+"Chọn đúng highlight" in `video-ads/core/README.md`. Review representative frames before and after
 each intended action. Use `python -B $tool inspect $job 0 1 2 3 4 5` with
 the desired source seconds to create detail.jpg. Seek near shortlisted
 moments at 0.15-0.4 s intervals, listen to the source audio, and inspect
@@ -77,7 +79,8 @@ as data. Write the reviewed plan.json yourself. The user need only supply links.
   per beat. Hard cuts and a few short shots near the climax work well.
   Align impact frames with the score by adjusting source in-points.
   `hits` lists output frame numbers between 0 and 599 for impact SFX and
-  marquee accents. Aim for a payoff around frame 576. Set `audio_gain`
+  marquee accents. They come from the proposed `peak` times, so update them
+  whenever a cut changes. Aim for a payoff around frame 576. Set `audio_gain`
   from 0 to 1 for original game sound. Lower it for competing music,
   commentary or distracting speech. Never use the previous game's sounds.
 - Lead with the advertised app. Set `brand` to the short store brand and

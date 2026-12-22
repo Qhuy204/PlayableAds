@@ -91,6 +91,7 @@ Proven recipe on this machine (Windows), after a chain of failures:
   Keep originals, deliverables, review dependencies and reproducible project files.
   Do not purge older jobs or shared caches without separate explicit approval.
 - For a YouTube gameplay link plus a Google Play app link, use `arcade-promo` in `.agents/skills/arcade-promo/` to produce the V3 arcade versions. The agent selects the highlights, edits plan.json and checks both MP4s. On this machine the newer yt-dlp in `video-ads/bitboy-youtube-promo/.deps` works with Node. Set PYTHONPATH to its absolute path for the prepare command if present.
+- To download source or reference video from a channel or a single link, use `video-ads/core/channel_dl.py` (`--mode list` first, then `--mode video --yes`); see `video-ads/core/README.md`.
 - For a long video to a short promo, use the workspace `code2video` skill and `video-ads/code2video/README.md`. Run its CLI from the workspace root.
 - Herk Edit Kit is installed at `video-ads/herk-edit-kit/`. For its skills, run commands from that directory so relative paths resolve. Use `short-form-edit` for a reviewed narrative edit and HyperFrames for custom graphics.
 - Keep source footage and renders local. Paid transcription and generation are optional.

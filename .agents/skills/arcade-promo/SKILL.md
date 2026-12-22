@@ -114,7 +114,7 @@ python -B $tool inspect $job 0 1 2 3
 ```
 
 `prepare` can take `--source <local-copy>` and produces an overview, icon
-and rough preset plan. Its motion sampler is not an editor. Local projects
+and rough preset plan. Its highlight finder is not an editor: follow "Chọn đúng highlight" in `video-ads/core/README.md`. Local projects
 can skip this step. See `preset.md` for dependencies and download recovery.
 
 **Custom cut (preferred for new ideas):** write the composition and edit

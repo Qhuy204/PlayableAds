@@ -6,7 +6,6 @@ from urllib.request import Request,urlopen
 from PIL import Image,ImageDraw
 import io,json,sys,subprocess as sp,re,shutil
 import numpy as np
-import cv2
 
 def key(url):
     u=urlparse(url)
@@ -81,43 +80,68 @@ def sheet(samples,path,ncols=5):
     canvas.save(path,quality=93)
 
 BEATS=[4,5,3,4,4,4,4,4,4,2,2,4,6]
-def scan(src,out,duration):
-    # Decode a small continuous proxy for normal runs, seek across distant windows on longplays.
-    n=39 if duration>90 else 26
-    width=min(duration/n,18)
-    candidates=[]; overview=[]
-    for j in range(n):
-        center=(j+.5)*duration/n
-        lo=max(0,center-width/2)
-        data=sp.check_output(['ffmpeg','-v','error','-ss',str(lo),'-i',str(src),'-t',str(width),
-          '-vf','fps=4,scale=256:176:force_original_aspect_ratio=decrease,pad=256:176:(ow-iw)/2:(oh-ih)/2',
-          '-pix_fmt','rgb24','-an','-f','rawvideo','-'])
-        frames=np.frombuffer(data,np.uint8).reshape(-1,176,256,3)
-        if len(frames)<2:continue
-        gray=frames.astype(np.float32).mean(3)
-        motion=np.r_[0,np.minimum(np.abs(np.diff(gray,axis=0)),60).mean((1,2))]
-        activity=np.minimum(gray.std((1,2))/42,1)*np.minimum((gray>32).mean((1,2))*6,1)
-        scores=np.convolve(motion*activity,np.ones(min(5,len(gray))),'same')
-        k=int(scores.argmax())
-        t=round(lo+(k+.5)/4,3)
-        candidates.append((t,float(scores[k]),Image.fromarray(frames[k])))
-        overview.append((f'{t:.2f}s',Image.fromarray(frames[k])))
-    if not candidates:raise ValueError('No decodable gameplay samples')
-    sheet(overview,out/'overview.jpg')
-    # Make a conservative proposal. Leave semantic ranking and match cuts to the editor.
-    chosen=[]
-    for t,s,im in sorted(candidates,key=lambda a:-a[1]):
-        start=max(0,min(t-.8,duration-2.45))
-        if all(abs(start-old[0])>2.45 for old in chosen):
-            chosen.append((start,s,im))
-        if len(chosen)==len(BEATS):break
-    if len(chosen)<len(BEATS):
-        chosen=[(float(x),0,None) for x in np.linspace(0,duration-2.5,len(BEATS))]
-        if duration<32:
-            chosen=[(float(x),0,None) for x in np.cumsum([0]+BEATS[:-1])*.4]
+BEAT=.4
+
+def finder():
+    """The shared highlight finder in video-ads/core, wherever this skill is installed."""
+    for base in [*Path(__file__).resolve().parents,Path.cwd(),*Path.cwd().parents]:
+        folder=base/'video-ads/core'
+        if (folder/'highlights.py').exists():
+            sys.path.insert(0,str(folder))
+            import highlights
+            return highlights
+    raise FileNotFoundError('Need video-ads/core/highlights.py. Run from the workspace that contains it.')
+
+def hit_beat(beats):
+    # The hit lands on a beat, with setup before it and at least as much result after it.
+    return max(1,beats//2)
+
+def arrange(found,duration):
+    """Put real hits in the slots: strongest opens, second closes, the rest in source order."""
+    longest=max(BEATS)*BEAT
+    best=[v for v in found if v['peak']+.4<duration][:len(BEATS)]
+    order=best[:1]+sorted(best[2:],key=lambda v:v['peak'])
+    order+= [None]*(len(BEATS)-1-len(order))+([best[1]] if len(best)>1 else [None])
+    cuts=[]
+    for v,beats in zip(order,BEATS):
+        start=0 if v is None else max(0,min(v['peak']-hit_beat(beats)*BEAT,duration-beats*BEAT))
+        cuts.append(dict(start=round(start,3),beats=beats,action='',left=None,peak=v and v['peak']))
+    used=[c['start'] for c in cuts if c['peak'] is not None]
+    for c in cuts:
+        if c['peak'] is not None:continue
+        spots=[t for t in np.arange(0,duration-longest,.25) if all(abs(t-u)>=longest for u in used)]
+        if not spots:break
+        c['start']=round(float(max(spots,key=lambda t:min([abs(t-u) for u in used] or [0]))),3)
+        used.append(c['start'])
     else:
-        chosen=[chosen[0]]+sorted(chosen[2:],key=lambda x:x[0])+[chosen[1]]
-    return [dict(start=round(a[0],3),beats=b,action='',left=None) for a,b in zip(chosen,BEATS)]
+        ordered=sorted(cuts,key=lambda c:c['start'])
+        if all(a['start']+a['beats']*BEAT<=b['start'] for a,b in zip(ordered,ordered[1:])):return cuts
+    # Short source: 13 separate hits do not fit. Cover it in order and keep the hits that fall inside.
+    slack=max(0,duration-sum(BEATS)*BEAT)/len(BEATS)
+    at=0;cuts=[]
+    for beats in BEATS:
+        size=beats*BEAT
+        inside=[v for v in found if at+.3<=v['peak']<=at+size-.35]
+        cuts.append(dict(start=round(at,3),beats=beats,action='',left=None,peak=inside[0]['peak'] if inside else None))
+        at+=size+slack
+    return cuts
+
+def impacts(cuts,found,limit=8):
+    """Output frames (30 fps) of the strongest real hits, for the flash and boom."""
+    score={v['peak']:v['score'] for v in found}
+    at=0;hits=[]
+    for c in cuts:
+        if c.get('peak') is not None:hits.append((score[c['peak']],round((at+c['peak']-c['start'])*30)))
+        at+=c['beats']*BEAT
+    return sorted(max(0,min(599,f)) for _,f in sorted(hits,reverse=True)[:limit])
+
+def scan(src,out,duration):
+    # Reads every second of the source. Proposal only: the editor checks moments.jpg and decides.
+    found=finder().scan(src,out)['moments']
+    cuts=arrange(found,duration)
+    empty=sum(c['peak'] is None for c in cuts)
+    if empty:print(f'{empty} of {len(cuts)} cuts have no detected hit: choose them yourself from overview.jpg',flush=True)
+    return cuts,impacts(cuts,found)
 
 def prepare(youtube,google,out,cached=None):
     v=key(youtube)
@@ -134,10 +158,10 @@ def prepare(youtube,google,out,cached=None):
     if duration<20:raise ValueError('Under 20s of source. Adapt the timeline to its real length.')
     w,h=video['width'],video['height']
     print(src,w,h,duration,flush=True)
-    cuts=scan(src,out,duration)
+    cuts,hits=scan(src,out,duration)
     p=dict(youtube='https://www.youtube.com/watch?v='+v,**details,source=src.name if src.parent==out else str(src),
         duration=duration,size=[w,h],game='',brand='',category='',benefits=[],logo=None,field=[0,0,w,h],
         hook=['',''],challenge=['',''],combo='',notice='',accent='auto',style='rpg',music='adventure',audio_gain=.55,
-        hits=[24,84,216,312,408,468,504,576],cuts=cuts)
+        hits=hits,cuts=cuts)
     save(out/'plan.json',p)
-    print(out/'overview.jpg',out/'plan.json',flush=True)
+    print(out/'moments.jpg',out/'overview.jpg',out/'plan.json',flush=True)
